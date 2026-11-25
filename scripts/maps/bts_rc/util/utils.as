@@ -42,6 +42,7 @@
 #include "../../../mikk155/Player/MultiTouch"
 #include "../../../mikk155/Player/GiveItem"
 #include "../../../mikk155/Player/IsFacing"
+#include "../../../mikk155/Player/ScreenFade"
 #include "../../../mikk155/Entity/Create"
 #include "../../../mikk155/String/Vector"
 #include "../../../mikk155/String/bool"
