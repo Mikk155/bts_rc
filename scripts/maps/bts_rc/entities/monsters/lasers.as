@@ -247,13 +247,13 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
 
             if( enemy !is null && enemy.IsPlayer() && ( enemy.pev.origin - tr.vecEndPos ).Length() < 64 )
             {
-                auto playerClass = util::GetClass(enemy);
-
-                // Dont modulate night vision
-                if( playerClass != Classification::HEV || int( enemy.GetUserData()[ "helmet_nv_state" ] ) == 0 )
-                {
-                    g_PlayerFuncs.ScreenFade( enemy, spr.pev.rendercolor, 0.1f, this.interval + 0.1f, this.color.a, FFADE_MODULATE | FFADE_IN );
-                }
+                Player::ScreenFade::Create()
+                    .SetPlayer( cast<CBasePlayer@>(enemy) )
+                    .SetColor( spr.pev.rendercolor, 255 )
+                    .SetDuration( 0.1f, this.interval + 0.1f )
+                    .SetFlag( FFADE::FFADE_MODULATE )
+                    .SetPriority(1)
+                .Send();
             }
         }
 

@@ -156,7 +156,14 @@ final class env_flame : ScriptBaseEntity
             {
                 if( target.IsPlayer() )
                 {
-                    g_PlayerFuncs.ScreenFade( target, Vector( 255, 100, 0 ), 0.5f, 0.5f, 255, ( FFADE::FFADE_IN | FFADE::FFADE_MODULATE ) );
+                    Player::ScreenFade::Create()
+                        .SetPlayer( cast<CBasePlayer@>( target ) )
+                        .SetColor( 255, 100, 0, 255 )
+                        .SetDuration( 0.5f, 0.5f )
+                        .SetFlag( FFADE::FFADE_MODULATE )
+                        .SetFlag( FFADE::FFADE_INMUTABLE )
+                        .SetPriority(2)
+                    .Send();
                 }
                 g_EntityFuncs.SetOrigin( self, target.Center() );
             }

@@ -372,7 +372,13 @@ class ASRoboGrunt : EntityOverriden, IConfigurable
                 if( entity.IsPlayer() )
                 {
                     entity.pev.punchangle = punch;
-                    g_PlayerFuncs.ScreenFade( entity, colour_v, 0.5f, 0.0f, 255.0f, FFADE_MODULATE | FFADE_IN );
+                    Player::ScreenFade::Create()
+                        .SetPlayer( cast<CBasePlayer@>(entity) )
+                        .SetColor( colour_v, 255 )
+                        .SetDuration( 0.5f, 0.0f )
+                        .SetFlag( FFADE::FFADE_MODULATE )
+                        .SetPriority(1)
+                    .Send();
                 }
 
                 entity.TakeDamage( monster.pev, monster.pev, this.shock_damage, DMG_SHOCK | DMG_LAUNCH );

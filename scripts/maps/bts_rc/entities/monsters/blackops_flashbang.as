@@ -100,7 +100,15 @@ void __ExplodeFlashbangGrenade__( Entity&in handle )
 
         // player is looking at it
         if( dot >= 0.5f )
-            g_PlayerFuncs.ScreenFade( player, FlashbangGrenade::color, FlashbangGrenade::fadeout, FlashbangGrenade::fadehold, 255, 0 );
+        {
+            Player::ScreenFade::Create()
+                .SetPlayer( player )
+                .SetColor( FlashbangGrenade::color, 255 )
+                .SetDuration( FlashbangGrenade::fadeout, FlashbangGrenade::fadehold )
+                .SetFlag( FFADE::FFADE_INMUTABLE )
+                .SetPriority(4)
+            .Send();
+        }
 
         float flVolume = 1.0f - Math.clamp( flDistance / FlashbangGrenade::max_view_distance, 0.0f, 1.0f );
 

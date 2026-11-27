@@ -174,6 +174,9 @@ void EquipAllWeapons( CBasePlayer@ player )
             player.m_rgAmmo( weapon.m_iSecondaryAmmoType, weapon.iMaxAmmo2() );
         }
     }
+
+    player.pev.armorvalue = player.pev.armortype;
+    player.pev.health = player.pev.max_health;
 }
 
 void EquipAllWeapons( CBaseEntity@ activator, CBaseEntity@ caller, USE_TYPE use_type, float value )
