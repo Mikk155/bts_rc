@@ -148,7 +148,6 @@ abstract class ASWeaponScopeLightConfig : ASWeaponConfig
             .SetColor( this.m_Color[0], this.m_Color[1], this.m_Color[2], 255 )
             .SetDuration( 0.5f, 0.3 )
             .SetFlag( FFADE::FFADE_MODULATE )
-            .SetFlag( FFADE::FFADE_MERGE )
             .SetPriority(3)
         .Send();
 
