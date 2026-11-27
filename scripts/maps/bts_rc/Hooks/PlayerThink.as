@@ -369,7 +369,6 @@ namespace Hooks
                         .SetPlayer( player )
                         .SetColor( 250, 200, 20, 255 )
                         .SetDuration( 1.0f, 0.5f )
-                        .SetFlag( FFADE::FFADE_INMUTABLE )
                         .SetFlag( FFADE::FFADE_MODULATE )
                         .SetPriority(6)
                     .Send();
@@ -393,13 +392,15 @@ namespace Hooks
                     .SetPlayer( player )
                     .SetColor( 250, 200, 20, 255 )
                     .SetDuration( 1.0f, 0.5f )
-                    .SetFlag( FFADE::FFADE_INMUTABLE )
                     .SetFlag( FFADE::FFADE_MODULATE )
                     .SetPriority(6);
 
                 if( state == 0 )
-                    fade.SetFlag( FFADE::FFADE_STAYOUT )
-                        .SetPriority(5);
+                {
+                    fade.SetPriority(5)
+                        .SetFlag( FFADE::FFADE_STAYOUT )
+                        .SetFlag( FFADE::FFADE_INMUTABLE );
+                }
 
                 fade.Send();
 
@@ -447,7 +448,6 @@ namespace Hooks
                         .SetDuration( 0.0f, 0.0f )
                         .SetFlag( FFADE::FFADE_STAYOUT )
                         .SetFlag( FFADE::FFADE_OUT )
-                        .SetFlag( FFADE::FFADE_MERGE )
                         .SetPriority(1)
                     .Send();
 
