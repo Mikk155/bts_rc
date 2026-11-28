@@ -2464,6 +2464,25 @@
         "slot": 8,
         "weight": 5
     },
+    "weapon_bts_chemlight": {
+        "deploy_time": 0.75,
+        "chemlight_bounce_resistance": 0.7,
+        "chemlight_damage": 0,
+        "chemlight_duration": 360,
+        "chemlight_gravity": 0.7,
+        "max_clip": -1,
+        "name": "Chemlight",
+        "position": 11,
+        "primary_damage": 1,
+        "primary_distance": 750,
+        "primary_dropammo": 1,
+        "primary_maxammo": 5,
+        "secondary_cooldown": 1.0,
+        "secondary_damage": 1,
+        "secondary_distance": 375,
+        "slot": 4,
+        "weight": 5
+    },
     "weapon_bts_flaregun": {
         "deploy_time": 1.0,
         "flare_bounce_resistance": 0.1,
@@ -2786,7 +2805,7 @@
     "weapon_bts_m16sd": {
         "automatic_accuracy_multiplier": 2.5,
         "deploy_time": 1.0,
-        "max_clip": 20,
+        "max_clip": 30,
         "name": "M4A1 Suppressed with M203",
         "position": 12,
         "primary_accuracy": {

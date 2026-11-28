@@ -85,6 +85,7 @@
 #include "Explosives/handgrenade"
 #include "Explosives/flare"
 #include "Explosives/flaregun"
+#include "Explosives/chemlight"
 
 // Special firearms
 #include "Special/xbow"

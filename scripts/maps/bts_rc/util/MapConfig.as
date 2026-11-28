@@ -62,6 +62,7 @@ void RegisterContexts()
     g_MapConfig.Register( gpWeaponFlareGunConfig ); // Always active
     g_MapConfig.Register( gpWeaponMedkitConfig ); // Always active
     g_MapConfig.Register( gpWeaponFlashlight ); // Always active
+    g_MapConfig.Register( gpWeaponChemlightConfig ); // Always active
 
     g_MapConfig.Register( g_WeaponsConfig ); // Always active
 
