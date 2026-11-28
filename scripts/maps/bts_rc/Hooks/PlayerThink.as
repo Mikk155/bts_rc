@@ -427,6 +427,8 @@ namespace Hooks
                         data["helmet_nv_startup"] = nv_radius;
                     }
 
+                    float lightDuration = Player::ClientPrediction( player, 0.2f );
+
                     NetworkMessage m( MSG_ONE, NetworkMessages::SVC_TEMPENTITY, player.edict() );
                         m.WriteByte( TE_DLIGHT );
                         m.WriteCoord( player.pev.origin.x );
@@ -436,7 +438,7 @@ namespace Hooks
                         m.WriteByte( 255 );
                         m.WriteByte( 255 );
                         m.WriteByte( 255 );
-                        m.WriteByte( 2 );
+                        m.WriteByte( Math.min( 255, int( Math.Ceil( lightDuration * 10.0f ) ) ) );
                         m.WriteByte( 1 );
                     m.End();
                 }

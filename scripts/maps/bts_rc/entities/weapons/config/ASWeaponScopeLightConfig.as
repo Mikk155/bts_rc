@@ -151,6 +151,8 @@ abstract class ASWeaponScopeLightConfig : ASWeaponConfig
             .SetPriority(3)
         .Send();
 
+        float lightDuration = Player::ClientPrediction( player, 0.2f );
+
         {
             NetworkMessage m( MSG_ONE, NetworkMessages::SVC_TEMPENTITY, edict );
                 m.WriteByte( TE_DLIGHT );
@@ -161,7 +163,7 @@ abstract class ASWeaponScopeLightConfig : ASWeaponConfig
                 m.WriteByte( 255 );
                 m.WriteByte( 255 );
                 m.WriteByte( 255 );
-                m.WriteByte( 2 );
+                m.WriteByte( Math.min( 255, int( Math.Ceil( lightDuration * 10.0f ) ) ) );
                 m.WriteByte( 1 );
             m.End();
         }
@@ -176,7 +178,7 @@ abstract class ASWeaponScopeLightConfig : ASWeaponConfig
                 m.WriteByte( 255 );
                 m.WriteByte( 255 );
                 m.WriteByte( 255 );
-                m.WriteByte( 2 );
+                m.WriteByte( Math.min( 255, int( Math.Ceil( lightDuration * 10.0f ) ) ) );
                 m.WriteByte( 1 );
             m.End();
         }
