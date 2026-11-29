@@ -15,13 +15,28 @@
 *   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
 **/
 
+#include "../../../mikk155/Entity/Create"
+#include "../../../mikk155/Entity/Entity"
+#include "../../../mikk155/fmt/core"
+#include "../../../mikk155/Logger/v2"
+#include "../../../mikk155/meta_api"
 #include "../../../mikk155/meta_api/json/v1"
 #include "../../../mikk155/meta_api/json/v2"
 #include "../../../mikk155/meta_api/json/v2/schema"
-#include "../../../mikk155/meta_api"
-#include "../../../mikk155/Entity/Entity"
+#include "../../../mikk155/Player/ChatColor"
+#include "../../../mikk155/Player/ClientPrediction"
+#include "../../../mikk155/Player/Colormap"
+#include "../../../mikk155/Player/GetUniqueID"
+#include "../../../mikk155/Player/GiveItem"
+#include "../../../mikk155/Player/IsFacing"
+#include "../../../mikk155/Player/MultiTouch"
+#include "../../../mikk155/Player/ScreenFade"
 #include "../../../mikk155/SemanticVersion"
-#include "../../../mikk155/Logger/v2"
+#include "../../../mikk155/Server/chrono/v1"
+#include "../../../mikk155/Server/FreeEdicts"
+#include "../../../mikk155/String/bool"
+#include "../../../mikk155/String/Vector"
+#include "../../../mikk155/TextMenu/v1"
 
 #include "MapConfig"
 #include "CustomKeyValues"
@@ -33,20 +48,6 @@
 #include "PlayerClass"
 #include "Precache"
 #include "test_chamber"
-
-#include "../../../mikk155/Server/chrono/v1"
-#include "../../../mikk155/Server/FreeEdicts"
-#include "../../../mikk155/TextMenu/v1"
-#include "../../../mikk155/Player/ChatColor"
-#include "../../../mikk155/Player/GetUniqueID"
-#include "../../../mikk155/Player/MultiTouch"
-#include "../../../mikk155/Player/GiveItem"
-#include "../../../mikk155/Player/IsFacing"
-#include "../../../mikk155/Player/ClientPrediction"
-#include "../../../mikk155/Player/ScreenFade"
-#include "../../../mikk155/Entity/Create"
-#include "../../../mikk155/String/Vector"
-#include "../../../mikk155/String/bool"
 
 TextMenu::v1::Menu g_ClassSelectionMenu;
 

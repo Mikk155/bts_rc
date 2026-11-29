@@ -21,22 +21,21 @@
 // -TODO Remove if unused.
 array<EHandle> gpLivingChemlights(0);
 
-const RGBA ASChemLightColor( 0, 250, 50, 100 );
-
 final class ASChemlight : ScriptBaseAnimating
 {
     private EHandle m_hOwner;
     private array<EHandle> m_Sprites;
     private float m_flBounceTime;
+    RGBA m_Color;
 
     CSprite@ AllocSprite( const string&in spriteModel )
     {
         CSprite@ sprite = g_EntityFuncs.CreateSprite( spriteModel, self.pev.origin, true );
 
-        sprite.pev.rendercolor[0] = ASChemLightColor.r;
-        sprite.pev.rendercolor[1] = ASChemLightColor.g;
-        sprite.pev.rendercolor[2] = ASChemLightColor.b;
-        sprite.pev.renderamt = ASChemLightColor.a;
+        sprite.pev.rendercolor[0] = this.m_Color.r;
+        sprite.pev.rendercolor[1] = this.m_Color.g;
+        sprite.pev.rendercolor[2] = this.m_Color.b;
+        sprite.pev.renderamt = this.m_Color.a;
 
         this.m_Sprites.insertLast( EHandle( sprite ) );
 
@@ -100,6 +99,16 @@ final class ASChemlight : ScriptBaseAnimating
         self.pev.friction = 0.6f;
         gpLivingChemlights.insertLast( EHandle( self ) );
         this.SetOwner( self.pev.owner );
+
+        this.m_Color = RGBA( 0, 250, 50, 100 );
+        CBasePlayer@ owner = cast<CBasePlayer@>( this.Owner );
+
+        if( owner !is null )
+        {
+            this.m_Color = fmt::HUE::to_RGBA( Player::Colormap::Top( owner ) );
+            this.m_Color.a = 100;
+        }
+
         this.Activate();
     }
 
@@ -158,9 +167,9 @@ final class ASChemlight : ScriptBaseAnimating
                     else {
                         m.WriteByte( 10 );
                     }
-                    m.WriteByte( ASChemLightColor.r );
-                    m.WriteByte( ASChemLightColor.g );
-                    m.WriteByte( ASChemLightColor.b );
+                    m.WriteByte( this.m_Color.r );
+                    m.WriteByte( this.m_Color.g );
+                    m.WriteByte( this.m_Color.b );
                     m.WriteByte( Math.min( 255, int( Math.Ceil( lightDuration * 10.0f ) ) ) );
                     if( g_Engine.time > self.pev.dmgtime ) {
                         m.WriteByte( 9 );
@@ -400,9 +409,9 @@ mixin class ASMChemlightConfig
             msg.WriteShort( models::laserbeam );
             msg.WriteByte( 20 );
             msg.WriteByte( 4 );
-            msg.WriteByte( ASChemLightColor.r ); // r code trail colour
-            msg.WriteByte( ASChemLightColor.g ); // g code trail colour
-            msg.WriteByte( ASChemLightColor.b ); // b code trail colour, this all follow the same colour as the light
+            msg.WriteByte( chemlight.m_Color.r ); // r code trail colour
+            msg.WriteByte( chemlight.m_Color.g ); // g code trail colour
+            msg.WriteByte( chemlight.m_Color.b ); // b code trail colour, this all follow the same colour as the light
             msg.WriteByte( 200 );
         msg.End();
 
