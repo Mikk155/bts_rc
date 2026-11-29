@@ -7200,6 +7200,7 @@
 @PointClass base(BTS_Item) studio( "models/hlclassic/w_grenade.mdl" ) = weapon_bts_handgrenade : "" : "" [ ]
 @PointClass base(BTS_Item) studio( "models/bts_rc/weapons/w_flame.mdl" ) = weapon_bts_flamethrower : "" : "" [ ]
 @PointClass base(BTS_Item) studio( "models/bts_rc/weapons/w_flare.mdl" ) = weapon_bts_flare : "" : "" [ ]
+@PointClass base(BTS_Item) studio( "models/bts_rc/weapons/w_chemlight.mdl" ) = weapon_bts_chemlight : "" : "" [ ]
 @PointClass base(BTS_Item) studio( "models/bts_rc/weapons/w_flaregun.mdl" ) = weapon_bts_flaregun : "" : "" [ ]
 @PointClass base(BTS_Item) studio( "models/bts_rc/weapons/w_flashlight.mdl" ) = weapon_bts_flashlight : "" : "" [ ]
 @PointClass base(Mandatory, Angles, Appearflags, Targetname) = point_checkpoint : "" : "" [ ]
