@@ -249,7 +249,7 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
             {
                 Player::ScreenFade::Create()
                     .SetPlayer( cast<CBasePlayer@>(enemy) )
-                    .SetColor( spr.pev.rendercolor, 255 )
+                    .SetColor( this.color )
                     .SetDuration( 0.1f, this.interval + 0.1f )
                     .SetFlag( FFADE::FFADE_MODULATE )
                     .SetPriority(1)
