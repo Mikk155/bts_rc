@@ -2402,7 +2402,7 @@
         "deploy_time": 0.75,
         "max_clip": -1,
         "name": "Chemlight",
-        "position": 11,
+        "position": 12,
         "primary_damage": 1,
         "primary_distance": 750,
         "primary_dropammo": 1,
@@ -2410,7 +2410,7 @@
         "secondary_cooldown": 1.0,
         "secondary_damage": 1,
         "secondary_distance": 375,
-        "slot": 4,
+        "slot": 8,
         "weight": 5
     },
     "weapon_bts_eagle": {
