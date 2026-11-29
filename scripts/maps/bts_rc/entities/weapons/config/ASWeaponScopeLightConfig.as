@@ -64,7 +64,13 @@ abstract class ASWeaponScopeLightConfig : ASWeaponConfig
         {
             weapon.pev.fuser1 = g_Engine.time + this.secondary_cooldown;
             weapon.SendWeaponAnim( this.animation_zoom + ( weapon.m_iClip == 0 ? 1 : 0 ), 0, weapon.pev.body );
-            g_PlayerFuncs.ScreenFade( player, g_vecZero, this.secondary_cooldown, 0.5f, 255.0f, FFADE_OUT );
+            Player::ScreenFade::Create()
+                .SetPlayer( player )
+                .SetColor( RGBA_BLACK )
+                .SetDuration( this.secondary_cooldown, 0.5f )
+                .SetFlag( FFADE::FFADE_OUT )
+                .SetPriority(3)
+            .Send();
         }
         else
         {
@@ -72,7 +78,13 @@ abstract class ASWeaponScopeLightConfig : ASWeaponConfig
             player.m_szAnimExtension = this.animation_extension;
             player.pev.viewmodel = this.view_model;
             weapon.SendWeaponAnim( this.animation_zoom + ( weapon.m_iClip == 0 ? 3 : 2 ), 0, weapon.pev.body );
-            g_PlayerFuncs.ScreenFade( player, g_vecZero, 0.5f, 0.3f, 255.0f, FFADE_IN );
+            Player::ScreenFade::Create()
+                .SetPlayer( player )
+                .SetColor( RGBA_BLACK )
+                .SetDuration( 0.5f, 0.3 )
+                .SetFlag( FFADE::FFADE_IN )
+                .SetPriority(3)
+            .Send();
         }
     }
 
@@ -131,7 +143,15 @@ abstract class ASWeaponScopeLightConfig : ASWeaponConfig
             tr
         );
 
-        g_PlayerFuncs.ScreenFade( player, Vector( this.m_Color[0], this.m_Color[1], this.m_Color[2] ), 0.5f, 0.0f, 255.0f, FFADE_MODULATE | FFADE_IN );
+        Player::ScreenFade::Create()
+            .SetPlayer( player )
+            .SetColor( this.m_Color[0], this.m_Color[1], this.m_Color[2], 255 )
+            .SetDuration( 0.5f, 0.3 + Player::ClientPrediction( player, 0.1f ) )
+            .SetFlag( FFADE::FFADE_MODULATE )
+            .SetPriority(3)
+        .Send();
+
+        float lightDuration = Player::ClientPrediction( player, 0.2f );
 
         {
             NetworkMessage m( MSG_ONE, NetworkMessages::SVC_TEMPENTITY, edict );
@@ -143,7 +163,7 @@ abstract class ASWeaponScopeLightConfig : ASWeaponConfig
                 m.WriteByte( 255 );
                 m.WriteByte( 255 );
                 m.WriteByte( 255 );
-                m.WriteByte( 2 );
+                m.WriteByte( Math.min( 255, int( Math.Ceil( lightDuration * 10.0f ) ) ) );
                 m.WriteByte( 1 );
             m.End();
         }
@@ -158,7 +178,7 @@ abstract class ASWeaponScopeLightConfig : ASWeaponConfig
                 m.WriteByte( 255 );
                 m.WriteByte( 255 );
                 m.WriteByte( 255 );
-                m.WriteByte( 2 );
+                m.WriteByte( Math.min( 255, int( Math.Ceil( lightDuration * 10.0f ) ) ) );
                 m.WriteByte( 1 );
             m.End();
         }

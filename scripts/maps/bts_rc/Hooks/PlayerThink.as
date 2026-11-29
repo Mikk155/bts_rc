@@ -364,7 +364,14 @@ namespace Hooks
                 if( state == 1 )
                 {
                     g_SoundSystem.EmitSoundDyn( player.edict(), CHAN_WEAPON, "bts_rc/items/nvg_off.wav", 1.0, ATTN_NORM, 0, PITCH_NORM );
-                    g_PlayerFuncs.ScreenFade( player, Vector( 250, 200, 20 ), 1.0f, 0.5f, 255.0f, 2 );
+
+                    Player::ScreenFade::Create()
+                        .SetPlayer( player )
+                        .SetColor( 250, 200, 20, 255 )
+                        .SetDuration( 1.0f, 0.5f )
+                        .SetFlag( FFADE::FFADE_MODULATE )
+                        .SetPriority(6)
+                    .Send();
                 }
                 else if( player.pev.impulse == 100 )
                 {
@@ -381,7 +388,22 @@ namespace Hooks
                 if( state == 1 )
                     data["helmet_nv_startup"] = 0;
 
-                g_PlayerFuncs.ScreenFade( player, Vector( 250, 200, 20 ), 1.0f, 0.5f, 255.0f, state == 0 ? 6 : 2 );
+                auto fade = Player::ScreenFade::Create()
+                    .SetPlayer( player )
+                    .SetColor( 250, 200, 20, 255 )
+                    .SetDuration( 1.0f, 0.5f )
+                    .SetFlag( FFADE::FFADE_MODULATE )
+                    .SetPriority(6);
+
+                if( state == 0 )
+                {
+                    fade.SetPriority(5)
+                        .SetFlag( FFADE::FFADE_STAYOUT )
+                        .SetFlag( FFADE::FFADE_INMUTABLE );
+                }
+
+                fade.Send();
+
                 g_SoundSystem.EmitSoundDyn( player.edict(), CHAN_WEAPON, ( state == 1 ? "bts_rc/items/nvg_off.wav" : "bts_rc/items/nvg_on.wav" ), 1.0, ATTN_NORM, 0, PITCH_NORM );
             }
 
@@ -405,6 +427,8 @@ namespace Hooks
                         data["helmet_nv_startup"] = nv_radius;
                     }
 
+                    float lightDuration = Player::ClientPrediction( player, 0.2f );
+
                     NetworkMessage m( MSG_ONE, NetworkMessages::SVC_TEMPENTITY, player.edict() );
                         m.WriteByte( TE_DLIGHT );
                         m.WriteCoord( player.pev.origin.x );
@@ -414,13 +438,21 @@ namespace Hooks
                         m.WriteByte( 255 );
                         m.WriteByte( 255 );
                         m.WriteByte( 255 );
-                        m.WriteByte( 2 );
+                        m.WriteByte( Math.min( 255, int( Math.Ceil( lightDuration * 10.0f ) ) ) );
                         m.WriteByte( 1 );
                     m.End();
                 }
                 else
                 {
-                    g_PlayerFuncs.ScreenFade( player, g_vecZero, 0.0f, 0.0f, 0.0f, ( FFADE_OUT | FFADE_STAYOUT ) );
+                    Player::ScreenFade::Create()
+                        .SetPlayer( player )
+                        .SetColor( RGBA_BLACK )
+                        .SetDuration( 0.0f, 0.0f )
+                        .SetFlag( FFADE::FFADE_STAYOUT )
+                        .SetFlag( FFADE::FFADE_OUT )
+                        .SetPriority(1)
+                    .Send();
+
                     data["helmet_nv_state"] = 0;
                 }
             }

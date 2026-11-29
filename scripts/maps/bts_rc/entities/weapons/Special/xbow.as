@@ -112,6 +112,7 @@ final class ASWeaponXBowConfig : ASWeaponScopeLightConfig
         if( player.m_iFOV == 0 || weapon.pev.fuser1 > 0 )
             return;
 
+        crosshair_params.holdTime = 0.15f + Player::ClientPrediction( player, 0.1f );
         g_PlayerFuncs.HudMessage( player, crosshair_params, crosshair );
     }
 
@@ -164,7 +165,6 @@ final class ASWeaponXBowConfig : ASWeaponScopeLightConfig
         crosshair_params.a1 = 200;
         crosshair_params.fadeinTime = 0.0f;
         crosshair_params.fadeoutTime = 0.1f;
-        crosshair_params.holdTime = 0.15f;
         crosshair_params.channel = 4;
 
         return ASWeaponScopeLightConfig::Register( json );

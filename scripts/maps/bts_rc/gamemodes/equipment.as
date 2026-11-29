@@ -174,7 +174,7 @@ ERROR: Angelscript: Custom entity(item_inventory): initialization failed, destro
 final class ASEquipmentCharacter
 {
     private string m_Description;
-    private uint[] m_HUDFade(3);
+    private RGBA m_HUDFade;
     private uint[] m_HUDMessage(3);
     private int m_LastEquipment;
     private array<ASEquipmentSet@> m_Sets;
@@ -242,9 +242,10 @@ final class ASEquipmentCharacter
         if( !this.m_Description.IsEmpty() )
         {
             meta_api::json::v2::json@ fade = config[ "fade" ];
-            this.m_HUDFade[0] = uint( int( fade[0] ) );
-            this.m_HUDFade[1] = uint( int( fade[1] ) );
-            this.m_HUDFade[2] = uint( int( fade[2] ) );
+            this.m_HUDFade.r = uint( int( fade[0] ) );
+            this.m_HUDFade.g = uint( int( fade[1] ) );
+            this.m_HUDFade.b = uint( int( fade[2] ) );
+            this.m_HUDFade.a = 255;
 
             meta_api::json::v2::json@ notice = config[ "notice" ];
             this.m_HUDMessage[0] = uint( int( notice[0] ) );
@@ -292,21 +293,14 @@ final class ASEquipmentCharacter
             g_PlayerFuncs.ClientPrintAll( HUD_PRINTCONSOLE, buffer );
         }
 
-        if( this.m_HUDFade[0] != 0 || this.m_HUDFade[1] != 0 && this.m_HUDFade[2] != 0 )
+        if( this.m_HUDFade.r != 0 || this.m_HUDFade.g != 0 && this.m_HUDFade.b != 0 )
         {
-            Vector color( this.m_HUDFade[0], this.m_HUDFade[1], this.m_HUDFade[2] );
-
-            g_PlayerFuncs.ScreenFade( player, color, 0.25f, 1.0f, 255.0f, FFADE_OUT );
-
-            g_Scheduler.SetTimeout( this, "__StupidAssSchedulerStupidAssAPI__", 1.0f, Entity(player), color );
-        }
-    }
-
-    void __StupidAssSchedulerStupidAssAPI__( Entity&in player, Vector color )
-    {
-        if( player.toPlayer !is null )
-        {
-            g_PlayerFuncs.ScreenFade( player.toPlayer, color, 1.0f, 0.0f, 255.0f, FFADE_IN );
+            Player::ScreenFade::Create()
+                .SetPlayer( player )
+                .SetColor( this.m_HUDFade )
+                .SetDuration( 0.25f, 1.0f, 1.0f )
+                .SetFlag( FFADE::FFADE_INOUT )
+            .Send();
         }
     }
 }

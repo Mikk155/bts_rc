@@ -42,6 +42,8 @@
 #include "../../../mikk155/Player/MultiTouch"
 #include "../../../mikk155/Player/GiveItem"
 #include "../../../mikk155/Player/IsFacing"
+#include "../../../mikk155/Player/ClientPrediction"
+#include "../../../mikk155/Player/ScreenFade"
 #include "../../../mikk155/Entity/Create"
 #include "../../../mikk155/String/Vector"
 #include "../../../mikk155/String/bool"
@@ -173,6 +175,9 @@ void EquipAllWeapons( CBasePlayer@ player )
             player.m_rgAmmo( weapon.m_iSecondaryAmmoType, weapon.iMaxAmmo2() );
         }
     }
+
+    player.pev.armorvalue = player.pev.armortype;
+    player.pev.health = player.pev.max_health;
 }
 
 void EquipAllWeapons( CBaseEntity@ activator, CBaseEntity@ caller, USE_TYPE use_type, float value )

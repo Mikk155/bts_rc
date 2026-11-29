@@ -146,29 +146,45 @@ final class ASFlare : ScriptBaseAnimating
         Vector angles;
         self.GetAttachment( 0, origin, angles );
 
+        for( int i = 1; i <= g_Engine.maxClients; i++ )
         {
-            NetworkMessage m( MSG_PVS, NetworkMessages::SVC_TEMPENTITY, origin );
-                m.WriteByte( TE_DLIGHT );
-                m.WriteCoord( origin.x );
-                m.WriteCoord( origin.y );
-                m.WriteCoord( origin.z );
-                if( self.pev.waterlevel > WATERLEVEL_FEET ) {
-                    m.WriteByte( 9 );
-                }
-                else {
-                    m.WriteByte( 18 );
-                }
-                m.WriteByte( ASFlareColor.r );
-                m.WriteByte( ASFlareColor.g );
-                m.WriteByte( ASFlareColor.b );
-                m.WriteByte( 1 );
-                if( g_Engine.time > self.pev.dmgtime ) {
-                    m.WriteByte( 64 );
-                }
-                else {
-                    m.WriteByte( 1 );
-                }
-            m.End();
+            auto player = g_PlayerFuncs.FindPlayerByIndex(i);
+
+            if( player !is null && player.IsConnected() )
+            {
+/*
+                TraceResult tr;
+                g_Utility.TraceLine( player.pev.origin + player.pev.view_ofs, self.pev.origin, ignore_monsters, ignore_glass, player.edict(), tr );
+
+                if( tr.flFraction >= 1.0 )
+                {
+*/
+                    float lightDuration = Player::ClientPrediction( player, 0.1f );
+
+                    NetworkMessage m( MSG_ONE, NetworkMessages::SVC_TEMPENTITY, player.edict() );
+                        m.WriteByte( TE_DLIGHT );
+                        m.WriteCoord( origin.x );
+                        m.WriteCoord( origin.y );
+                        m.WriteCoord( origin.z );
+                        if( self.pev.waterlevel > WATERLEVEL_FEET ) {
+                            m.WriteByte( 9 );
+                        }
+                        else {
+                            m.WriteByte( 18 );
+                        }
+                        m.WriteByte( ASFlareColor.r );
+                        m.WriteByte( ASFlareColor.g );
+                        m.WriteByte( ASFlareColor.b );
+                        m.WriteByte( Math.min( 255, int( Math.Ceil( lightDuration * 10.0f ) ) ) );
+                        if( g_Engine.time > self.pev.dmgtime ) {
+                            m.WriteByte( 64 );
+                        }
+                        else {
+                            m.WriteByte( 1 );
+                        }
+                    m.End();
+//                }
+            }
         }
 
         if( self.pev.waterlevel > WATERLEVEL_FEET )

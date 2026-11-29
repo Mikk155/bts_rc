@@ -578,7 +578,14 @@ final class env_credits : ScriptBaseMonsterEntity
             }
         }
 
-        this.Fade( fadeTime );
+        Player::ScreenFade::Create()
+            .SetAllPlayers()
+            .SetColor( RGBA_BLACK )
+            .SetDuration( fadeTime, 1.0f, fadeTime )
+            .SetFlag( FFADE::FFADE_INMUTABLE )
+            .SetFlag( FFADE::FFADE_INOUT )
+            .SetPriority(999)
+        .Send();
 
         if( g_Logger.get() !is null && g_Logger.get().info.active )
             g_Logger.get().info( "Loaded {} credit captions and started the credits sequence.", { this.m_Credits.length() } );
@@ -589,19 +596,5 @@ final class env_credits : ScriptBaseMonsterEntity
         self.pev.nextthink = g_Engine.time + ( fadeTime * 2 );
 
         this.m_Thinking = true;
-    }
-
-    void Fade( float time, bool firstCall = true )
-    {
-        if( firstCall )
-        {
-//            g_EntityFuncs.FireTargets( string( self.pev.message ), self, self, USE_TOGGLE, 0.0f );
-            g_Scheduler.SetTimeout( @this, "Fade", time, time, false );
-            g_PlayerFuncs.ScreenFadeAll( g_vecZero, time, 1.0f, 255, FFADE_OUT );
-        }
-        else
-        {
-            g_PlayerFuncs.ScreenFadeAll( g_vecZero, time, 1.0f, 255, FFADE_IN );
-        }
     }
 }
