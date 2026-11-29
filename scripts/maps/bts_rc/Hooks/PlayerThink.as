@@ -325,7 +325,11 @@ namespace Hooks
 
                             if( flashlightWeapon is null )
                             {
-                                if( player.HasNamedPlayerItem( "weapon_bts_flaregun" ) !is null )
+                                if( player.HasNamedPlayerItem( "weapon_bts_chemlight" ) !is null )
+                                {
+                                    player.SelectItem( "weapon_bts_chemlight" );
+                                }
+                                else if( player.HasNamedPlayerItem( "weapon_bts_flaregun" ) !is null )
                                 {
                                     player.SelectItem( "weapon_bts_flaregun" );
                                 }
