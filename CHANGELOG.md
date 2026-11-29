@@ -1,5 +1,6 @@
 # 28/11/2026
-- Predict delay on high-latency players for flares and Night Vision of HEV suit, Sniper Rifle and Crossbow. to make the light effect not to "flicker"
+- Added weapon_bts_chemlight (Chemical light stick) similarly to flares but uses the player's color config.
+- Predict delay on high-latency players for flares, chemical lights and Night Vision of HEV suit, Sniper Rifle and Crossbow. to make the light effect not to "flicker"
 
 # 06/11/2026
 - Grenades can now be thrown as roll or not simply by alternating primary/secondary attack at any time when the pin is pull.
