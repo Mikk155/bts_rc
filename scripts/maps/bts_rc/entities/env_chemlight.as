@@ -401,7 +401,7 @@ mixin class ASMChemlightConfig
         chemlight.pev.angles = Math.VecToAngles( velocity );
         chemlight.pev.dmg = this.chemlight_damage;
         chemlight.pev.fuser1 = this.chemlight_bounce_resistance;
-        chemlight.pev.dmgtime = g_Engine.time + 5;//this.chemlight_duration;
+        chemlight.pev.dmgtime = g_Engine.time + this.chemlight_duration;
 
         NetworkMessage msg( MSG_PVS, NetworkMessages::SVC_TEMPENTITY, chemlight.pev.origin );
             msg.WriteByte( TE_BEAMFOLLOW );
