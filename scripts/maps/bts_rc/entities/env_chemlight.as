@@ -18,6 +18,7 @@
 
 // requested by RaptorSKA -- AraseFiq._
 
+// -TODO Remove if unused.
 array<EHandle> gpLivingChemlights(0);
 
 const RGBA ASChemLightColor( 0, 250, 50, 100 );
@@ -138,29 +139,37 @@ final class ASChemlight : ScriptBaseAnimating
         Vector angles;
         self.GetAttachment( 0, origin, angles );
 
+        for( int i = 1; i <= g_Engine.maxClients; i++ )
         {
-            NetworkMessage m( MSG_PVS, NetworkMessages::SVC_TEMPENTITY, origin );
-                m.WriteByte( TE_DLIGHT );
-                m.WriteCoord( origin.x );
-                m.WriteCoord( origin.y );
-                m.WriteCoord( origin.z );
-                if( self.pev.waterlevel > WATERLEVEL_FEET ) {
-                    m.WriteByte( 9 );
-                }
-                else {
-                    m.WriteByte( 10 );
-                }
-                m.WriteByte( ASChemLightColor.r );
-                m.WriteByte( ASChemLightColor.g );
-                m.WriteByte( ASChemLightColor.b );
-                m.WriteByte( 1 );
-                if( g_Engine.time > self.pev.dmgtime ) {
-                    m.WriteByte( 9 );
-                }
-                else {
-                    m.WriteByte( 10 );
-                }
-            m.End();
+            auto player = g_PlayerFuncs.FindPlayerByIndex(i);
+
+            if( player !is null && player.IsConnected() )
+            {
+                float lightDuration = Player::ClientPrediction( player, 1.0f );
+
+                NetworkMessage m( MSG_ONE, NetworkMessages::SVC_TEMPENTITY, player.edict() );
+                    m.WriteByte( TE_DLIGHT );
+                    m.WriteCoord( origin.x );
+                    m.WriteCoord( origin.y );
+                    m.WriteCoord( origin.z );
+                    if( self.pev.waterlevel > WATERLEVEL_FEET ) {
+                        m.WriteByte( 9 );
+                    }
+                    else {
+                        m.WriteByte( 10 );
+                    }
+                    m.WriteByte( ASChemLightColor.r );
+                    m.WriteByte( ASChemLightColor.g );
+                    m.WriteByte( ASChemLightColor.b );
+                    m.WriteByte( Math.min( 255, int( Math.Ceil( lightDuration * 10.0f ) ) ) );
+                    if( g_Engine.time > self.pev.dmgtime ) {
+                        m.WriteByte( 9 );
+                    }
+                    else {
+                        m.WriteByte( 10 );
+                    }
+                m.End();
+            }
         }
 
         self.pev.nextthink = g_Engine.time + 0.1f;

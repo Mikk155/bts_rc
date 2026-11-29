@@ -6734,32 +6734,32 @@
         64 : "Keep '!activator' (think mode)" : 0
     ]
 
-    $i_difficulty(choices) : "Difficulty (MMapBegin callback)" : 0 =
-    [
-        0 : "Story mode"
-        1 : "Relaxed"
-        2 : "Medium"
-        3 : "Punished"
-        4 : "Tortured Standard"
-        5 : "Tortured Legacy"
-    ]
+    // $i_difficulty(choices) : "Difficulty (MapBegin callback)" : 0 =
+    // [
+    //     0 : "Story mode"
+    //     1 : "Relaxed"
+    //     2 : "Medium"
+    //     3 : "Punished"
+    //     4 : "Tortured Standard"
+    //     5 : "Tortured Legacy"
+    // ]
 
-    $i_hellbound(choices) : "Hell bound mode (MMapBegin callback)" : 0 =
-    [
-        0 : "Disabled"
-        1 : "Enabled"
-    ]
+    // $i_hellbound(choices) : "Hell bound mode (MapBegin callback)" : 0 =
+    // [
+    //     0 : "Disabled"
+    //     1 : "Enabled"
+    // ]
 
-    health(choices) : "Set class on !activator (PlayerSetClass callback)" : 0 =
-    [
-        -1 : "Unset"
-        0 : "Security"
-        1 : "Scientist"
-        2 : "Maintenance"
-        3 : "HEV"
-        4 : "Hazard"
-        5 : "Operative"
-    ]
+    // health(choices) : "Set class on !activator (PlayerSetClass callback)" : 0 =
+    // [
+    //     -1 : "Unset"
+    //     0 : "Security"
+    //     1 : "Scientist"
+    //     2 : "Maintenance"
+    //     3 : "HEV"
+    //     4 : "Hazard"
+    //     5 : "Operative"
+    // ]
 ]
 
 @PointClass base(Targetname) color(40 200 150) = trigger_setcvar : "Sets a CVAR"
