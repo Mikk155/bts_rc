@@ -145,7 +145,7 @@ final class ASChemlight : ScriptBaseAnimating
 
             if( player !is null && player.IsConnected() )
             {
-                float lightDuration = Player::ClientPrediction( player, 1.0f );
+                float lightDuration = Player::ClientPrediction( player, 0.1f, 5.0f );
 
                 NetworkMessage m( MSG_ONE, NetworkMessages::SVC_TEMPENTITY, player.edict() );
                     m.WriteByte( TE_DLIGHT );
@@ -392,7 +392,7 @@ mixin class ASMChemlightConfig
         chemlight.pev.angles = Math.VecToAngles( velocity );
         chemlight.pev.dmg = this.chemlight_damage;
         chemlight.pev.fuser1 = this.chemlight_bounce_resistance;
-        chemlight.pev.dmgtime = g_Engine.time + this.chemlight_duration;
+        chemlight.pev.dmgtime = g_Engine.time + 5;//this.chemlight_duration;
 
         NetworkMessage msg( MSG_PVS, NetworkMessages::SVC_TEMPENTITY, chemlight.pev.origin );
             msg.WriteByte( TE_BEAMFOLLOW );
