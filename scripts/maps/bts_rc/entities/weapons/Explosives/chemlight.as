@@ -102,7 +102,7 @@ enum WeaponChemlightAnim
     Hold
 };
 
-class weapon_bts_chemlight : BTS_ThrowableWeapon
+class weapon_bts_chemlight : BTS_ThrowableWeapon // disable-line W120
 {
     ASWeaponConfig@ get_config() override
     {
