@@ -146,7 +146,7 @@ abstract class ASWeaponScopeLightConfig : ASWeaponConfig
         Player::ScreenFade::Create()
             .SetPlayer( player )
             .SetColor( this.m_Color[0], this.m_Color[1], this.m_Color[2], 255 )
-            .SetDuration( 0.5f, 0.3 )
+            .SetDuration( 0.5f, 0.3 + Player::ClientPrediction( player, 0.1f ) )
             .SetFlag( FFADE::FFADE_MODULATE )
             .SetPriority(3)
         .Send();
