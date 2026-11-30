@@ -52,10 +52,15 @@
             },
             "bts_barney2": {
                 "classify": 0,
-                "hands": 0,
+                "hands": 7,
                 "voice": "barney"
             },
             "bts_barney3": {
+                "classify": 0,
+                "hands": 0,
+                "voice": "barney"
+            },
+			"bts_barney4": {
                 "classify": 0,
                 "hands": 0,
                 "voice": "barney"
@@ -163,7 +168,7 @@
             "bts_op_hgrunt": {
                 "classify": 5,
                 "hands": 9,
-                "voice": "soldier"
+                "voice": "soldier_special"
             },
             "bts_op_hurt": {
                 "classify": 5,
@@ -189,11 +194,6 @@
                 "classify": 5,
                 "hands": 6,
                 "voice": "barney"
-            },
-            "bts_op_sigma": {
-                "classify": 5,
-                "hands": 6,
-                "voice": "construction"
             },
             "bts_op_signal": {
                 "classify": 5,
@@ -254,6 +254,11 @@
                 "classify": 1,
                 "hands": 1,
                 "voice": "scientist"
+            },
+			"bts_vet": {
+                "classify": 0,
+                "hands": 0,
+                "voice": "barney"
             }
         },
         "voice_profiles": {
@@ -385,6 +390,25 @@
                         "fgrunt/pain6.wav"
                     ]
                 }
+            },
+			"soldier_special": {
+                "killed": {
+                    "sounds": [
+                        "hgrunt/gr_die1.wav",
+                        "hgrunt/gr_die2.wav",
+						"hgrunt/gr_die3.wav"
+                    ]
+                },
+                "takedamage": {
+                    "cooldown": 1,
+                    "sounds": [
+                        "hgrunt/gr_pain1.wav",
+                        "hgrunt/gr_pain2.wav",
+                        "hgrunt/gr_pain3.wav",
+                        "hgrunt/gr_pain4.wav",
+                        "hgrunt/gr_pain5.wav"
+                    ]
+                }
             }
         }
     },
@@ -466,8 +490,6 @@
             "ammo_buckshot",
             "ammo_crossbow",
             "grenade",
-            "grenade",
-            "grenade",
             "item_bts_sprayaid",
             "item_healthkit"
         ],
@@ -481,8 +503,6 @@
             "ammo_bts_sw637",
             "ammo_bts_sw637",
             "ammo_bts_sw637",
-            "grenade",
-            "grenade",
             "grenade",
             "item_bts_sprayaid",
             "item_healthkit"
@@ -513,8 +533,6 @@
             "ammo_9mmclip",
             "ammo_buckshot",
             "ammo_bts_sw637",
-            "grenade",
-            "grenade",
             "grenade",
             "item_bts_sprayaid",
             "item_healthkit",
@@ -573,9 +591,6 @@
             "ammo_357",
             "ammo_buckshot",
             "ammo_bts_sw637",
-            "grenade",
-            "grenade",
-            "grenade",
             "item_bts_hevbattery",
             "item_bts_sprayaid"
         ],
@@ -587,7 +602,6 @@
             "ammo_357",
             "ammo_9mmclip",
             "ammo_medkit",
-            "grenade",
             "item_bts_sprayaid",
             "item_bts_sprayaid"
         ],
@@ -615,8 +629,7 @@
             "",
             "",
             "ammo_357",
-            "ammo_9mmclip",
-            "grenade"
+            "ammo_9mmclip"
         ],
         "zworker": [
             "",
@@ -2069,7 +2082,36 @@
                     "weapon_bts_flashlight"
                 ]
             },
-            "Security3": {
+			"Security3": {
+                "description": "Colt Python, Flashlight",
+                "entities": [
+                    {
+                        "classname": "item_inventory",
+                        "carried_hidden": "1",
+                        "description": "Blackmesa Security Clearance Level 1",
+                        "display_name": "Security Keycard lvl 1",
+                        "holder_can_drop": "1",
+                        "holder_timelimit_wait_until_activated": "1",
+                        "item_group": "security",
+                        "item_icon": "bts_rc/inv_card_security.spr",
+                        "item_name": "Blackmesa_Security_Clearance_1",
+                        "model": "models/bts_rc/items/card.mdl",
+                        "return_timelimit": "999",
+                        "skin": "7",
+                        "target_cant_collect": "GAMEMODE_FULL_TXT",
+                        "target_on_collect": "GAMEMODE_D1_SECURITY_TXT",
+                        "weight": "1.0"
+                    }
+                ],
+                "items": [
+                    "weapon_bts_python",
+                    "ammo_357",
+                    "item_bts_armorvest",
+                    "item_bts_helmet",
+                    "weapon_bts_flashlight"
+                ]
+            },
+            "Security4": {
                 "description": "Glock 17, Flashlight",
                 "entities": [
                     {
@@ -2099,7 +2141,7 @@
                     "weapon_bts_flashlight"
                 ]
             },
-            "Security4": {
+            "Security5": {
                 "description": "Glock 17F, Flashlight",
                 "entities": [
                     {
@@ -2129,7 +2171,7 @@
                     "weapon_bts_flashlight"
                 ]
             },
-            "Security5": {
+            "Security6": {
                 "description": "Smith & Wesson 637, Flashlight",
                 "entities": [
                     {
@@ -2160,7 +2202,7 @@
                     "weapon_bts_flashlight"
                 ]
             },
-            "Security6": {
+            "Security7": {
                 "description": "Mossberg 500, Flashlight",
                 "entities": [
                     {
