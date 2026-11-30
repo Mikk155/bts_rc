@@ -283,6 +283,16 @@ namespace randomizer
         } );
         Initialize( "randomizer_item", {
             // WEAPONS
+			"GM_CHEMLIGHT_1",
+			"GM_CHEMLIGHT_2",
+			"GM_CHEMLIGHT_3",
+			"GM_CHEMLIGHT_4",
+			"GM_CHEMLIGHT_5",
+			"GM_CHEMLIGHT_6",
+			"GM_CHEMLIGHT_7",
+			"GM_CHEMLIGHT_8",
+			"GM_CHEMLIGHT_9",
+			"GM_CHEMLIGHT_10",
             "GM_SG_1",
             "GM_SG_2",
             "GM_SG_3",
