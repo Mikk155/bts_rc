@@ -857,7 +857,9 @@
                     "Research3",
                     "Research4",
                     "Research5",
-                    "Research6"
+                    "Research6",
+					"Research7",
+					"Research8"
                 ],
                 "description": "%1 entered the simulation as science team member\nEquiped with %2",
                 "notice": [
@@ -2024,6 +2026,57 @@
                     "weapon_medkit"
                 ]
             },
+			"Research7": {
+                "description": "Spanner, Defibrillator",
+                "entities": [
+                    {
+                        "classname": "item_inventory",
+                        "carried_hidden": "1",
+                        "description": "Blackmesa Research Clearance Level 1",
+                        "display_name": "Research Keycard lvl 1",
+                        "holder_can_drop": "1",
+                        "holder_timelimit_wait_until_activated": "1",
+                        "item_icon": "bts_rc/inv_card_research.spr",
+                        "item_name": "Blackmesa_Research_Clearance_1",
+                        "model": "models/bts_rc/items/card.mdl",
+                        "return_timelimit": "999",
+                        "skin": "6",
+                        "target_cant_collect": "GAMEMODE_FULL_TXT",
+                        "target_on_collect": "GAMEMODE_D1B_RESEARCH_TXT",
+                        "weight": "1.0"
+                    }
+                ],
+                "items": [
+                    "weapon_bts_spanner",
+                    "weapon_medkit"
+                ]
+            },
+			"Research7": {
+                "description": "Spanner, Flashlight, Defibrillator",
+                "entities": [
+                    {
+                        "classname": "item_inventory",
+                        "carried_hidden": "1",
+                        "description": "Blackmesa Research Clearance Level 1",
+                        "display_name": "Research Keycard lvl 1",
+                        "holder_can_drop": "1",
+                        "holder_timelimit_wait_until_activated": "1",
+                        "item_icon": "bts_rc/inv_card_research.spr",
+                        "item_name": "Blackmesa_Research_Clearance_1",
+                        "model": "models/bts_rc/items/card.mdl",
+                        "return_timelimit": "999",
+                        "skin": "6",
+                        "target_cant_collect": "GAMEMODE_FULL_TXT",
+                        "target_on_collect": "GAMEMODE_D1B_RESEARCH_TXT",
+                        "weight": "1.0"
+                    }
+                ],
+                "items": [
+                    "weapon_bts_spanner",
+					"weapon_bts_flashlight",
+                    "weapon_medkit"
+                ]
+            },
             "Security1": {
                 "description": "M9 Beretta, Flashlight",
                 "entities": [
@@ -2383,12 +2436,12 @@
         "name": "Beretta M9",
         "position": 8,
         "primary_accuracy": {
-            "crouch": 0.012,
-            "crouch_trained": 0.0054,
-            "run": 0.06,
-            "run_trained": 0.015708,
+            "crouch": 0.02,
+            "crouch_trained": 0.006,
+            "run": 0.05,
+            "run_trained": 0.015,
             "stand": 0.03,
-            "stand_trained": 0.006
+            "stand_trained": 0.007
         },
         "primary_cooldown": 0.15,
         "primary_damage": 15,
@@ -2468,12 +2521,12 @@
         "name": ".357 Desert Eagle",
         "position": 7,
         "primary_accuracy": {
-            "crouch": 0.02,
-            "crouch_trained": 0.009,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.008,
+            "crouch_trained": 0.006,
+            "run": 0.02,
+            "run_trained": 0.006,
+            "stand": 0.03,
+            "stand_trained": 0.001
         },
         "primary_cooldown": 0.5,
         "primary_damage": 65,
@@ -2578,12 +2631,12 @@
         "name": "Glock 17",
         "position": 6,
         "primary_accuracy": {
-            "crouch": 0.015,
-            "crouch_trained": 0.005,
-            "run": 0.06,
-            "run_trained": 0.02618,
-            "stand": 0.03,
-            "stand_trained": 0.01
+            "crouch": 0.008,
+            "crouch_trained": 0.006,
+            "run": 0.07,
+            "run_trained": 0.015,
+            "stand": 0.011,
+            "stand_trained": 0.007
         },
         "primary_cooldown": 0.15,
         "primary_damage": 15,
@@ -2603,12 +2656,12 @@
         "reload_empty_anim": 5,
         "reload_sound": "bts_rc/weapons/9mm_clip.wav",
         "secondary_accuracy": {
-            "crouch": 0.02,
+            "crouch": 0.03,
             "crouch_trained": 0.01,
-            "run": 0.4,
-            "run_trained": 0.2618,
-            "stand": 0.2,
-            "stand_trained": 0.1
+            "run": 0.1,
+            "run_trained": 0.04,
+            "stand": 0.06,
+            "stand_trained": 0.009
         },
         "secondary_cooldown": 0.1,
         "secondary_kickback": {
@@ -2633,12 +2686,12 @@
         "name": "Glock 17 with Flashlight",
         "position": 9,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.02,
+            "crouch_trained": 0.006,
+            "run": 0.08,
+            "run_trained": 0.015,
+            "stand": 0.04,
+            "stand_trained": 0.007
         },
         "primary_cooldown": 0.15,
         "primary_damage": 15,
@@ -2675,12 +2728,12 @@
         "name": "Glock 18",
         "position": 10,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.02,
+            "crouch_trained": 0.006,
+            "run": 0.08,
+            "run_trained": 0.015,
+            "stand": 0.04,
+            "stand_trained": 0.007
         },
         "primary_cooldown": 0.5,
         "primary_damage": 15,
@@ -2699,12 +2752,12 @@
         "reload_empty_anim": 5,
         "reload_sound": "bts_rc/weapons/9mm_clip.wav",
         "secondary_accuracy": {
-            "crouch": 0.05,
-            "crouch_trained": 0.01,
-            "run": 0.2,
-            "run_trained": 0.05236,
-            "stand": 0.1,
-            "stand_trained": 0.02
+            "crouch": 0.02,
+            "crouch_trained": 0.006,
+            "run": 0.08,
+            "run_trained": 0.015,
+            "stand": 0.04,
+            "stand_trained": 0.007
         },
         "secondary_cooldown": 0.08,
         "secondary_damage": 15,
@@ -2729,12 +2782,12 @@
         "name": "Glock 17 Special",
         "position": 7,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.007,
+            "crouch_trained": 0.006,
+            "run": 0.06,
+            "run_trained": 0.014,
+            "stand": 0.010,
+            "stand_trained": 0.006
         },
         "primary_cooldown": 0.15,
         "primary_damage": 16,
@@ -2815,12 +2868,12 @@
         "name": "M4A1 with M203",
         "position": 11,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.012,
+            "crouch_trained": 0.009,
+            "run": 0.045,
+            "run_trained": 0.025,
+            "stand": 0.025,
+            "stand_trained": 0.015
         },
         "primary_cooldown": 0.1,
         "primary_damage": 23,
@@ -2855,12 +2908,12 @@
         "name": "M4A1 Suppressed with M203",
         "position": 12,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.012,
+            "crouch_trained": 0.009,
+            "run": 0.045,
+            "run_trained": 0.025,
+            "stand": 0.025,
+            "stand_trained": 0.015
         },
         "primary_cooldown": 0.1,
         "primary_damage": 24,
@@ -2894,12 +2947,12 @@
         "name": "M4A1",
         "position": 9,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.012,
+            "crouch_trained": 0.009,
+            "run": 0.045,
+            "run_trained": 0.025,
+            "stand": 0.025,
+            "stand_trained": 0.015
         },
         "primary_cooldown": 0.09,
         "primary_damage": 22,
@@ -2926,12 +2979,12 @@
         "name": "M4A1 Suppressed",
         "position": 10,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.012,
+            "crouch_trained": 0.009,
+            "run": 0.045,
+            "run_trained": 0.025,
+            "stand": 0.025,
+            "stand_trained": 0.015
         },
         "primary_cooldown": 0.09,
         "primary_damage": 22,
@@ -2973,12 +3026,12 @@
         "name": "H&K MP5A3",
         "position": 6,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.010,
+            "crouch_trained": 0.008,
+            "run": 0.035,
+            "run_trained": 0.017,
+            "stand": 0.02,
+            "stand_trained": 0.009
         },
         "primary_cooldown": 0.083,
         "primary_damage": 17,
@@ -3005,12 +3058,12 @@
         "name": "H&K MP5A3 with M203",
         "position": 7,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.010,
+            "crouch_trained": 0.008,
+            "run": 0.035,
+            "run_trained": 0.017,
+            "stand": 0.02,
+            "stand_trained": 0.009
         },
         "primary_cooldown": 0.083,
         "primary_damage": 17,
@@ -3155,12 +3208,12 @@
         "name": ".357 Colt Python",
         "position": 6,
         "primary_accuracy": {
-            "crouch": 0.05,
-            "crouch_trained": 0.005,
-            "run": 0.2,
-            "run_trained": 0.02618,
-            "stand": 0.1,
-            "stand_trained": 0.01
+            "crouch": 0.008,
+            "crouch_trained": 0.006,
+            "run": 0.02,
+            "run_trained": 0.006,
+            "stand": 0.03,
+            "stand_trained": 0.001
         },
         "primary_cooldown": 0.75,
         "primary_damage": 66,
@@ -3187,12 +3240,12 @@
         "name": "M249",
         "position": 7,
         "primary_accuracy": {
-            "crouch": 0.025,
+            "crouch": 0.009,
             "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "run": 0.11,
+            "run_trained": 0.09,
+            "stand": 0.08,
+            "stand_trained": 0.03
         },
         "primary_cooldown": 0.09,
         "primary_damage": 22,
@@ -3220,12 +3273,12 @@
         "name": "M249 Suppressed",
         "position": 8,
         "primary_accuracy": {
-            "crouch": 0.025,
+            "crouch": 0.009,
             "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "run": 0.11,
+            "run_trained": 0.09,
+            "stand": 0.08,
+            "stand_trained": 0.03
         },
         "primary_cooldown": 0.09,
         "primary_damage": 23,
@@ -3351,8 +3404,8 @@
         "name": "M40A1 with NVS",
         "position": 6,
         "primary_accuracy": {
-            "crouch": 0.005,
-            "crouch_trained": 0.0025,
+            "crouch": 0.0025,
+            "crouch_trained": 0.0020,
             "run": 0.02,
             "run_trained": 0.01,
             "stand": 0.01,
@@ -3408,12 +3461,12 @@
         "name": "S&W 637",
         "position": 8,
         "primary_accuracy": {
-            "crouch": 0.025,
+            "crouch": 0.015,
             "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "run": 0.05,
+            "run_trained": 0.015,
+            "stand": 0.018,
+            "stand_trained": 0.007
         },
         "primary_cooldown": 0.25,
         "primary_damage": 19,
@@ -3437,12 +3490,12 @@
         "name": "Mini-Uzi",
         "position": 8,
         "primary_accuracy": {
-            "crouch": 0.00875,
-            "crouch_trained": 0.0075,
-            "run": 0.035,
-            "run_trained": 0.0175,
-            "stand": 0.0175,
-            "stand_trained": 0.015
+            "crouch": 0.01,
+            "crouch_trained": 0.008,
+            "run": 0.04,
+            "run_trained": 0.03,
+            "stand": 0.02,
+            "stand_trained": 0.01
         },
         "primary_cooldown": 0.07,
         "primary_damage": 16,
@@ -3469,12 +3522,12 @@
         "name": "Mini-Uzi Suppressed",
         "position": 9,
         "primary_accuracy": {
-            "crouch": 0.00875,
-            "crouch_trained": 0.0075,
-            "run": 0.035,
-            "run_trained": 0.0175,
-            "stand": 0.0175,
-            "stand_trained": 0.015
+            "crouch": 0.01,
+            "crouch_trained": 0.008,
+            "run": 0.04,
+            "run_trained": 0.03,
+            "stand": 0.02,
+            "stand_trained": 0.01
         },
         "primary_cooldown": 0.07,
         "primary_damage": 17,
