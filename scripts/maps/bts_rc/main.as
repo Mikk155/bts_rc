@@ -15,6 +15,8 @@
 *   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
 **/
 
+#include "core/BTSRegistry"
+
 #include "util/utils"
 #include "entities/main"
 #include "gamemodes/main"
@@ -193,6 +195,23 @@ void MapInit()
         g_Logger.get().debug( "Map configuration initialized." );
 
     btscm::CustomMonsterMapInit(); // Nero ADDED 2026-01-07 Custom Monsters
+
+    const array<string>@ contextNames = gp_Registry.getKeys();
+    const uint length = contextNames.length();
+
+    for( uint ui = 0; ui < length; ui++ )
+    {
+        string contextName = contextNames[ui];
+        BTSRegistry@ ctx = cast<BTSRegistry@>( gp_Registry[contextName] );
+
+        if( gp_Registry.get( contextName, @ctx ) && ctx !is null )
+        {
+            if( g_Logger.trace.active )
+            {
+                g_Logger.trace.print( "Calling \"{}::MapInit()\" ({})", { ctx.GetName(), contextName } );
+            }
+        }
+    }
 
     if( !g_IsMainMap )
     {
