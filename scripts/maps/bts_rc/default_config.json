@@ -2501,7 +2501,7 @@
         "deploy_time": 0.75,
         "max_clip": -1,
         "name": "Chemlight",
-        "position": 12,
+        "position": 8,
         "primary_damage": 1,
         "primary_distance": 750,
         "primary_dropammo": 1,
@@ -2509,7 +2509,7 @@
         "secondary_cooldown": 1.0,
         "secondary_damage": 1,
         "secondary_distance": 375,
-        "slot": 8,
+        "slot": 4,
         "weight": 5
     },
     "weapon_bts_eagle": {
@@ -2519,7 +2519,7 @@
         "laser_size": 0.1,
         "max_clip": 9,
         "name": ".357 Desert Eagle",
-        "position": 7,
+        "position": 13,
         "primary_accuracy": {
             "crouch": 0.008,
             "crouch_trained": 0.006,
@@ -2545,7 +2545,7 @@
         "reload_empty_anim": 7,
         "reload_time": 1.5,
         "secondary_cooldown": 0.5,
-        "slot": 4,
+        "slot": 1,
         "weight": 10
     },
     "weapon_bts_flamethrower": {
@@ -2553,14 +2553,14 @@
         "fire_duration": 1,
         "max_clip": -1,
         "name": "Flamethrower",
-        "position": 6,
+        "position": 1,
         "primary_cooldown": 0.1,
         "primary_damage": 8,
         "primary_distance": 800,
         "primary_dropammo": 40,
         "primary_maxammo": 200,
         "primary_trained_cooldown": 0.1,
-        "slot": 6,
+        "slot": 7,
         "weight": 30
     },
     "weapon_bts_flare": {
@@ -2579,7 +2579,7 @@
         "secondary_cooldown": 1.0,
         "secondary_damage": 1,
         "secondary_distance": 375,
-        "slot": 8,
+        "slot": 4,
         "weight": 5
     },
     "weapon_bts_flaregun": {
@@ -2597,7 +2597,7 @@
         "primary_maxammo": 6,
         "reload_anim": 3,
         "reload_empty_anim": 3,
-        "slot": 8,
+        "slot": 4,
         "weight": 15
     },
     "weapon_bts_flashlight": {
@@ -2606,7 +2606,7 @@
         "flashlight_drain": 0.8,
         "flashlight_reload": 2.5,
         "name": "Flashlight",
-        "position": 11,
+        "position": 5,
         "primary_cooldown": 0.375,
         "primary_damage": 7,
         "primary_distance": 32,
@@ -2623,7 +2623,7 @@
         "primary_miss_cooldown": 0.625,
         "secondary_cooldown": 0.5,
         "secondary_trained_cooldown": 0.5,
-        "slot": 8
+        "slot": 4
     },
     "weapon_bts_glock": {
         "deploy_time": 0.45,
@@ -2814,7 +2814,7 @@
         "deploy_time": 0.66,
         "max_clip": -1,
         "name": "Hand grenade",
-        "position": 7,
+        "position": 11,
         "primary_damage": 130,
         "primary_distance": 900,
         "primary_dropammo": 1,
@@ -2822,7 +2822,7 @@
         "secondary_cooldown": 0.8,
         "secondary_damage": 130,
         "secondary_distance": 250,
-        "slot": 8,
+        "slot": 4,
         "weight": 20
     },
     "weapon_bts_knife": {
@@ -2866,7 +2866,7 @@
         "deploy_time": 1.0,
         "max_clip": 30,
         "name": "M4A1 with M203",
-        "position": 11,
+        "position": 7,
         "primary_accuracy": {
             "crouch": 0.012,
             "crouch_trained": 0.009,
@@ -2898,7 +2898,7 @@
         ],
         "secondary_dropammo": 1,
         "secondary_maxammo": 10,
-        "slot": 5,
+        "slot": 3,
         "weight": 5
     },
     "weapon_bts_m16sd": {
@@ -2906,7 +2906,7 @@
         "deploy_time": 1.0,
         "max_clip": 30,
         "name": "M4A1 Suppressed with M203",
-        "position": 12,
+        "position": 8,
         "primary_accuracy": {
             "crouch": 0.012,
             "crouch_trained": 0.009,
@@ -2938,14 +2938,14 @@
         ],
         "secondary_dropammo": 1,
         "secondary_maxammo": 10,
-        "slot": 5,
+        "slot": 3,
         "weight": 5
     },
     "weapon_bts_m4": {
         "deploy_time": 1.2,
         "max_clip": 30,
         "name": "M4A1",
-        "position": 9,
+        "position": 5,
         "primary_accuracy": {
             "crouch": 0.012,
             "crouch_trained": 0.009,
@@ -2970,14 +2970,14 @@
         "reload_anim": 3,
         "reload_empty_anim": 3,
         "reload_sound": "bts_rc/weapons/fidget_3.wav",
-        "slot": 5,
+        "slot": 3,
         "weight": 5
     },
     "weapon_bts_m4sd": {
         "deploy_time": 1.2,
         "max_clip": 30,
         "name": "M4A1 Suppressed",
-        "position": 10,
+        "position": 6,
         "primary_accuracy": {
             "crouch": 0.012,
             "crouch_trained": 0.009,
@@ -3002,14 +3002,14 @@
         "reload_anim": 3,
         "reload_empty_anim": 3,
         "reload_sound": "bts_rc/weapons/fidget_3.wav",
-        "slot": 5,
+        "slot": 3,
         "weight": 5
     },
     "weapon_bts_m79": {
         "deploy_time": 1.03,
         "max_clip": 1,
         "name": "M79 Grenade launcher",
-        "position": 13,
+        "position": 2,
         "primary_cooldown": 1.0,
         "primary_damage": 130.0,
         "primary_dropammo": 1,
@@ -3017,14 +3017,14 @@
         "primary_trained_cooldown": 1.0,
         "reload_anim": 2,
         "reload_empty_anim": 2,
-        "slot": 6,
+        "slot": 7,
         "weight": 20
     },
     "weapon_bts_mp5": {
         "deploy_time": 0.6,
         "max_clip": 30,
         "name": "H&K MP5A3",
-        "position": 6,
+        "position": 9,
         "primary_accuracy": {
             "crouch": 0.010,
             "crouch_trained": 0.008,
@@ -3049,14 +3049,14 @@
         "reload_anim": 3,
         "reload_empty_anim": 3,
         "reload_sound": "bts_rc/weapons/mp5_clip.wav",
-        "slot": 3,
+        "slot": 2,
         "weight": 5
     },
     "weapon_bts_mp5gl": {
         "deploy_time": 0.6,
         "max_clip": 50,
         "name": "H&K MP5A3 with M203",
-        "position": 7,
+        "position": 10,
         "primary_accuracy": {
             "crouch": 0.010,
             "crouch_trained": 0.008,
@@ -3090,7 +3090,7 @@
         "secondary_dropammo": 1,
         "secondary_maxammo": 10,
         "secondary_trained_cooldown": 2.5,
-        "slot": 3,
+        "slot": 2,
         "tertiary_cooldown": 0.5,
         "tertiary_trained_cooldown": 0.5,
         "weight": 5
@@ -3206,7 +3206,7 @@
         "laser_size": 0.1,
         "max_clip": 6,
         "name": ".357 Colt Python",
-        "position": 6,
+        "position": 12,
         "primary_accuracy": {
             "crouch": 0.008,
             "crouch_trained": 0.006,
@@ -3231,14 +3231,14 @@
         "reload_anim": 3,
         "reload_empty_anim": 3,
         "secondary_cooldown": 0.5,
-        "slot": 4,
+        "slot": 1,
         "weight": 10
     },
     "weapon_bts_saw": {
         "deploy_time": 1.0,
         "max_clip": 100,
         "name": "M249",
-        "position": 7,
+        "position": 5,
         "primary_accuracy": {
             "crouch": 0.009,
             "crouch_trained": 0.005,
@@ -3264,14 +3264,14 @@
         "reload_empty_anim": 2,
         "reload_sound": "bts_rc/weapons/saw_reload.wav",
         "reload_time": 3.78,
-        "slot": 6,
+        "slot": 5,
         "weight": 20
     },
     "weapon_bts_sawsd": {
         "deploy_time": 1.0,
         "max_clip": 100,
         "name": "M249 Suppressed",
-        "position": 8,
+        "position": 6,
         "primary_accuracy": {
             "crouch": 0.009,
             "crouch_trained": 0.005,
@@ -3297,7 +3297,7 @@
         "reload_empty_anim": 2,
         "reload_sound": "bts_rc/weapons/saw_reload.wav",
         "reload_time": 3.78,
-        "slot": 6,
+        "slot": 5,
         "weight": 20
     },
     "weapon_bts_sbshotgun": {
@@ -3307,7 +3307,7 @@
         "flashlight_reload": 2.5,
         "max_clip": 6,
         "name": "Mossberg 500",
-        "position": 6,
+        "position": 11,
         "primary_cooldown": 0.85,
         "primary_damage": 16,
         "primary_dropammo": 3,
@@ -3362,7 +3362,7 @@
         "deploy_time": 1.0,
         "max_clip": 8,
         "name": "Spas-12 Special",
-        "position": 7,
+        "position": 12,
         "primary_cooldown": 0.85,
         "primary_damage": 18,
         "primary_dropammo": 3,
@@ -3402,7 +3402,7 @@
         "deploy_time": 1.0,
         "max_clip": 5,
         "name": "M40A1 with NVS",
-        "position": 6,
+        "position": 5,
         "primary_accuracy": {
             "crouch": 0.0025,
             "crouch_trained": 0.0020,
@@ -3431,7 +3431,7 @@
         ],
         "scope_fov": 18,
         "secondary_cooldown": 0.5,
-        "slot": 7,
+        "slot": 6,
         "weight": 10
     },
     "weapon_bts_spanner": {
@@ -3459,7 +3459,7 @@
         "deploy_time": 1.0,
         "max_clip": 5,
         "name": "S&W 637",
-        "position": 8,
+        "position": 11,
         "primary_accuracy": {
             "crouch": 0.015,
             "crouch_trained": 0.005,
@@ -3481,14 +3481,14 @@
         },
         "primary_maxammo": 60,
         "primary_trained_cooldown": 0.25,
-        "slot": 4,
+        "slot": 1,
         "weight": 10
     },
     "weapon_bts_uzi": {
         "deploy_time": 1.275,
         "max_clip": 20,
         "name": "Mini-Uzi",
-        "position": 8,
+        "position": 7,
         "primary_accuracy": {
             "crouch": 0.01,
             "crouch_trained": 0.008,
@@ -3513,14 +3513,14 @@
         "reload_anim": 3,
         "reload_empty_anim": 3,
         "reload_sound": "bts_rc/weapons/fidget1.wav",
-        "slot": 3,
+        "slot": 2,
         "weight": 10
     },
     "weapon_bts_uzisd": {
         "deploy_time": 1.1,
         "max_clip": 20,
         "name": "Mini-Uzi Suppressed",
-        "position": 9,
+        "position": 8,
         "primary_accuracy": {
             "crouch": 0.01,
             "crouch_trained": 0.008,
@@ -3545,7 +3545,7 @@
         "reload_anim": 3,
         "reload_empty_anim": 3,
         "reload_sound": "bts_rc/weapons/fidget1.wav",
-        "slot": 3,
+        "slot": 2,
         "weight": 10
     },
     "weapon_bts_xbow": {
@@ -3567,7 +3567,7 @@
         ],
         "scope_fov": 20,
         "secondary_cooldown": 0.5,
-        "slot": 7,
+        "slot": 6,
         "weight": 10
     },
     "weapon_crowbar": {
@@ -3608,11 +3608,11 @@
     "weapon_medkit": {
         "deploy_time": 0.6,
         "name": "Medical Defibrilator",
-        "position": 8,
+        "position": 7,
         "primary_cooldown": 2.0,
         "primary_maxammo": 120,
         "secondary_cooldown": 2.0,
-        "slot": 8,
+        "slot": 4,
         "tertiary_cooldown": 2.0
     },
     "weapons": {
