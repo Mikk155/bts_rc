@@ -46,6 +46,7 @@
 #include "Melee/pipewrench"
 #include "Melee/broom"
 #include "Melee/spanner"
+#include "Melee/sledgehammer"
 
 // Special
 #include "Special/medkit"
