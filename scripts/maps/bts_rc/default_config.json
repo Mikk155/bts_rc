@@ -2410,7 +2410,7 @@
         "primary_miss_cooldown": 1.25,
         "primary_miss_trained_cooldown": 0.9,
         "primary_trained_cooldown": 0.4,
-        "secondary_cooldown": 0.5,
+        "secondary_cooldown": 1.25,
         "secondary_damage": 13,
         "secondary_distance": 45,
         "secondary_kickback": {
@@ -3238,7 +3238,7 @@
         "deploy_time": 1.0,
         "max_clip": 100,
         "name": "M249",
-        "position": 5,
+        "position": 6,
         "primary_accuracy": {
             "crouch": 0.009,
             "crouch_trained": 0.005,
@@ -3271,7 +3271,7 @@
         "deploy_time": 1.0,
         "max_clip": 100,
         "name": "M249 Suppressed",
-        "position": 6,
+        "position": 7,
         "primary_accuracy": {
             "crouch": 0.009,
             "crouch_trained": 0.005,
@@ -3381,6 +3381,7 @@
             0.0
         ],
         "primary_trained_cooldown": 0.85,
+		"secondary_cooldown": 1.5,
         "secondary_damage": 18,
         "secondary_kickback": {
             "crouch": 16.8,

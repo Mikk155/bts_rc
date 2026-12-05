@@ -186,16 +186,16 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
         return false;
     }
 
-    protected CSprite@ sprite( Vector &in VecPos )
+    protected CSprite@ sprite( Vector &in VecPos, const RGBA &in c )
     {
         CSprite@ spr = g_EntityFuncs.CreateSprite( "sprites/glow01.spr", VecPos, true );
 
         if( spr !is null )
         {
             spr.AnimateAndDie( 1 / this.interval );
-            spr.pev.rendercolor.x = this.color.r;
-            spr.pev.rendercolor.y = this.color.g;
-            spr.pev.rendercolor.z = this.color.b;
+            spr.pev.rendercolor.x = c.r;
+            spr.pev.rendercolor.y = c.g;
+            spr.pev.rendercolor.z = c.b;
             return @spr;
         }
 
@@ -220,6 +220,13 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
         if( !callback( monster, enemy, vecEnd ) )
             return EntityOverridenAction::None;
 
+        // Sentries hacked with the screwdriver (see screwdriver.as) shoot green lasers
+        RGBA beam = this.color;
+        bool hacked = false;
+
+        if( userData.get( "sentry_hacked", hacked ) && hacked )
+            beam = RGBA( 0, 255, 0, this.color.a );
+
         Vector VecStart;
 
         int boneController;
@@ -234,13 +241,13 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
         CSprite@ spr;
 
         // Glow
-        if( ( @spr = sprite( VecStart ) ) !is null )
+        if( ( @spr = sprite( VecStart, beam ) ) !is null )
         {
             spr.pev.rendermode = kRenderGlow;
             spr.pev.renderamt = this.color.a;
         }
 
-        if( ( @spr = sprite( tr.vecEndPos ) ) !is null )
+        if( ( @spr = sprite( tr.vecEndPos, beam ) ) !is null )
         {
             spr.pev.rendermode = kRenderTransAdd;
             spr.pev.renderamt = this.color.a / 2;
@@ -249,7 +256,7 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
             {
                 Player::ScreenFade::Create()
                     .SetPlayer( cast<CBasePlayer@>(enemy) )
-                    .SetColor( this.color )
+                    .SetColor( beam )
                     .SetDuration( 0.1f, this.interval + 0.1f )
                     .SetFlag( FFADE::FFADE_MODULATE )
                     .SetPriority(1)
@@ -266,9 +273,9 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
                 m.WriteCoord( VecStart.y );
                 m.WriteCoord( VecStart.z );
                 m.WriteByte( 8 );   // radius
-                m.WriteByte( this.color.r );
-                m.WriteByte( this.color.g );
-                m.WriteByte( this.color.b );
+                m.WriteByte( beam.r );
+                m.WriteByte( beam.g );
+                m.WriteByte( beam.b );
                 m.WriteByte( clientInterval );
                 m.WriteByte( 1 );
             m.End();
@@ -280,9 +287,9 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
                 m.WriteCoord( tr.vecEndPos.y );
                 m.WriteCoord( tr.vecEndPos.z );
                 m.WriteByte( 8 );
-                m.WriteByte( this.color.r );
-                m.WriteByte( this.color.g );
-                m.WriteByte( this.color.b );
+                m.WriteByte( beam.r );
+                m.WriteByte( beam.g );
+                m.WriteByte( beam.b );
                 m.WriteByte( clientInterval );
                 m.WriteByte( 1 );
             m.End();
@@ -302,9 +309,9 @@ final class ASAimingLasersConfig : EntityOverriden, IConfigurable
                 m.WriteByte( clientInterval );
                 m.WriteByte( 1 );
                 m.WriteByte( 0 );
-                m.WriteByte( this.color.r );
-                m.WriteByte( this.color.g );
-                m.WriteByte( this.color.b );
+                m.WriteByte( beam.r );
+                m.WriteByte( beam.g );
+                m.WriteByte( beam.b );
                 m.WriteByte( this.color.a );
                 m.WriteByte( 0 );
             m.End();
