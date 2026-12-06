@@ -60,6 +60,8 @@ final class ASWeaponSpannerConfig : ASWeaponConfig
         g_SoundSystem.PrecacheSound( "weapons/cbar_hitbod3.wav" );
         g_SoundSystem.PrecacheSound( "buttons/button3.wav" );
         g_SoundSystem.PrecacheSound( "buttons/button10.wav" );
+        g_SoundSystem.PrecacheSound( "weapons/cbar_hit1.wav" );
+        g_SoundSystem.PrecacheSound( "weapons/cbar_hit2.wav" );
         ASWeaponConfig::Precache();
     }
 }
@@ -202,9 +204,7 @@ class weapon_bts_spanner : BTS_MeleeWeapon // disable-line W120
 
         string classname = entity.GetClassname();
 
-        // return ( classname == "monster_sentry" || classname == "monster_turret" || classname == "monster_miniturret" );
-
-	return ( classname == "monster_sentry" );
+        return ( classname == "monster_sentry" || classname == "monster_turret" || classname == "monster_miniturret" );
     }
 
     void RepairHud( const string&in text, float hold, int r = 255, int g = 255, int b = 255 )

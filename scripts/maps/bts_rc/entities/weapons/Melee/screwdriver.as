@@ -46,7 +46,7 @@ int   SD_HACK_BAR_SEGMENTS  = 16;     // HUD bar length (16 = 2 segments per hit
 string SD_HACKED_KEY        = "sentry_hacked"; // userdata flag, also read by lasers.as
 
 // Your 3-skin sentry model, under its own file name so no other sentry.mdl can be loaded in its place
-const string SD_SENTRY_MODEL = "models/bts_rc/monsters/sentry.mdl";
+string SD_SENTRY_MODEL = "models/bts_rc/monsters/sentry.mdl";
 
 // Put the captured model and skin on a hacked sentry
 void SD_ApplyCapturedLook( CBaseEntity@ sentry )
