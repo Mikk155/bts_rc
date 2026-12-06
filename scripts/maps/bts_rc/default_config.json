@@ -2454,7 +2454,7 @@
         },
         "primary_miss_cooldown": 1.25,
         "primary_miss_trained_cooldown": 0.9,
-        "primary_trained_cooldown": 0.4,
+        "primary_trained_cooldown": 0.7,
         "secondary_cooldown": 1.25,
         "secondary_damage": 13,
         "secondary_distance": 45,
