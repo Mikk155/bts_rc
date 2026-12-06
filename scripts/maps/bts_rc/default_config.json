@@ -646,28 +646,28 @@
     "dynamic_equipment": {
         "active": true,
         "ammo_357": [
-            1,
+            3,
             6
         ],
         "ammo_556": [
-            30,
-            200
+            80,
+            160
         ],
         "ammo_556clip": [
-            6,
+            15,
             30
         ],
         "ammo_762": [
-            1,
+            3,
             5
         ],
         "ammo_9mmAR": [
-            1,
-            50
+            15,
+            30
         ],
         "ammo_9mmbox": [
-            1,
-            80
+            70,
+            120
         ],
         "ammo_9mmclip": [
             8,
@@ -675,11 +675,11 @@
         ],
         "ammo_ARgrenades": [
             1,
-            5
+            2
         ],
         "ammo_buckshot": [
-            3,
-            8
+            6,
+            13
         ],
         "ammo_crossbow": [
             2,
@@ -690,12 +690,12 @@
             60
         ],
         "ammo_uziclip": [
-            1,
+            10,
             20
         ],
         "bts_battery": [
             1,
-            5
+            1
         ],
         "item_bts_armorvest": [
             20,
@@ -710,19 +710,19 @@
             30
         ],
         "item_bts_skeleton": [
-            5,
-            30
+            20,
+            40
         ],
         "item_bts_sprayaid": [
-            5,
-            50
+            15,
+            25
         ],
         "weapon_bts_chemlight": [
             1,
             3
         ],
         "weapon_bts_eagle": [
-            1,
+            4,
             9
         ],
         "weapon_bts_flamethrower": [
@@ -755,38 +755,38 @@
         ],
         "weapon_bts_handgrenade": [
             1,
-            4
+            1
         ],
         "weapon_bts_m16": [
             15,
-            50
+            30
         ],
         "weapon_bts_m16sd": [
             15,
-            50
+            30
         ],
         "weapon_bts_m4": [
             15,
-            50
+            30
         ],
         "weapon_bts_m4sd": [
             15,
-            50
+            30
         ],
         "weapon_bts_m79": [
-            15,
-            50
+            1,
+            5
         ],
         "weapon_bts_mp5": [
-            5,
-            40
+            15,
+            30
         ],
         "weapon_bts_mp5gl": [
-            5,
-            40
+            25,
+            50
         ],
         "weapon_bts_python": [
-            1,
+            3,
             6
         ],
         "weapon_bts_saw": [
@@ -798,11 +798,11 @@
             100
         ],
         "weapon_bts_sbshotgun": [
-            1,
+            6,
             12
         ],
         "weapon_bts_shotgun": [
-            1,
+            6,
             12
         ],
         "weapon_bts_sniperrifle": [
@@ -810,15 +810,15 @@
             8
         ],
         "weapon_bts_sw637": [
-            2,
+            5,
             8
         ],
         "weapon_bts_uzi": [
-            7,
+            15,
             30
         ],
         "weapon_bts_uzisd": [
-            7,
+            15,
             30
         ],
         "weapon_bts_xbow": [
