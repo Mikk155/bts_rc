@@ -1805,6 +1805,51 @@
                     "weapon_bts_spanner"
                 ]
             },
+			 "Operative46": {
+                "description": "Demolition Man",
+                "items": [
+                    "weapon_bts_sledgehammer",
+					"weapon_bts_flashlight"
+                ]
+            },
+			"Operative47": {
+                "description": "Raver",
+                "items": [
+                    "weapon_bts_chemlight",
+					"weapon_bts_chemlight",
+					"weapon_bts_chemlight",
+					"weapon_bts_chemlight",
+					"weapon_bts_chemlight",
+					"weapon_bts_flashlight"
+                ]
+            },
+			"Operative48": {
+                "description": "Hazard Course Security",
+                "items": [
+                    "weapon_bts_m16",
+					"weapon_bts_flashlight",
+					"ammo_556clip",
+					"ammo_556clip",
+					"ammo_ARgrenades"
+                ]
+            },
+			"Operative49": {
+                "description": "Enlightenment",
+                "items": [
+                    "weapon_bts_flashlight",
+					"weapon_bts_flaregun",
+					"weapon_bts_flare",
+					"weapon_bts_flare",
+					"weapon_bts_flare",
+					"weapon_bts_flare",
+					"weapon_bts_flare",
+					"weapon_bts_chemlight",
+					"weapon_bts_chemlight",
+					"weapon_bts_chemlight",
+					"weapon_bts_chemlight",
+					"weapon_bts_chemlight"
+                ]
+            },
             "Operative5": {
                 "description": "off-duty maintenance",
                 "items": [
