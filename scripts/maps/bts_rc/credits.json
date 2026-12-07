@@ -1,10 +1,17 @@
 {
     "$schema": "credits_schema.json",
 
-    "fadetime": 2.0,
-
+    "screen_fadein": 1.0,
+    "screen_fadetime": 1.0,
+    "screen_fadeout": 1.0,
     "target": "credits_cam1",
     "delay": 2.0,
+
+    "music": "music\bts_rc_credits.ogg",
+    "music_2": "music\bts_rc_credits_alt.ogg",
+    "music_3": "music\bts_rc_credits_alt2.ogg",
+    "music_4": "music\bts_rc_credits_alt3.ogg",
+    "music_5": "music\bts_rc_credits_alt4.ogg",
 
     "captions":
     [
@@ -14,13 +21,8 @@
             "y": -1.0,
             "fadeintime": 1.0,
             "fadeouttime": 1.0,
-			"holdtime": 10.0,
-			"target": "credits_cam1",
-			"music": "music\bts_rc_credits.ogg",
-			"music_2": "music\bts_rc_credits_alt.ogg",
-			"music_3": "music\bts_rc_credits_alt2.ogg",
-			"music_4": "music\bts_rc_credits_alt3.ogg",
-			"music_5": "music\bts_rc_credits_alt4.ogg",
+            "holdtime": 10.0,
+            "target": "credits_cam1",
             "fxtime": 1.0,
             "effect": 1,
             "rgb2": [ 230, 230, 230 ],
@@ -29,9 +31,9 @@
         },
         {
             "rgb": [ 230, 230, 230 ],
-			"fadeintime": 1.0,
+            "fadeintime": 1.0,
             "fadeouttime": 1.0,
-			"holdtime": 5.0,
+            "holdtime": 5.0,
             "message": "The true scale of the Resonance Cascade is only now beginning to reveal itself.\nThe entire planet is plunged into a desperate war against an invasion of alien fauna,\nas reality itself begins to fracture.\nPortal Storms engulf the world, tearing open gateways to unknown dimensions.\nBut the Xen invasion is only the beginning.\n\nSomething far more dangerous is coming."
         },
         {
@@ -45,13 +47,15 @@
         {
             "scroll_think": 0.04,
             "rgb": [ 230, 230, 230 ],
-			"fadetime": 2.0,
+            "screen_fadein": 1.0,
+            "screen_fadetime": 1.0,
+            "screen_fadeout": 1.0,
             "message": "Lead Scripting:\n\nMikk115"
         },
         {
             "scroll_think": 0.04,
             "rgb": [ 230, 230, 230 ],
-			"target": "credits_cam2",
+            "target": "credits_cam2",
             "message": "Weapons created by:\n\nArasefiq\nRizulix\n Mad\n Mikk155"
         },
         {
@@ -61,15 +65,17 @@
             "message": "Map scripts by:\nMikk155\nMad\nGaftherman\nRizulix\nNero"
         },
         {
-			"fadetime": 2.0,
+            "screen_fadein": 1.0,
+            "screen_fadetime": 1.0,
+            "screen_fadeout": 1.0,
             "message": "Custom Zombies\nCustom Opsrey\nCustom Robot Enforcer\n Created by:\n\n Gauna"
         },
         {
-			"target": "credits_cam3",
-			"target_2": "credits_cam3",
-			"target_3": "credits_cam4",
-			"target_4": "credits_cam4",
-			"target_5": "credits_cam4",
+            "target": "credits_cam3",
+            "target_2": "credits_cam3",
+            "target_3": "credits_cam4",
+            "target_4": "credits_cam4",
+            "target_5": "credits_cam4",
             "message": "Player class sounds\n Created by:\n\nArasefiq\nMikk115"
         },
         {
@@ -82,11 +88,13 @@
             "message": "Custom NPCs\nCreated by:\nGauna\nNero\nMikk155"
         },
         {
-			"fadetime": 2.0,
+            "screen_fadein": 1.0,
+            "screen_fadetime": 1.0,
+            "screen_fadeout": 1.0,
             "message": "Map Testers:\n\nAdambean\nArasefiq\nDarekstar\nDatSat\nDefer\nErty\nFaLco"
         },
         {
-			"target": "credits_cam5",
+            "target": "credits_cam5",
             "message": "Map Testers:\n\nFaravid\nForan\nGauna\nGeneric\nGrunt\nHondrid\nJPolito"
         },
         {
@@ -99,11 +107,13 @@
             "message": "Entity and Scripting Support:\n\nErty\nGrunt\nH2\nHondrid"
         },
         {
-			"fadetime": 2.0,
+            "screen_fadein": 1.0,
+            "screen_fadetime": 1.0,
+            "screen_fadeout": 1.0,
             "message": "Entity and Scripting Support:\n\nMikk115\nSparks\nSoctom\nTrempler"
         },
         {
-			"target": "credits_cam6",
+            "target": "credits_cam6",
             "message": "Additional Scripting by:\n\nArasefiq\nErty\nGaftherman\nHondrid"
         },
         {
@@ -116,11 +126,13 @@
             "message": "Music by:\n\nFour-Nines\nkegerat0r\nShiek Yerbouti\nRobert._\nCO.Ag Music"
         },
         {
-			"fadetime": 2.0,
+            "screen_fadein": 1.0,
+            "screen_fadetime": 1.0,
+            "screen_fadeout": 1.0,
             "message": "Additional Models:\n\nDAVLevels\nFreeslave\nGauna\nKerncore\nMTB"
         },
         {
-			"target": "credits_cam7",
+            "target": "credits_cam7",
             "message": "Additional Models:\n\nRusty\nRyor\nThe303\nSV BOY\nTEXHAPb!!!"
         },
         {
@@ -133,11 +145,13 @@
             "message": "Sprites by:\n\nGearbox\nFaLco\nKEZAEIV\nSven co-op team\nRaptorSKA"
         },
         {
-			"fadetime": 2.0,
+            "screen_fadein": 1.0,
+            "screen_fadetime": 1.0,
+            "screen_fadeout": 1.0,
             "message": "Sprites by:\n\nSV BOY\nTEXHAPb!!!\nValve\nVika"
         },
         {
-			"target": "credits_cam8",
+            "target": "credits_cam8",
             "message": "Custom Textures:\n\nGearbox\nMrFloyd\nRaptorSKA\nValve"
         },
         {
@@ -150,16 +164,18 @@
             "message": "Voice Actors:\n\nMrFailz as Maintenance Man #1\nSkillbreed as Maintenance Man #2\nYoMustDie as Grunt Voice #2\nZasli as Grunt Voice #4"
         },
         {
-			"fadetime": 2.0,
+            "screen_fadein": 1.0,
+            "screen_fadetime": 1.0,
+            "screen_fadeout": 1.0,
             "message": "Map Testing Servers:\n\nMap Roulette\nSbmesh Community\nRebels Pub Community\nS/v/en Co-op Community"
         },
         {
             "scroll": false,
-			"target": "credits_cam9e",
-			"target_2": "credits_cam9e",
-			"target_3": "credits_cam9m",
-			"target_4": "credits_cam9p",
-			"target_5": "credits_cam9t",
+            "target": "credits_cam9e",
+            "target_2": "credits_cam9e",
+            "target_3": "credits_cam9m",
+            "target_4": "credits_cam9p",
+            "target_5": "credits_cam9t",
             "message": "This Project was made possible\nThanks to the Goldsource and Sven Co-op community\nI would like to personally thank everybody\nwho took part in testing and providing feedback\nthis has easily been the most stressful project\nI have ever worked on."
         },
         {

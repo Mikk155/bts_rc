@@ -4,10 +4,13 @@
     "unevaluatedProperties": false,
     "required":
     [
-        "fadetime",
-        "target",
-        "delay",
         "captions"
+    ],
+    "allOf":
+    [
+        {
+            "$ref": "#/$defs/shared"
+        }
     ],
     "properties":
     {
@@ -16,25 +19,40 @@
             "type": "string",
             "description": "Reference to the JSON schema file used for validation and editor hinting."
         },
-        "schema":
+        "music":
         {
             "type": "string",
-            "description": "Schema file name used by the project tooling. This is the property used by credits.json."
+            "description": "Music to play when there is not a specific difficulty music defined."
         },
-        "fadetime":
-        {
-            "type": "number",
-            "description": "Initial screen fade duration in seconds. The entity starts the first caption after twice this value."
-        },
-        "target":
+        "music_0":
         {
             "type": "string",
-            "description": "Targetname fired by env_credits after the initial fade."
+            "description": "Music to play when difficulty is 0."
         },
-        "delay":
+        "music_1":
         {
-            "type": "number",
-            "description": "Delay in seconds used when firing the top-level target."
+            "type": "string",
+            "description": "Music to play when difficulty is 1."
+        },
+        "music_2":
+        {
+            "type": "string",
+            "description": "Music to play when difficulty is 2."
+        },
+        "music_3":
+        {
+            "type": "string",
+            "description": "Music to play when difficulty is 3."
+        },
+        "music_4":
+        {
+            "type": "string",
+            "description": "Music to play when difficulty is 4."
+        },
+        "music_5":
+        {
+            "type": "string",
+            "description": "Music to play when difficulty is 5."
         },
         "captions":
         {
@@ -45,12 +63,19 @@
                 "type": "object",
                 "description": "One caption parsed into an ASCaption. Caption properties persist until explicitly changed by a later entry; message, target, and delay are cleared for every new entry.",
                 "unevaluatedProperties": false,
+                "allOf":
+                [
+                    {
+                        "$ref": "#/$defs/shared"
+                    }
+                ],
                 "required":
                 [
                     "message"
                 ],
                 "properties":
                 {
+                    "shared": { "$ref": "#/$defs/shared" },
                     "message":
                     {
                         "type": "string",
@@ -159,16 +184,6 @@
                     {
                         "type": "number",
                         "description": "Scrolling update interval in seconds."
-                    },
-                    "target":
-                    {
-                        "type": "string",
-                        "description": "Targetname fired when this caption is first displayed."
-                    },
-                    "delay":
-                    {
-                        "type": "number",
-                        "description": "Delay in seconds before firing this caption's target."
                     }
                 }
             }
@@ -176,29 +191,97 @@
     },
     "$defs":
     {
-        "color":
+        "shared":
         {
-            "type": "array",
-            "description": "RGB color in red, green, blue order.",
-            "prefixItems":
-            [
+            "type": "object",
+            "properties":
+            {
+                "screen_fadetime":
                 {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 255
+                    "type": "number",
+                    "description": "Hold time duration for screen fade."
                 },
+                "screen_fadein":
                 {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 255
+                    "type": "number",
+                    "description": "Fade in time duration for screen fade."
                 },
+                "screen_fadeout":
                 {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 255
+                    "type": "number",
+                    "description": "Fade out time duration for screen fade."
+                },
+                "target":
+                {
+                    "type": "string",
+                    "description": "Target to fire when there is not a specific difficulty target defined."
+                },
+                "delay":
+                {
+                    "type": "number",
+                    "description": "Delay in seconds before firing 'target'"
+                },
+                "target_0":
+                {
+                    "type": "string",
+                    "description": "Target to fire when difficulty is 0."
+                },
+                "delay_0":
+                {
+                    "type": "number",
+                    "description": "Delay in seconds before firing 'target_0'"
+                },
+                "target_1":
+                {
+                    "type": "string",
+                    "description": "Target to fire when difficulty is 1."
+                },
+                "delay_1":
+                {
+                    "type": "number",
+                    "description": "Delay in seconds before firing 'target_1'"
+                },
+                "target_2":
+                {
+                    "type": "string",
+                    "description": "Target to fire when difficulty is 2."
+                },
+                "delay_2":
+                {
+                    "type": "number",
+                    "description": "Delay in seconds before firing 'target_2'"
+                },
+                "target_3":
+                {
+                    "type": "string",
+                    "description": "Target to fire when difficulty is 3."
+                },
+                "delay_3":
+                {
+                    "type": "number",
+                    "description": "Delay in seconds before firing 'target_3'"
+                },
+                "target_4":
+                {
+                    "type": "string",
+                    "description": "Target to fire when difficulty is 4."
+                },
+                "delay_4":
+                {
+                    "type": "number",
+                    "description": "Delay in seconds before firing 'target_4'"
+                },
+                "target_5":
+                {
+                    "type": "string",
+                    "description": "Target to fire when difficulty is 5."
+                },
+                "delay_5":
+                {
+                    "type": "number",
+                    "description": "Delay in seconds before firing 'target_5'"
                 }
-            ],
-            "items": false
+            }
         }
     }
 }
