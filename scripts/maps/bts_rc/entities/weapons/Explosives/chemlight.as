@@ -44,7 +44,7 @@ final class ASWeaponChemlightConfig : ASWeaponConfig, ASMChemlightConfig
 
     const string& get_primary_ammo() override
     {
-        return "Trip Mine";
+        return "Satchel";
     }
 
     const string& get_primary_ammoentity() override

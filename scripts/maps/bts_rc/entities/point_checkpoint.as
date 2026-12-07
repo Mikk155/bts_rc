@@ -37,7 +37,7 @@ final class point_checkpoint : ScriptBaseAnimating
 
         g_EntityFuncs.SetOrigin( self, self.pev.origin );
 
-        g_EntityFuncs.SetSize( self.pev, Vector( -64, -64, -36 ), Vector( 64, 64, 36 ) );
+        g_EntityFuncs.SetSize( self.pev, Vector( -50, -50, -30 ), Vector( 50, 50, 30 ) );
 
         self.pev.sequence = 0;
         self.pev.frame = 0;

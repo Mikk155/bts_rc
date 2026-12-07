@@ -62,10 +62,10 @@ final class ASWeaponPoolstickConfig : ASWeaponConfig
 
     void Precache() override
     {
-        g_SoundSystem.PrecacheSound( "weapons/cbar_miss1.wav" );
-        g_SoundSystem.PrecacheSound( "weapons/cbar_hitbod1.wav" );
-        g_SoundSystem.PrecacheSound( "weapons/cbar_hitbod2.wav" );
-        g_SoundSystem.PrecacheSound( "weapons/cbar_hitbod3.wav" );
+        g_SoundSystem.PrecacheSound( "weapons/ps_miss1.wav" );
+        g_SoundSystem.PrecacheSound( "weapons/ps_hit1.wav" );
+        g_SoundSystem.PrecacheSound( "weapons/ps_hit2.wav" );
+        g_SoundSystem.PrecacheSound( "weapons/ps_hit3.wav" );
         g_SoundSystem.PrecacheSound( "debris/wood1.wav" );
         g_SoundSystem.PrecacheSound( "debris/wood2.wav" );
         ASWeaponConfig::Precache();
@@ -141,7 +141,7 @@ final class weapon_bts_poolstick : BTS_MeleeWeapon // disable-line W120
 
         if( miss )
         {
-            this.PlaySound( "weapons/cbar_miss1.wav" );
+            this.PlaySound( "bts_rc/weapons/ps_miss1.wav" );
         }
         else
         {
@@ -151,9 +151,9 @@ final class weapon_bts_poolstick : BTS_MeleeWeapon // disable-line W120
             {
                 switch( RandomUint(2) )
                 {
-                    case 0: PlaySound( "bts_rc/weapons/cbar_hitbod3.wav" ); break;
-                    case 1: PlaySound( "bts_rc/weapons/cbar_hitbod2.wav" ); break;
-                    case 2: PlaySound( "bts_rc/weapons/cbar_hitbod1.wav" ); break;
+                    case 0: PlaySound( "bts_rc/weapons/ps_hit1.wav" ); break;
+                    case 1: PlaySound( "bts_rc/weapons/ps_hit2.wav" ); break;
+                    case 2: PlaySound( "bts_rc/weapons/ps_hit3.wav" ); break;
                 }
             }
             else if( this.IsBrush(hit) )

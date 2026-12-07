@@ -630,7 +630,7 @@ void UpdatePlayerData( CBasePlayer@ player, const Classification&in classify )
     switch( classify )
     {
         case Classification::HEV: SerPlayerDurability( player, 100, 100 ); break;
-        case Classification::Hazard: SerPlayerDurability( player, 75, 75 ); break;
+        case Classification::Hazard: SerPlayerDurability( player, 50, 50 ); break;
         default: SerPlayerDurability( player, 50, 50 ); break;
     }
 }

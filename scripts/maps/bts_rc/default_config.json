@@ -52,10 +52,15 @@
             },
             "bts_barney2": {
                 "classify": 0,
-                "hands": 0,
+                "hands": 7,
                 "voice": "barney"
             },
             "bts_barney3": {
+                "classify": 0,
+                "hands": 0,
+                "voice": "barney"
+            },
+			"bts_barney4": {
                 "classify": 0,
                 "hands": 0,
                 "voice": "barney"
@@ -163,7 +168,7 @@
             "bts_op_hgrunt": {
                 "classify": 5,
                 "hands": 9,
-                "voice": "soldier"
+                "voice": "soldier_special"
             },
             "bts_op_hurt": {
                 "classify": 5,
@@ -189,11 +194,6 @@
                 "classify": 5,
                 "hands": 6,
                 "voice": "barney"
-            },
-            "bts_op_sigma": {
-                "classify": 5,
-                "hands": 6,
-                "voice": "construction"
             },
             "bts_op_signal": {
                 "classify": 5,
@@ -254,6 +254,11 @@
                 "classify": 1,
                 "hands": 1,
                 "voice": "scientist"
+            },
+			"bts_vet": {
+                "classify": 0,
+                "hands": 0,
+                "voice": "barney"
             }
         },
         "voice_profiles": {
@@ -385,6 +390,25 @@
                         "fgrunt/pain6.wav"
                     ]
                 }
+            },
+			"soldier_special": {
+                "killed": {
+                    "sounds": [
+                        "hgrunt/gr_die1.wav",
+                        "hgrunt/gr_die2.wav",
+						"hgrunt/gr_die3.wav"
+                    ]
+                },
+                "takedamage": {
+                    "cooldown": 1,
+                    "sounds": [
+                        "hgrunt/gr_pain1.wav",
+                        "hgrunt/gr_pain2.wav",
+                        "hgrunt/gr_pain3.wav",
+                        "hgrunt/gr_pain4.wav",
+                        "hgrunt/gr_pain5.wav"
+                    ]
+                }
             }
         }
     },
@@ -466,8 +490,6 @@
             "ammo_buckshot",
             "ammo_crossbow",
             "grenade",
-            "grenade",
-            "grenade",
             "item_bts_sprayaid",
             "item_healthkit"
         ],
@@ -481,8 +503,6 @@
             "ammo_bts_sw637",
             "ammo_bts_sw637",
             "ammo_bts_sw637",
-            "grenade",
-            "grenade",
             "grenade",
             "item_bts_sprayaid",
             "item_healthkit"
@@ -513,8 +533,6 @@
             "ammo_9mmclip",
             "ammo_buckshot",
             "ammo_bts_sw637",
-            "grenade",
-            "grenade",
             "grenade",
             "item_bts_sprayaid",
             "item_healthkit",
@@ -573,9 +591,6 @@
             "ammo_357",
             "ammo_buckshot",
             "ammo_bts_sw637",
-            "grenade",
-            "grenade",
-            "grenade",
             "item_bts_hevbattery",
             "item_bts_sprayaid"
         ],
@@ -587,7 +602,6 @@
             "ammo_357",
             "ammo_9mmclip",
             "ammo_medkit",
-            "grenade",
             "item_bts_sprayaid",
             "item_bts_sprayaid"
         ],
@@ -615,8 +629,7 @@
             "",
             "",
             "ammo_357",
-            "ammo_9mmclip",
-            "grenade"
+            "ammo_9mmclip"
         ],
         "zworker": [
             "",
@@ -633,28 +646,28 @@
     "dynamic_equipment": {
         "active": true,
         "ammo_357": [
-            1,
+            3,
             6
         ],
         "ammo_556": [
-            30,
-            200
+            80,
+            160
         ],
         "ammo_556clip": [
-            6,
+            15,
             30
         ],
         "ammo_762": [
-            1,
+            3,
             5
         ],
         "ammo_9mmAR": [
-            1,
-            50
+            15,
+            30
         ],
         "ammo_9mmbox": [
-            1,
-            80
+            70,
+            120
         ],
         "ammo_9mmclip": [
             8,
@@ -662,11 +675,11 @@
         ],
         "ammo_ARgrenades": [
             1,
-            5
+            2
         ],
         "ammo_buckshot": [
-            3,
-            8
+            6,
+            13
         ],
         "ammo_crossbow": [
             2,
@@ -677,12 +690,12 @@
             60
         ],
         "ammo_uziclip": [
-            1,
+            10,
             20
         ],
         "bts_battery": [
             1,
-            5
+            1
         ],
         "item_bts_armorvest": [
             20,
@@ -697,19 +710,19 @@
             30
         ],
         "item_bts_skeleton": [
-            5,
-            30
+            20,
+            40
         ],
         "item_bts_sprayaid": [
-            5,
-            50
+            15,
+            25
         ],
         "weapon_bts_chemlight": [
             1,
             3
         ],
         "weapon_bts_eagle": [
-            1,
+            4,
             9
         ],
         "weapon_bts_flamethrower": [
@@ -742,38 +755,38 @@
         ],
         "weapon_bts_handgrenade": [
             1,
-            4
+            1
         ],
         "weapon_bts_m16": [
             15,
-            50
+            30
         ],
         "weapon_bts_m16sd": [
             15,
-            50
+            30
         ],
         "weapon_bts_m4": [
             15,
-            50
+            30
         ],
         "weapon_bts_m4sd": [
             15,
-            50
+            30
         ],
         "weapon_bts_m79": [
-            15,
-            50
+            1,
+            5
         ],
         "weapon_bts_mp5": [
-            5,
-            40
+            15,
+            30
         ],
         "weapon_bts_mp5gl": [
-            5,
-            40
+            25,
+            50
         ],
         "weapon_bts_python": [
-            1,
+            3,
             6
         ],
         "weapon_bts_saw": [
@@ -785,11 +798,11 @@
             100
         ],
         "weapon_bts_sbshotgun": [
-            1,
+            6,
             12
         ],
         "weapon_bts_shotgun": [
-            1,
+            6,
             12
         ],
         "weapon_bts_sniperrifle": [
@@ -797,15 +810,15 @@
             8
         ],
         "weapon_bts_sw637": [
-            2,
+            5,
             8
         ],
         "weapon_bts_uzi": [
-            7,
+            15,
             30
         ],
         "weapon_bts_uzisd": [
-            7,
+            15,
             30
         ],
         "weapon_bts_xbow": [
@@ -844,7 +857,9 @@
                     "Research3",
                     "Research4",
                     "Research5",
-                    "Research6"
+                    "Research6",
+					"Research7",
+					"Research8"
                 ],
                 "description": "%1 entered the simulation as science team member\nEquiped with %2",
                 "notice": [
@@ -1790,6 +1805,51 @@
                     "weapon_bts_spanner"
                 ]
             },
+			 "Operative46": {
+                "description": "Demolition Man",
+                "items": [
+                    "weapon_bts_sledgehammer",
+					"weapon_bts_flashlight"
+                ]
+            },
+			"Operative47": {
+                "description": "Raver",
+                "items": [
+                    "weapon_bts_chemlight",
+					"weapon_bts_chemlight",
+					"weapon_bts_chemlight",
+					"weapon_bts_chemlight",
+					"weapon_bts_chemlight",
+					"weapon_bts_flashlight"
+                ]
+            },
+			"Operative48": {
+                "description": "Hazard Course Security",
+                "items": [
+                    "weapon_bts_m16",
+					"weapon_bts_flashlight",
+					"ammo_556clip",
+					"ammo_556clip",
+					"ammo_ARgrenades"
+                ]
+            },
+			"Operative49": {
+                "description": "Enlightenment",
+                "items": [
+                    "weapon_bts_flashlight",
+					"weapon_bts_flaregun",
+					"weapon_bts_flare",
+					"weapon_bts_flare",
+					"weapon_bts_flare",
+					"weapon_bts_flare",
+					"weapon_bts_flare",
+					"weapon_bts_chemlight",
+					"weapon_bts_chemlight",
+					"weapon_bts_chemlight",
+					"weapon_bts_chemlight",
+					"weapon_bts_chemlight"
+                ]
+            },
             "Operative5": {
                 "description": "off-duty maintenance",
                 "items": [
@@ -2011,6 +2071,57 @@
                     "weapon_medkit"
                 ]
             },
+			"Research7": {
+                "description": "Spanner, Defibrillator",
+                "entities": [
+                    {
+                        "classname": "item_inventory",
+                        "carried_hidden": "1",
+                        "description": "Blackmesa Research Clearance Level 1",
+                        "display_name": "Research Keycard lvl 1",
+                        "holder_can_drop": "1",
+                        "holder_timelimit_wait_until_activated": "1",
+                        "item_icon": "bts_rc/inv_card_research.spr",
+                        "item_name": "Blackmesa_Research_Clearance_1",
+                        "model": "models/bts_rc/items/card.mdl",
+                        "return_timelimit": "999",
+                        "skin": "6",
+                        "target_cant_collect": "GAMEMODE_FULL_TXT",
+                        "target_on_collect": "GAMEMODE_D1B_RESEARCH_TXT",
+                        "weight": "1.0"
+                    }
+                ],
+                "items": [
+                    "weapon_bts_spanner",
+                    "weapon_medkit"
+                ]
+            },
+			"Research7": {
+                "description": "Spanner, Flashlight, Defibrillator",
+                "entities": [
+                    {
+                        "classname": "item_inventory",
+                        "carried_hidden": "1",
+                        "description": "Blackmesa Research Clearance Level 1",
+                        "display_name": "Research Keycard lvl 1",
+                        "holder_can_drop": "1",
+                        "holder_timelimit_wait_until_activated": "1",
+                        "item_icon": "bts_rc/inv_card_research.spr",
+                        "item_name": "Blackmesa_Research_Clearance_1",
+                        "model": "models/bts_rc/items/card.mdl",
+                        "return_timelimit": "999",
+                        "skin": "6",
+                        "target_cant_collect": "GAMEMODE_FULL_TXT",
+                        "target_on_collect": "GAMEMODE_D1B_RESEARCH_TXT",
+                        "weight": "1.0"
+                    }
+                ],
+                "items": [
+                    "weapon_bts_spanner",
+					"weapon_bts_flashlight",
+                    "weapon_medkit"
+                ]
+            },
             "Security1": {
                 "description": "M9 Beretta, Flashlight",
                 "entities": [
@@ -2069,7 +2180,36 @@
                     "weapon_bts_flashlight"
                 ]
             },
-            "Security3": {
+			"Security3": {
+                "description": "Colt Python, Flashlight",
+                "entities": [
+                    {
+                        "classname": "item_inventory",
+                        "carried_hidden": "1",
+                        "description": "Blackmesa Security Clearance Level 1",
+                        "display_name": "Security Keycard lvl 1",
+                        "holder_can_drop": "1",
+                        "holder_timelimit_wait_until_activated": "1",
+                        "item_group": "security",
+                        "item_icon": "bts_rc/inv_card_security.spr",
+                        "item_name": "Blackmesa_Security_Clearance_1",
+                        "model": "models/bts_rc/items/card.mdl",
+                        "return_timelimit": "999",
+                        "skin": "7",
+                        "target_cant_collect": "GAMEMODE_FULL_TXT",
+                        "target_on_collect": "GAMEMODE_D1_SECURITY_TXT",
+                        "weight": "1.0"
+                    }
+                ],
+                "items": [
+                    "weapon_bts_python",
+                    "ammo_357",
+                    "item_bts_armorvest",
+                    "item_bts_helmet",
+                    "weapon_bts_flashlight"
+                ]
+            },
+            "Security4": {
                 "description": "Glock 17, Flashlight",
                 "entities": [
                     {
@@ -2099,7 +2239,7 @@
                     "weapon_bts_flashlight"
                 ]
             },
-            "Security4": {
+            "Security5": {
                 "description": "Glock 17F, Flashlight",
                 "entities": [
                     {
@@ -2129,7 +2269,7 @@
                     "weapon_bts_flashlight"
                 ]
             },
-            "Security5": {
+            "Security6": {
                 "description": "Smith & Wesson 637, Flashlight",
                 "entities": [
                     {
@@ -2160,7 +2300,7 @@
                     "weapon_bts_flashlight"
                 ]
             },
-            "Security6": {
+            "Security7": {
                 "description": "Mossberg 500, Flashlight",
                 "entities": [
                     {
@@ -2314,8 +2454,8 @@
         },
         "primary_miss_cooldown": 1.25,
         "primary_miss_trained_cooldown": 0.9,
-        "primary_trained_cooldown": 0.4,
-        "secondary_cooldown": 0.5,
+        "primary_trained_cooldown": 0.7,
+        "secondary_cooldown": 1.25,
         "secondary_damage": 13,
         "secondary_distance": 45,
         "secondary_kickback": {
@@ -2341,12 +2481,12 @@
         "name": "Beretta M9",
         "position": 8,
         "primary_accuracy": {
-            "crouch": 0.012,
-            "crouch_trained": 0.0054,
-            "run": 0.06,
-            "run_trained": 0.015708,
+            "crouch": 0.02,
+            "crouch_trained": 0.006,
+            "run": 0.05,
+            "run_trained": 0.015,
             "stand": 0.03,
-            "stand_trained": 0.006
+            "stand_trained": 0.007
         },
         "primary_cooldown": 0.15,
         "primary_damage": 15,
@@ -2406,7 +2546,7 @@
         "deploy_time": 0.75,
         "max_clip": -1,
         "name": "Chemlight",
-        "position": 12,
+        "position": 8,
         "primary_damage": 1,
         "primary_distance": 750,
         "primary_dropammo": 1,
@@ -2414,7 +2554,7 @@
         "secondary_cooldown": 1.0,
         "secondary_damage": 1,
         "secondary_distance": 375,
-        "slot": 8,
+        "slot": 4,
         "weight": 5
     },
     "weapon_bts_eagle": {
@@ -2424,14 +2564,14 @@
         "laser_size": 0.1,
         "max_clip": 9,
         "name": ".357 Desert Eagle",
-        "position": 7,
+        "position": 13,
         "primary_accuracy": {
-            "crouch": 0.02,
-            "crouch_trained": 0.009,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.008,
+            "crouch_trained": 0.006,
+            "run": 0.02,
+            "run_trained": 0.006,
+            "stand": 0.03,
+            "stand_trained": 0.001
         },
         "primary_cooldown": 0.5,
         "primary_damage": 65,
@@ -2450,7 +2590,7 @@
         "reload_empty_anim": 7,
         "reload_time": 1.5,
         "secondary_cooldown": 0.5,
-        "slot": 4,
+        "slot": 1,
         "weight": 10
     },
     "weapon_bts_flamethrower": {
@@ -2458,14 +2598,14 @@
         "fire_duration": 1,
         "max_clip": -1,
         "name": "Flamethrower",
-        "position": 6,
+        "position": 1,
         "primary_cooldown": 0.1,
         "primary_damage": 8,
         "primary_distance": 800,
         "primary_dropammo": 40,
         "primary_maxammo": 200,
         "primary_trained_cooldown": 0.1,
-        "slot": 6,
+        "slot": 7,
         "weight": 30
     },
     "weapon_bts_flare": {
@@ -2484,7 +2624,7 @@
         "secondary_cooldown": 1.0,
         "secondary_damage": 1,
         "secondary_distance": 375,
-        "slot": 8,
+        "slot": 4,
         "weight": 5
     },
     "weapon_bts_flaregun": {
@@ -2502,7 +2642,7 @@
         "primary_maxammo": 6,
         "reload_anim": 3,
         "reload_empty_anim": 3,
-        "slot": 8,
+        "slot": 4,
         "weight": 15
     },
     "weapon_bts_flashlight": {
@@ -2511,7 +2651,7 @@
         "flashlight_drain": 0.8,
         "flashlight_reload": 2.5,
         "name": "Flashlight",
-        "position": 11,
+        "position": 5,
         "primary_cooldown": 0.375,
         "primary_damage": 7,
         "primary_distance": 32,
@@ -2528,7 +2668,7 @@
         "primary_miss_cooldown": 0.625,
         "secondary_cooldown": 0.5,
         "secondary_trained_cooldown": 0.5,
-        "slot": 8
+        "slot": 4
     },
     "weapon_bts_glock": {
         "deploy_time": 0.45,
@@ -2536,12 +2676,12 @@
         "name": "Glock 17",
         "position": 6,
         "primary_accuracy": {
-            "crouch": 0.015,
-            "crouch_trained": 0.005,
-            "run": 0.06,
-            "run_trained": 0.02618,
-            "stand": 0.03,
-            "stand_trained": 0.01
+            "crouch": 0.008,
+            "crouch_trained": 0.006,
+            "run": 0.07,
+            "run_trained": 0.015,
+            "stand": 0.011,
+            "stand_trained": 0.007
         },
         "primary_cooldown": 0.15,
         "primary_damage": 15,
@@ -2561,12 +2701,12 @@
         "reload_empty_anim": 5,
         "reload_sound": "bts_rc/weapons/9mm_clip.wav",
         "secondary_accuracy": {
-            "crouch": 0.02,
+            "crouch": 0.03,
             "crouch_trained": 0.01,
-            "run": 0.4,
-            "run_trained": 0.2618,
-            "stand": 0.2,
-            "stand_trained": 0.1
+            "run": 0.1,
+            "run_trained": 0.04,
+            "stand": 0.06,
+            "stand_trained": 0.009
         },
         "secondary_cooldown": 0.1,
         "secondary_kickback": {
@@ -2591,12 +2731,12 @@
         "name": "Glock 17 with Flashlight",
         "position": 9,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.02,
+            "crouch_trained": 0.006,
+            "run": 0.08,
+            "run_trained": 0.015,
+            "stand": 0.04,
+            "stand_trained": 0.007
         },
         "primary_cooldown": 0.15,
         "primary_damage": 15,
@@ -2633,12 +2773,12 @@
         "name": "Glock 18",
         "position": 10,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.02,
+            "crouch_trained": 0.006,
+            "run": 0.08,
+            "run_trained": 0.015,
+            "stand": 0.04,
+            "stand_trained": 0.007
         },
         "primary_cooldown": 0.5,
         "primary_damage": 15,
@@ -2657,12 +2797,12 @@
         "reload_empty_anim": 5,
         "reload_sound": "bts_rc/weapons/9mm_clip.wav",
         "secondary_accuracy": {
-            "crouch": 0.05,
-            "crouch_trained": 0.01,
-            "run": 0.2,
-            "run_trained": 0.05236,
-            "stand": 0.1,
-            "stand_trained": 0.02
+            "crouch": 0.02,
+            "crouch_trained": 0.006,
+            "run": 0.08,
+            "run_trained": 0.015,
+            "stand": 0.04,
+            "stand_trained": 0.007
         },
         "secondary_cooldown": 0.08,
         "secondary_damage": 15,
@@ -2687,12 +2827,12 @@
         "name": "Glock 17 Special",
         "position": 7,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.007,
+            "crouch_trained": 0.006,
+            "run": 0.06,
+            "run_trained": 0.014,
+            "stand": 0.010,
+            "stand_trained": 0.006
         },
         "primary_cooldown": 0.15,
         "primary_damage": 16,
@@ -2719,7 +2859,7 @@
         "deploy_time": 0.66,
         "max_clip": -1,
         "name": "Hand grenade",
-        "position": 7,
+        "position": 11,
         "primary_damage": 130,
         "primary_distance": 900,
         "primary_dropammo": 1,
@@ -2727,7 +2867,7 @@
         "secondary_cooldown": 0.8,
         "secondary_damage": 130,
         "secondary_distance": 250,
-        "slot": 8,
+        "slot": 4,
         "weight": 20
     },
     "weapon_bts_knife": {
@@ -2771,14 +2911,14 @@
         "deploy_time": 1.0,
         "max_clip": 30,
         "name": "M4A1 with M203",
-        "position": 11,
+        "position": 7,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.012,
+            "crouch_trained": 0.009,
+            "run": 0.045,
+            "run_trained": 0.025,
+            "stand": 0.025,
+            "stand_trained": 0.015
         },
         "primary_cooldown": 0.1,
         "primary_damage": 23,
@@ -2803,7 +2943,7 @@
         ],
         "secondary_dropammo": 1,
         "secondary_maxammo": 10,
-        "slot": 5,
+        "slot": 3,
         "weight": 5
     },
     "weapon_bts_m16sd": {
@@ -2811,14 +2951,14 @@
         "deploy_time": 1.0,
         "max_clip": 30,
         "name": "M4A1 Suppressed with M203",
-        "position": 12,
+        "position": 8,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.012,
+            "crouch_trained": 0.009,
+            "run": 0.045,
+            "run_trained": 0.025,
+            "stand": 0.025,
+            "stand_trained": 0.015
         },
         "primary_cooldown": 0.1,
         "primary_damage": 24,
@@ -2843,21 +2983,21 @@
         ],
         "secondary_dropammo": 1,
         "secondary_maxammo": 10,
-        "slot": 5,
+        "slot": 3,
         "weight": 5
     },
     "weapon_bts_m4": {
         "deploy_time": 1.2,
         "max_clip": 30,
         "name": "M4A1",
-        "position": 9,
+        "position": 5,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.012,
+            "crouch_trained": 0.009,
+            "run": 0.045,
+            "run_trained": 0.025,
+            "stand": 0.025,
+            "stand_trained": 0.015
         },
         "primary_cooldown": 0.09,
         "primary_damage": 22,
@@ -2875,21 +3015,21 @@
         "reload_anim": 3,
         "reload_empty_anim": 3,
         "reload_sound": "bts_rc/weapons/fidget_3.wav",
-        "slot": 5,
+        "slot": 3,
         "weight": 5
     },
     "weapon_bts_m4sd": {
         "deploy_time": 1.2,
         "max_clip": 30,
         "name": "M4A1 Suppressed",
-        "position": 10,
+        "position": 6,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.012,
+            "crouch_trained": 0.009,
+            "run": 0.045,
+            "run_trained": 0.025,
+            "stand": 0.025,
+            "stand_trained": 0.015
         },
         "primary_cooldown": 0.09,
         "primary_damage": 22,
@@ -2907,14 +3047,14 @@
         "reload_anim": 3,
         "reload_empty_anim": 3,
         "reload_sound": "bts_rc/weapons/fidget_3.wav",
-        "slot": 5,
+        "slot": 3,
         "weight": 5
     },
     "weapon_bts_m79": {
         "deploy_time": 1.03,
         "max_clip": 1,
         "name": "M79 Grenade launcher",
-        "position": 13,
+        "position": 2,
         "primary_cooldown": 1.0,
         "primary_damage": 130.0,
         "primary_dropammo": 1,
@@ -2922,21 +3062,21 @@
         "primary_trained_cooldown": 1.0,
         "reload_anim": 2,
         "reload_empty_anim": 2,
-        "slot": 6,
+        "slot": 7,
         "weight": 20
     },
     "weapon_bts_mp5": {
         "deploy_time": 0.6,
         "max_clip": 30,
         "name": "H&K MP5A3",
-        "position": 6,
+        "position": 9,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.010,
+            "crouch_trained": 0.008,
+            "run": 0.035,
+            "run_trained": 0.017,
+            "stand": 0.02,
+            "stand_trained": 0.009
         },
         "primary_cooldown": 0.083,
         "primary_damage": 17,
@@ -2954,21 +3094,21 @@
         "reload_anim": 3,
         "reload_empty_anim": 3,
         "reload_sound": "bts_rc/weapons/mp5_clip.wav",
-        "slot": 3,
+        "slot": 2,
         "weight": 5
     },
     "weapon_bts_mp5gl": {
         "deploy_time": 0.6,
         "max_clip": 50,
         "name": "H&K MP5A3 with M203",
-        "position": 7,
+        "position": 10,
         "primary_accuracy": {
-            "crouch": 0.025,
-            "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "crouch": 0.010,
+            "crouch_trained": 0.008,
+            "run": 0.035,
+            "run_trained": 0.017,
+            "stand": 0.02,
+            "stand_trained": 0.009
         },
         "primary_cooldown": 0.083,
         "primary_damage": 17,
@@ -2995,7 +3135,7 @@
         "secondary_dropammo": 1,
         "secondary_maxammo": 10,
         "secondary_trained_cooldown": 2.5,
-        "slot": 3,
+        "slot": 2,
         "tertiary_cooldown": 0.5,
         "tertiary_trained_cooldown": 0.5,
         "weight": 5
@@ -3111,14 +3251,14 @@
         "laser_size": 0.1,
         "max_clip": 6,
         "name": ".357 Colt Python",
-        "position": 6,
+        "position": 12,
         "primary_accuracy": {
-            "crouch": 0.05,
-            "crouch_trained": 0.005,
-            "run": 0.2,
-            "run_trained": 0.02618,
-            "stand": 0.1,
-            "stand_trained": 0.01
+            "crouch": 0.008,
+            "crouch_trained": 0.006,
+            "run": 0.02,
+            "run_trained": 0.006,
+            "stand": 0.03,
+            "stand_trained": 0.001
         },
         "primary_cooldown": 0.75,
         "primary_damage": 66,
@@ -3136,21 +3276,21 @@
         "reload_anim": 3,
         "reload_empty_anim": 3,
         "secondary_cooldown": 0.5,
-        "slot": 4,
+        "slot": 1,
         "weight": 10
     },
     "weapon_bts_saw": {
         "deploy_time": 1.0,
         "max_clip": 100,
         "name": "M249",
-        "position": 7,
+        "position": 6,
         "primary_accuracy": {
-            "crouch": 0.025,
+            "crouch": 0.009,
             "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "run": 0.11,
+            "run_trained": 0.09,
+            "stand": 0.08,
+            "stand_trained": 0.03
         },
         "primary_cooldown": 0.09,
         "primary_damage": 22,
@@ -3169,21 +3309,21 @@
         "reload_empty_anim": 2,
         "reload_sound": "bts_rc/weapons/saw_reload.wav",
         "reload_time": 3.78,
-        "slot": 6,
+        "slot": 5,
         "weight": 20
     },
     "weapon_bts_sawsd": {
         "deploy_time": 1.0,
         "max_clip": 100,
         "name": "M249 Suppressed",
-        "position": 8,
+        "position": 7,
         "primary_accuracy": {
-            "crouch": 0.025,
+            "crouch": 0.009,
             "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "run": 0.11,
+            "run_trained": 0.09,
+            "stand": 0.08,
+            "stand_trained": 0.03
         },
         "primary_cooldown": 0.09,
         "primary_damage": 23,
@@ -3202,7 +3342,7 @@
         "reload_empty_anim": 2,
         "reload_sound": "bts_rc/weapons/saw_reload.wav",
         "reload_time": 3.78,
-        "slot": 6,
+        "slot": 5,
         "weight": 20
     },
     "weapon_bts_sbshotgun": {
@@ -3212,7 +3352,7 @@
         "flashlight_reload": 2.5,
         "max_clip": 6,
         "name": "Mossberg 500",
-        "position": 6,
+        "position": 11,
         "primary_cooldown": 0.85,
         "primary_damage": 16,
         "primary_dropammo": 3,
@@ -3267,7 +3407,7 @@
         "deploy_time": 1.0,
         "max_clip": 8,
         "name": "Spas-12 Special",
-        "position": 7,
+        "position": 12,
         "primary_cooldown": 0.85,
         "primary_damage": 18,
         "primary_dropammo": 3,
@@ -3286,6 +3426,7 @@
             0.0
         ],
         "primary_trained_cooldown": 0.85,
+		"secondary_cooldown": 1.5,
         "secondary_damage": 18,
         "secondary_kickback": {
             "crouch": 16.8,
@@ -3307,10 +3448,10 @@
         "deploy_time": 1.0,
         "max_clip": 5,
         "name": "M40A1 with NVS",
-        "position": 6,
+        "position": 5,
         "primary_accuracy": {
-            "crouch": 0.005,
-            "crouch_trained": 0.0025,
+            "crouch": 0.0025,
+            "crouch_trained": 0.0020,
             "run": 0.02,
             "run_trained": 0.01,
             "stand": 0.01,
@@ -3336,7 +3477,7 @@
         ],
         "scope_fov": 18,
         "secondary_cooldown": 0.5,
-        "slot": 7,
+        "slot": 6,
         "weight": 10
     },
     "weapon_bts_spanner": {
@@ -3364,14 +3505,14 @@
         "deploy_time": 1.0,
         "max_clip": 5,
         "name": "S&W 637",
-        "position": 8,
+        "position": 11,
         "primary_accuracy": {
-            "crouch": 0.025,
+            "crouch": 0.015,
             "crouch_trained": 0.005,
-            "run": 0.1,
-            "run_trained": 0.02618,
-            "stand": 0.05,
-            "stand_trained": 0.01
+            "run": 0.05,
+            "run_trained": 0.015,
+            "stand": 0.018,
+            "stand_trained": 0.007
         },
         "primary_cooldown": 0.25,
         "primary_damage": 19,
@@ -3386,21 +3527,21 @@
         },
         "primary_maxammo": 60,
         "primary_trained_cooldown": 0.25,
-        "slot": 4,
+        "slot": 1,
         "weight": 10
     },
     "weapon_bts_uzi": {
         "deploy_time": 1.275,
         "max_clip": 20,
         "name": "Mini-Uzi",
-        "position": 8,
+        "position": 7,
         "primary_accuracy": {
-            "crouch": 0.00875,
-            "crouch_trained": 0.0075,
-            "run": 0.035,
-            "run_trained": 0.0175,
-            "stand": 0.0175,
-            "stand_trained": 0.015
+            "crouch": 0.01,
+            "crouch_trained": 0.008,
+            "run": 0.04,
+            "run_trained": 0.03,
+            "stand": 0.02,
+            "stand_trained": 0.01
         },
         "primary_cooldown": 0.07,
         "primary_damage": 16,
@@ -3418,21 +3559,21 @@
         "reload_anim": 3,
         "reload_empty_anim": 3,
         "reload_sound": "bts_rc/weapons/fidget1.wav",
-        "slot": 3,
+        "slot": 2,
         "weight": 10
     },
     "weapon_bts_uzisd": {
         "deploy_time": 1.1,
         "max_clip": 20,
         "name": "Mini-Uzi Suppressed",
-        "position": 9,
+        "position": 8,
         "primary_accuracy": {
-            "crouch": 0.00875,
-            "crouch_trained": 0.0075,
-            "run": 0.035,
-            "run_trained": 0.0175,
-            "stand": 0.0175,
-            "stand_trained": 0.015
+            "crouch": 0.01,
+            "crouch_trained": 0.008,
+            "run": 0.04,
+            "run_trained": 0.03,
+            "stand": 0.02,
+            "stand_trained": 0.01
         },
         "primary_cooldown": 0.07,
         "primary_damage": 17,
@@ -3450,7 +3591,7 @@
         "reload_anim": 3,
         "reload_empty_anim": 3,
         "reload_sound": "bts_rc/weapons/fidget1.wav",
-        "slot": 3,
+        "slot": 2,
         "weight": 10
     },
     "weapon_bts_xbow": {
@@ -3472,7 +3613,7 @@
         ],
         "scope_fov": 20,
         "secondary_cooldown": 0.5,
-        "slot": 7,
+        "slot": 6,
         "weight": 10
     },
     "weapon_crowbar": {
@@ -3510,14 +3651,60 @@
         "slot": 0,
         "tertiary_damage": 17
     },
+    "weapon_bts_sledgehammer": {
+        "charge_full_damage": 150,
+        "charge_loop_time" : 1.0,
+        "charge_max_energy": 40,
+        "charge_min_energy": 20,
+        "charge_time": 2.5,
+        "charge_weak_damage": 30,
+        "deploy_time": 1.0,
+        "energy_regen_delay": 3.0,
+        "energy_regen_interval": 0.8,
+        "name": "Sledgehammer",
+        "position": 15,
+        "primary_cooldown": 1.5,
+        "primary_damage": 35,
+        "primary_distance": 38,
+        "primary_dropammo": 0,
+        "primary_kickback": {
+            "crouch": -3.5,
+            "crouch_trained": -2.8,
+            "run": -8.5,
+            "run_trained": -6.0,
+            "stand": -5.0,
+            "stand_trained": -4.0
+        },
+        "primary_maxammo": 100,
+        "primary_miss_cooldown": 1.7,
+        "primary_miss_trained_cooldown": 1.5,
+        "primary_trained_cooldown": 1.3,
+        "secondary_cooldown": 2.5,
+        "secondary_damage": 100,
+        "secondary_distance": 42,
+        "secondary_kickback": {
+            "crouch": -5.6,
+            "crouch_trained": -4.5,
+            "run": -13.6,
+            "run_trained": -9.6,
+            "stand": -8.0,
+            "stand_trained": -6.4
+        },
+        "secondary_miss_cooldown": 3.0,
+        "secondary_miss_trained_cooldown": 2.7,
+        "secondary_trained_cooldown": 2.2,
+        "slot": 0,
+        "subsequent_hits_deduction": 1.0,
+        "weight": 15
+    },
     "weapon_medkit": {
         "deploy_time": 0.6,
         "name": "Medical Defibrilator",
-        "position": 8,
+        "position": 7,
         "primary_cooldown": 2.0,
         "primary_maxammo": 120,
         "secondary_cooldown": 2.0,
-        "slot": 8,
+        "slot": 4,
         "tertiary_cooldown": 2.0
     },
     "weapons": {
