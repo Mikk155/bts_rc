@@ -278,6 +278,10 @@ final class ASGruntEngineer : EntityOverriden, IConfigurable
         CBaseEntity@ sentry = g_EntityFuncs.Create( "monster_sentry", vecPos, g_vecZero, true, monster.edict() );
         g_EntityFuncs.DispatchKeyValue( sentry.edict(), "displayname", "H.E.C.U. Automatic Sentry MK1" );
         g_EntityFuncs.DispatchKeyValue( sentry.edict(), "classify", "4" );
+
+        if( RandomUint( 1, monster ) == 0 )
+            sentry.pev.spawnflags |= 32;
+
         sentry.pev.angles.y = monster.pev.angles.y;
         sentry.pev.targetname = "sentry_" + monster.GetTargetname();
         Entity@ handle = Entity( sentry );
