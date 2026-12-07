@@ -136,7 +136,7 @@ class weapon_bts_flamethrower : BTS_FireWeapon // disable-line W120
         --ammo1;
         player.m_rgAmmo( self.m_iPrimaryAmmoType, ammo1 );
 
-        PlaySound( "bts_rc/weapons/flmfire2.wav", 1.0f, PITCH_NORM, CHAN_WEAPON );
+        PlaySound( "bts_rc/weapons/flmfire2.wav", 1.0f, PITCH_NORM, ATTN_NORM, CHAN_WEAPON );
 
         player.m_iWeaponVolume = LOUD_GUN_VOLUME;
 

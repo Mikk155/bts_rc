@@ -113,7 +113,7 @@ class weapon_bts_flare : BTS_ThrowableWeapon
 
     bool Deploy() override
     {
-        PlaySound( "bts_rc/weapons/flare_deploy.wav", 0.6f, PITCH_NORM, CHAN_ITEM );
+        PlaySound( "bts_rc/weapons/flare_deploy.wav", 0.6f, PITCH_NORM, ATTN_NORM, CHAN_ITEM );
         return BTS_ThrowableWeapon::Deploy();
     }
 

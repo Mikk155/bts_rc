@@ -84,7 +84,7 @@ class weapon_bts_handgrenade : BTS_ThrowableWeapon // disable-line W119, W120
 
     bool Deploy() override
     {
-        PlaySound( "bts_rc/weapons/grenade_draw.wav", 0.6f, PITCH_NORM, CHAN_ITEM );
+        PlaySound( "bts_rc/weapons/grenade_draw.wav", 0.6f, PITCH_NORM, ATTN_NORM, CHAN_ITEM );
         return BTS_Weapon::Deploy();
     }
 
@@ -119,11 +119,11 @@ class weapon_bts_handgrenade : BTS_ThrowableWeapon // disable-line W119, W120
     {
         if( RandomUint( 1 ) == 0 )
         {
-            PlaySound( "bts_rc/weapons/grenade_throw1.wav", 1.0f, PITCH_NORM, CHAN_ITEM );
+            PlaySound( "bts_rc/weapons/grenade_throw1.wav", 1.0f, PITCH_NORM, ATTN_NORM, CHAN_ITEM );
         }
         else
         {
-            PlaySound( "bts_rc/weapons/grenade_throw2.wav", 1.0f, PITCH_NORM, CHAN_ITEM );
+            PlaySound( "bts_rc/weapons/grenade_throw2.wav", 1.0f, PITCH_NORM, ATTN_NORM, CHAN_ITEM );
         }
 
         PlayAnim( WeaponHandGrenadeAnim::Throw1, PLAYER_ANIM::PLAYER_ATTACK1 );
