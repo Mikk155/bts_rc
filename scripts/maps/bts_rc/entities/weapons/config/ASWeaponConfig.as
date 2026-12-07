@@ -144,13 +144,6 @@ bool ASWeaponConfigSchema = g_MapConfig.RegisterSchemaDefinition( "ASWeaponConfi
     {
         "type": "number"
     },
-    "subsequent_hits_deduction":
-    {
-        "type": "number",
-        "maximum": 1.0,
-        "minimum": 0.1,
-        "description": "Damage multiplier applied to consecutive hits."
-    },
     "primary_miss_cooldown":
     {
         "type": "number"
@@ -363,7 +356,6 @@ abstract class ASWeaponConfig : IConfigurable
     float primary_distance;
     float secondary_distance;
     float tertiary_distance;
-    float subsequent_hits_deduction = 0.5;
     float primary_miss_cooldown;
     float secondary_miss_cooldown;
     float primary_miss_trained_cooldown;
@@ -541,8 +533,6 @@ abstract class ASWeaponConfig : IConfigurable
         this.primary_distance = config.ValueOrDefault( "primary_distance", this.primary_distance, false, false );
         this.secondary_distance = config.ValueOrDefault( "secondary_distance", this.secondary_distance, false, false );
         this.tertiary_distance = config.ValueOrDefault( "tertiary_distance", this.tertiary_distance, false, false );
-
-        this.subsequent_hits_deduction = config.ValueOrDefault( "subsequent_hits_deduction", this.subsequent_hits_deduction, false, false );
 
         this.primary_miss_cooldown = config.ValueOrDefault( "primary_miss_cooldown", this.primary_cooldown, false, false );
         this.primary_miss_trained_cooldown = config.ValueOrDefault( "primary_miss_trained_cooldown", this.primary_miss_cooldown, false, false );

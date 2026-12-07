@@ -91,20 +91,16 @@ namespace weapons
 
             g_WeaponFuncs.ClearMultiDamage();
 
-            // subsequent swings do % less damage
-            float subsequent = config.subsequent_hits_deduction;
+            float damage;
 
             switch( type )
             {
-                case AttackType::Primary:
-                    subsequent = Math.max( 0.1, ( g_Engine.time > weapon.m_flNextPrimaryAttack + 1.0 ? 1.0 : subsequent ) );
-                    hit.TraceAttack( player.pev, config.primary_damage * subsequent, g_Engine.v_forward, tr, ( DMG_SLASH | DMG_CLUB | DMG_BTS_WEAPON ) );
-                break;
-                case AttackType::Secondary:
-                    subsequent = Math.max( 0.1, ( g_Engine.time > weapon.m_flNextSecondaryAttack + 1.0 ? 1.0 : subsequent ) );
-                    hit.TraceAttack( player.pev, config.secondary_damage * subsequent, g_Engine.v_forward, tr, ( DMG_SLASH | DMG_CLUB | DMG_BTS_WEAPON ) );
-                break;
+                case AttackType::Primary: damage = config.primary_damage; break;
+                case AttackType::Secondary: damage = config.secondary_damage; break;
+                case AttackType::Tertiary: damage = config.tertiary_damage; break;
             }
+
+            hit.TraceAttack( player.pev, damage, g_Engine.v_forward, tr, ( DMG_SLASH | DMG_CLUB | DMG_BTS_WEAPON ) );
 
             g_WeaponFuncs.ApplyMultiDamage( player.pev, player.pev );
         }

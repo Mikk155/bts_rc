@@ -2444,8 +2444,7 @@
         "secondary_miss_cooldown": 1.35,
         "secondary_miss_trained_cooldown": 1.0,
         "secondary_trained_cooldown": 0.25,
-        "slot": 0,
-        "subsequent_hits_deduction": 0.5
+        "slot": 0
     },
     "weapon_bts_beretta": {
         "deploy_time": 1.0,
@@ -2510,8 +2509,7 @@
         "primary_miss_cooldown": 0.67,
         "primary_miss_trained_cooldown": 0.52,
         "primary_trained_cooldown": 0.26,
-        "slot": 0,
-        "subsequent_hits_deduction": 0.5
+        "slot": 0
     },
     "weapon_bts_chemlight": {
         "chemlight_bounce_resistance": 0.7,
@@ -2878,7 +2876,6 @@
         "secondary_miss_trained_cooldown": 0.7,
         "secondary_trained_cooldown": 0.64,
         "slot": 0,
-        "subsequent_hits_deduction": 0.5,
         "weight": 10
     },
     "weapon_bts_m16": {
@@ -3148,7 +3145,6 @@
         "secondary_miss_trained_cooldown": 0.7,
         "secondary_trained_cooldown": 0.7,
         "slot": 0,
-        "subsequent_hits_deduction": 0.5,
         "weight": 10
     },
     "weapon_bts_pipewrench": {
@@ -3216,7 +3212,6 @@
         "secondary_miss_trained_cooldown": 0.75,
         "secondary_trained_cooldown": 0.7,
         "slot": 0,
-        "subsequent_hits_deduction": 0.5,
         "weight": 10
     },
     "weapon_bts_python": {
@@ -3375,7 +3370,6 @@
         "primary_miss_trained_cooldown": 0.5,
         "primary_trained_cooldown": 0.25,
         "slot": 0,
-        "subsequent_hits_deduction": 0.5,
         "weight": 10
     },
     "weapon_bts_shotgun": {
@@ -3462,7 +3456,7 @@
         "secondary_miss_trained_cooldown": 2.7,
         "secondary_trained_cooldown": 2.2,
         "slot": 0,
-        "subsequent_hits_deduction": 1.0,
+
         "weight": 15
     },
     "weapon_bts_sniperrifle": {
@@ -3519,8 +3513,7 @@
         "primary_miss_cooldown": 0.4,
         "primary_miss_trained_cooldown": 0.3,
         "primary_trained_cooldown": 0.2,
-        "slot": 0,
-        "subsequent_hits_deduction": 0.5
+        "slot": 0
     },
     "weapon_bts_sw637": {
         "deploy_time": 1.0,
