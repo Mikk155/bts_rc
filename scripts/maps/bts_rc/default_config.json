@@ -2442,7 +2442,7 @@
             "stand_trained": -1.5
         },
         "secondary_miss_cooldown": 1.35,
-        "secondary_miss_trained_cooldown": 1.0,
+        "secondary_miss_trained_cooldown": 1.20,
         "secondary_trained_cooldown": 0.25,
         "slot": 0
     },
