@@ -218,8 +218,10 @@ final class ASBlackOpsFlashbang : EntityOverriden, IConfigurable
         return EntityOverriden::AddEntity( entity, monster );
     }
 
+#if RUSH_TO_ENEMY
     private
         EHandle m_LastEnemy;
+#endif
 
     uint EntityThink( uint index, CBaseEntity@ entity, CBaseMonster@ monster ) override
     {
@@ -234,12 +236,13 @@ final class ASBlackOpsFlashbang : EntityOverriden, IConfigurable
 
             this.m_uiTrackingOwner = index;
 
+#if RUSH_TO_ENEMY
             monster.m_IdealActivity = ACT_RANGE_ATTACK2;
             monster.SetState( MONSTERSTATE::MONSTERSTATE_SCRIPT );
             monster.SetActivity( ACT_RANGE_ATTACK2 );
 
             this.m_LastEnemy = monster.m_hEnemy;
-
+#endif
             return EntityOverridenAction::Break;
         }
 
@@ -285,6 +288,7 @@ final class ASBlackOpsFlashbang : EntityOverriden, IConfigurable
                         FlashbangGrenade::Create( bestGrenade );
                         this.nextthink = g_Engine.time + this.throw_flash_cooldown;
 
+#if RUSH_TO_ENEMY
                         if( this.m_LastEnemy.IsValid() )
                         {
                             CBaseMonster@ monster = cast<CBaseMonster@>( ownerEntity );
@@ -292,6 +296,7 @@ final class ASBlackOpsFlashbang : EntityOverriden, IConfigurable
                             this.m_LastEnemy = EHandle();
                             monster.PushEnemy( enemy, enemy.pev.origin );
                         }
+#endif
                     }
                 }
             }
