@@ -121,11 +121,84 @@ final class ASGruntEngineer : EntityOverriden, IConfigurable
         return EntityOverriden::AddEntity( entity, monster );
     }
 
-    bool IsHullFree( const Vector &in vecPos )
+    bool FindSentryFloor( const Vector &in vecPos, CBaseEntity@ ignore, Vector &out vecFloor )
+    {
+        Vector vecStart = vecPos + Vector( 0.0, 0.0, 128.0 );
+        Vector vecEnd = vecPos - Vector( 0.0, 0.0, 512.0 );
+
+        for( int attempt = 0; attempt < 4; attempt++ )
+        {
+            TraceResult tr;
+            g_Utility.TraceLine(
+                vecStart,
+                vecEnd,
+                ignore_monsters,
+                ignore_glass,
+                ignore.edict(),
+                tr
+            );
+
+            if( tr.fStartSolid != 0 || tr.fAllSolid != 0 || tr.flFraction >= 1.0 )
+                return false;
+
+            if( tr.vecPlaneNormal.z >= 0.7 )
+            {
+                vecFloor = tr.vecEndPos;
+                return true;
+            }
+
+            vecStart = tr.vecEndPos - Vector( 0.0, 0.0, 1.0 );
+
+            if( vecStart.z <= vecEnd.z )
+                return false;
+        }
+
+        return false;
+    }
+
+    bool HasSentrySupport( const Vector &in vecFloor, CBaseEntity@ ignore )
+    {
+        for( int x = -1; x <= 1; x += 2 )
+        {
+            for( int y = -1; y <= 1; y += 2 )
+            {
+                Vector vecCorner = vecFloor + Vector( float( x * 12 ), float( y * 12 ), 0.0 );
+                TraceResult tr;
+                g_Utility.TraceLine(
+                    vecCorner + Vector( 0.0, 0.0, 4.0 ),
+                    vecCorner - Vector( 0.0, 0.0, 4.0 ),
+                    ignore_monsters,
+                    ignore_glass,
+                    ignore.edict(),
+                    tr
+                );
+
+                if( tr.fStartSolid != 0 || tr.fAllSolid != 0 || tr.flFraction >= 1.0 || tr.vecPlaneNormal.z < 0.7 )
+                    return false;
+
+                float flHeightDifference = tr.vecEndPos.z - vecFloor.z;
+
+                if( flHeightDifference < -4.0 || flHeightDifference > 4.0 )
+                    return false;
+            }
+        }
+
+        return true;
+    }
+
+    bool IsSentryVolumeFree( const Vector &in vecFloor )
     {
         TraceResult tr;
-        g_Utility.TraceHull( vecPos, vecPos, dont_ignore_monsters, head_hull, null, tr );
-        return ( tr.fStartSolid == 0 ) and ( tr.fAllSolid == 0 );
+        // Sweep the 32x32 head hull over 20 units to cover the sentry's 56-unit height.
+        g_Utility.TraceHull(
+            vecFloor + Vector( 0.0, 0.0, 18.0 ),
+            vecFloor + Vector( 0.0, 0.0, 38.0 ),
+            dont_ignore_monsters,
+            head_hull,
+            null,
+            tr
+        );
+        return tr.fStartSolid == 0 && tr.fAllSolid == 0 && tr.flFraction >= 1.0;
     }
 
     uint EntityThink( uint index, CBaseEntity@ entity, CBaseMonster@ monster ) override
@@ -172,26 +245,23 @@ final class ASGruntEngineer : EntityOverriden, IConfigurable
 
         Vector vecDir( cos( flAngRad ), sin( flAngRad ), 0.0 );
 
-        Vector vecPos = monster.pev.origin + vecDir * distance;
-
+        Vector vecPos;
+        Vector vecDesiredPos = monster.pev.origin + vecDir * distance;
         bool canSpawn = false;
 
-        if( !IsHullFree( vecPos ) )
+        for( int step = 0; step <= 6; step++ )
         {
-            for( int up = 0; up <= 4; up++ )
-            {
-                for( int step = 0; step <= 6; step++ )
-                {
-                    Vector vecTest = vecPos + vecDir * float( step * 24 ) + Vector( 0.0, 0.0, float( up * 16 ) );
+            Vector vecTest = vecDesiredPos + vecDir * float( step * 24 );
+            Vector vecFloor;
 
-                    if( IsHullFree( vecTest ) )
-                    {
-                        vecPos = vecTest;
-                        canSpawn = true;
-                        break;
-                    }
-                }
-            }
+            if( !FindSentryFloor( vecTest, monster, vecFloor )
+            || !HasSentrySupport( vecFloor, monster )
+            || !IsSentryVolumeFree( vecFloor ) )
+                continue;
+
+            vecPos = vecFloor;
+            canSpawn = true;
+            break;
         }
 
         if( !canSpawn )
