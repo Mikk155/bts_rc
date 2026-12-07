@@ -60,7 +60,6 @@ void __ExplodeFlashbangGrenade__( Entity&in handle )
     if( grenade is null )
         return;
 
-    g_SoundSystem.PlaySound( grenade.edict(), CHAN_AUTO, "mikk155/player/earringing.wav", 0.4f, ATTN_NORM, 0, PITCH_NORM );
     g_SoundSystem.PlaySound( grenade.edict(), CHAN_AUTO, "bts_rc/weapons/flashbang_pop.wav", 1.0f, ATTN_NORM, 0, PITCH_NORM );
 
     NetworkMessage m( MSG_PVS, NetworkMessages::SVC_TEMPENTITY, grenade.pev.origin );
@@ -108,23 +107,23 @@ void __ExplodeFlashbangGrenade__( Entity&in handle )
                 .SetFlag( FFADE::FFADE_INMUTABLE )
                 .SetPriority(4)
             .Send();
-        }
 
-        float flVolume = 1.0f - Math.clamp( flDistance / FlashbangGrenade::max_view_distance, 0.0f, 1.0f );
+            float flVolume = 1.0f - Math.clamp( flDistance / FlashbangGrenade::max_view_distance, 0.0f, 1.0f );
 
-        float side = DotProduct( g_Engine.v_right, vecToTarget );
+            float side = DotProduct( g_Engine.v_right, vecToTarget );
 
-        if( ( side < 0 ? -side : side ) < 0.2f )
-        {
-            g_SoundSystem.PlaySound( player.edict(), CHAN_AUTO, "mikk155/player/earringing.wav", flVolume, ATTN_NORM, 0, PITCH_NORM, player.entindex() );
-        }
-        else if( side > 0 )
-        {
-            g_SoundSystem.PlaySound( player.edict(), CHAN_AUTO, "mikk155/player/earringing_right.wav", flVolume, ATTN_NORM, 0, PITCH_NORM, player.entindex() );
-        }
-        else
-        {
-            g_SoundSystem.PlaySound( player.edict(), CHAN_AUTO, "mikk155/player/earringing_left.wav", flVolume, ATTN_NORM, 0, PITCH_NORM, player.entindex() );
+            if( ( side < 0 ? -side : side ) < 0.2f )
+            {
+                g_SoundSystem.PlaySound( player.edict(), CHAN_AUTO, "mikk155/player/earringing.wav", flVolume, ATTN_NORM, 0, PITCH_NORM, player.entindex() );
+            }
+            else if( side > 0 )
+            {
+                g_SoundSystem.PlaySound( player.edict(), CHAN_AUTO, "mikk155/player/earringing_right.wav", flVolume, ATTN_NORM, 0, PITCH_NORM, player.entindex() );
+            }
+            else
+            {
+                g_SoundSystem.PlaySound( player.edict(), CHAN_AUTO, "mikk155/player/earringing_left.wav", flVolume, ATTN_NORM, 0, PITCH_NORM, player.entindex() );
+            }
         }
     }
 
