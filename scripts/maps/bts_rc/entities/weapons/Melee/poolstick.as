@@ -145,7 +145,10 @@ final class weapon_bts_poolstick : BTS_MeleeWeapon // disable-line W120
         }
         else
         {
+            bool oldValue = g_WeaponsConfig.sparks_splash;
+            g_WeaponsConfig.sparks_splash = false;
             weapons::TraceEffects(tr);
+            g_WeaponsConfig.sparks_splash = oldValue;
 
             if( this.IsFlesh(hit) )
             {
