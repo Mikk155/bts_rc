@@ -58,7 +58,7 @@ abstract class ASWeaponScopeLightConfig : ASWeaponConfig
 
     void ToggleZoom( CBasePlayer@ player, CBasePlayerWeapon@ weapon )
     {
-        g_SoundSystem.EmitSoundDyn( weapon.edict(), SOUND_CHANNEL::CHAN_WEAPON, "weapons/sniper_zoom.wav", 1.0f, ATTN_NORM, 0, PITCH_NORM );
+        g_SoundSystem.EmitSoundDyn( player.edict(), SOUND_CHANNEL::CHAN_WEAPON, "weapons/sniper_zoom.wav", 1.0f, ATTN_NORM, 0, PITCH_NORM );
 
         if( player.m_iFOV == 0 )
         {

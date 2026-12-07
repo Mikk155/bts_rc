@@ -233,10 +233,12 @@ abstract class BTS_Weapon : ScriptBasePlayerWeaponEntity
         return rand;
     }
 
-    // Play the given sound uses EmitSoundDyn at the weapon location
-    void PlaySound( const string&in soundName, float volume = 1.0f, int pitch = PITCH_NORM, float attenuation = ATTN_NORM )
+    // Play the given sound uses EmitSoundDyn at the player location
+    void PlaySound( const string&in soundName, float volume = 1.0f, int pitch = PITCH_NORM, float attenuation = ATTN_NORM, SOUND_CHANNEL channel = SOUND_CHANNEL::CHAN_WEAPON )
     {
-        g_SoundSystem.EmitSoundDyn( self.edict(), SOUND_CHANNEL::CHAN_WEAPON, soundName, volume, attenuation, 0, pitch );
+        CBasePlayer@ player = this.owner;
+        edict_t@ source = ( player !is null ) ? player.edict() : self.edict();
+        g_SoundSystem.EmitSoundDyn( source, channel, soundName, volume, attenuation, 0, pitch );
     }
 
     /// Call after decrementing clip or ammo to notify HEV users of depletion

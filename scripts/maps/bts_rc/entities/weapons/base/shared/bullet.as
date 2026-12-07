@@ -40,7 +40,7 @@ namespace HEVVoice
         if( !data.get( keyName, lastAmmoNotice ) || lastAmmoNotice < g_Engine.time )
         {
             data[ keyName ] = g_Engine.time + 60.0f;
-            g_SoundSystem.EmitSoundDyn( weapon.edict(), CHAN_ITEM, "bts_rc/fvox/ammowarning.wav", 1.0f, ATTN_NORM, 0, PITCH_NORM );
+            g_SoundSystem.EmitSoundDyn( player.edict(), CHAN_ITEM, "bts_rc/fvox/ammowarning.wav", 1.0f, ATTN_NORM, 0, PITCH_NORM );
         }
     }
 }
@@ -523,7 +523,7 @@ final class ASBullet
             this.m_WeaponEntity.pev.effects |= EF_MUZZLEFLASH;
         }
 
-        g_SoundSystem.EmitSoundDyn( this.m_WeaponEntity.edict(), SOUND_CHANNEL::CHAN_WEAPON, this.m_SoundName, this.m_Volume, this.m_Attenuation, 0, this.m_Pitch );
+        g_SoundSystem.EmitSoundDyn( this.m_Player.edict(), SOUND_CHANNEL::CHAN_WEAPON, this.m_SoundName, this.m_Volume, this.m_Attenuation, 0, this.m_Pitch );
 
         this.m_WeaponEntity.SendWeaponAnim( this.m_WeaponAnim, 0, this.m_Weapon.body );
 
