@@ -100,7 +100,7 @@ if __name__ == "__main__":
 
     ( fails, passes, skips ) = Main();
 
-    if fails == 0:
+    if fails == 0 or Builder.Type() == BuildType.Local:
 
         for script in Builder.Scripts():
 
@@ -115,6 +115,8 @@ if __name__ == "__main__":
                 with open( script.AbsolutePath, "w", encoding="utf-8" ) as fStream:
                     fStream.write( script.Content );
                     Builder.Log( "Updated {}", script.Path );
+
+    if fails == 0:
 
         if Builder.Type() == BuildType.Release:
 

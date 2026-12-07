@@ -60,8 +60,6 @@ final class ASWeaponSpannerConfig : ASWeaponConfig
         g_SoundSystem.PrecacheSound( "weapons/cbar_hitbod3.wav" );
         g_SoundSystem.PrecacheSound( "buttons/button3.wav" );
         g_SoundSystem.PrecacheSound( "buttons/button10.wav" );
-        g_SoundSystem.PrecacheSound( "weapons/cbar_hit1.wav" );
-        g_SoundSystem.PrecacheSound( "weapons/cbar_hit2.wav" );
         ASWeaponConfig::Precache();
     }
 }

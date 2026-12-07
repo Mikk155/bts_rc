@@ -122,9 +122,9 @@ final class ASWeaponScrewDriverConfig : ASWeaponConfig
         g_SoundSystem.PrecacheSound( "buttons/blip1.wav" );
         g_SoundSystem.PrecacheSound( "buttons/button3.wav" );
         g_SoundSystem.PrecacheSound( "buttons/button10.wav" );
-	g_SoundSystem.PrecacheSound( "debris/metal1.wav" );
-	g_SoundSystem.PrecacheSound( "debris/metal3.wav" );
-	g_SoundSystem.PrecacheSound( "debris/metal6.wav" );
+    g_SoundSystem.PrecacheSound( "debris/metal1.wav" );
+    g_SoundSystem.PrecacheSound( "debris/metal3.wav" );
+    g_SoundSystem.PrecacheSound( "debris/metal6.wav" );
         g_Game.PrecacheModel( SD_SENTRY_MODEL );
         ASWeaponConfig::Precache();
     }
@@ -377,15 +377,15 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
         weapons::TraceEffects( tr );
         this.PlaySound( "buttons/blip1.wav", 1.0f, 100 + m_iHackHits * 5 );
 
-	switch (Math.RandomLong(0, 1))
-    	{
-    		case 0:
-      		g_SoundSystem.EmitSoundDyn(player.edict(), CHAN_WEAPON, "debris/metal1.wav", Math.RandomFloat(0.8, 0.9), ATTN_NORM, 0, PITCH_NORM);
-      		break;
-    		case 1:
-      		g_SoundSystem.EmitSoundDyn(player.edict(), CHAN_WEAPON, "debris/metal3.wav", Math.RandomFloat(0.8, 0.9), ATTN_NORM, 0, PITCH_NORM);
-      		break;
-    	}
+    switch (Math.RandomLong(0, 1))
+        {
+            case 0:
+              g_SoundSystem.EmitSoundDyn(player.edict(), CHAN_WEAPON, "debris/metal1.wav", Math.RandomFloat(0.8, 0.9), ATTN_NORM, 0, PITCH_NORM);
+              break;
+            case 1:
+              g_SoundSystem.EmitSoundDyn(player.edict(), CHAN_WEAPON, "debris/metal3.wav", Math.RandomFloat(0.8, 0.9), ATTN_NORM, 0, PITCH_NORM);
+              break;
+        }
 
         if( m_iHackHits >= SD_HACK_HITS_REQUIRED )
         {
@@ -475,6 +475,6 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 
         HackHud( "SENTRY HACKED", 2.0f, 0, 255, 0 );
         this.PlaySound( "buttons/button3.wav" );
-	this.PlaySound( "debris/metal6.wav" ); // get hacked ya ASSHOLE -- Arase
+    this.PlaySound( "debris/metal6.wav" ); // get hacked ya ASSHOLE -- Arase
     }
 }
