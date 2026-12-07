@@ -94,6 +94,11 @@ final class ASDataTracker : IConfigurable
     private
         DateTime m_Start;
 
+    ASDataTracker()
+    {
+        this.m_Start = DateTime();
+    }
+
     private
         TimeDifference m_Diff;
 
@@ -106,8 +111,7 @@ final class ASDataTracker : IConfigurable
     {
         DateTime now = DateTime();
         time_t now_unix = now.ToUnixTimestamp();
-        this.m_Diff = this.m_Start - now;
-        this.m_Diff.MakeAbsolute();
+        this.m_Diff = now - this.m_Start;
 
         for( int i = 1; i <= g_Engine.maxClients; i++ )
         {

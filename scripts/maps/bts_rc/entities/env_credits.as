@@ -156,13 +156,9 @@ final class env_credits : ScriptBaseMonsterEntity
         if( this.m_FormatedTime.IsEmpty() )
         {
             int days = g_DataTracker.Difference.GetDays();
-            int hours = g_DataTracker.Difference.GetHours();
-            int minutes = g_DataTracker.Difference.GetMinutes();
-            int seconds = g_DataTracker.Difference.GetSeconds();
-
-            if( seconds >= 60 ) { minutes++; }
-            if( minutes >= 60 ) { hours++; }
-            if( hours >= 24 ) { days++; }
+            int hours = g_DataTracker.Difference.GetHours() % 24;
+            int minutes = g_DataTracker.Difference.GetMinutes() % 60;
+            int seconds = g_DataTracker.Difference.GetSeconds() % 60;
 
             this.m_FormatedTime = "Simulation completed in";
             this.FormatTime( "day", days );
