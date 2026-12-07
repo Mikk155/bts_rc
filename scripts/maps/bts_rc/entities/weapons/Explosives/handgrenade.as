@@ -117,19 +117,9 @@ class weapon_bts_handgrenade : BTS_ThrowableWeapon // disable-line W119, W120
 
     float ThrowEnd( AttackType&in type, const Vector&in source, const Vector&in velocity ) override
     {
-        if( RandomUint( 1 ) == 0 )
-        {
-            PlaySound( "bts_rc/weapons/grenade_throw1.wav", 1.0f, PITCH_NORM, ATTN_NORM, CHAN_ITEM );
-        }
-        else
-        {
-            PlaySound( "bts_rc/weapons/grenade_throw2.wav", 1.0f, PITCH_NORM, ATTN_NORM, CHAN_ITEM );
-        }
-
+        PlaySound( ( RandomUint( 1 ) == 0 ? "bts_rc/weapons/grenade_throw1.wav" : "bts_rc/weapons/grenade_throw2.wav" ), 1.0f, PITCH_NORM, ATTN_NORM, CHAN_ITEM );
         PlayAnim( WeaponHandGrenadeAnim::Throw1, PLAYER_ANIM::PLAYER_ATTACK1 );
-
         ThrowCreate( source, velocity );
-
         return 0.2;
     }
 

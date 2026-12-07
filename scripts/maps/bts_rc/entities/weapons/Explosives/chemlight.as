@@ -175,6 +175,8 @@ class weapon_bts_chemlight : BTS_ThrowableWeapon // disable-line W120
 
     float ThrowEnd( AttackType&in type, const Vector&in source, const Vector&in velocity ) override
     {
+        PlaySound( ( RandomUint( 1 ) == 0 ? "bts_rc/weapons/grenade_throw1.wav" : "bts_rc/weapons/grenade_throw2.wav" ), 1.0f, PITCH_NORM, ATTN_NORM, CHAN_ITEM );
+
         switch( type )
         {
             case AttackType::Primary:
