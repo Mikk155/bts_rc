@@ -17,7 +17,7 @@
 
 #include "../../../mikk155/Entity/Create"
 #include "../../../mikk155/Entity/Entity"
-#include "../../../mikk155/fmt/HUE"
+#include "../../../mikk155/fmt/ColorMap"
 #include "../../../mikk155/Logger/v2"
 #include "../../../mikk155/meta_api"
 #include "../../../mikk155/meta_api/json/v1"
@@ -25,7 +25,6 @@
 #include "../../../mikk155/meta_api/json/v2/schema"
 #include "../../../mikk155/Player/ChatColor"
 #include "../../../mikk155/Player/ClientPrediction"
-#include "../../../mikk155/Player/Colormap"
 #include "../../../mikk155/Player/GetUniqueID"
 #include "../../../mikk155/Player/GiveItem"
 #include "../../../mikk155/Player/IsFacing"

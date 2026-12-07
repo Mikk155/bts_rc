@@ -100,14 +100,25 @@ final class ASChemlight : ScriptBaseAnimating
         gpLivingChemlights.insertLast( EHandle( self ) );
         this.SetOwner( self.pev.owner );
 
-        this.m_Color = RGBA( 0, 250, 50, 100 );
         CBasePlayer@ owner = cast<CBasePlayer@>( this.Owner );
+
+        ColorMap color;
 
         if( owner !is null )
         {
-            this.m_Color = fmt::HUE::to_RGBA( Player::Colormap::Top( owner ) );
-            this.m_Color.a = 100;
+            self.pev.colormap = owner.pev.colormap;
+            color = owner;
+            this.m_Color = color.Top.ToRGBA();
         }
+        else
+        {
+            this.m_Color = RGBA( 0, 250, 50, 100 );
+            color.Top = this.m_Color;
+            self.pev.colormap = color.ToColormap();
+        }
+
+        this.m_Color.a = 100;
+
 
         this.Activate();
     }
