@@ -306,10 +306,16 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 
     void StopHackTimer()
     {
-        if( m_pHackTimer !is null && !m_pHackTimer.HasBeenRemoved() )
+        if( m_pHackTimer !is null )
             g_Scheduler.RemoveTimer( m_pHackTimer );
 
         @m_pHackTimer = null;
+    }
+
+    // Stop scheduler when *this is destroyed as *this was passed by argument see: https://discord.com/channels/170051548284583937/1495865823208673441/1495865823208673441
+    ~weapon_bts_screwdriver()
+    {
+        this.StopHackTimer();
     }
 
     void ResetHackState()
