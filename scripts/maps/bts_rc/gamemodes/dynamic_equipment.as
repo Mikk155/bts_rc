@@ -455,8 +455,9 @@ final class ASDynamicEquipentConfig : IConfigurable
             {
                 this.Lock();
                 Player::GiveItem( player, data.classname );
+                int oldAmmo = player.m_rgAmmo( data.index );
                 @weapon = cast<CBasePlayerWeapon@>( player.HasNamedPlayerItem( data.classname ) );
-                player.m_rgAmmo( data.index, 0 );
+                player.m_rgAmmo( data.index, oldAmmo );
                 this.UnLock();
             }
             else
