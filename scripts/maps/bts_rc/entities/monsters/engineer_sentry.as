@@ -229,13 +229,15 @@ final class ASGruntEngineer : EntityOverriden, IConfigurable
             EHandle handle = deployedSentries[--ui];
             CBaseEntity@ sentry;
 
-            if( !handle.IsValid() || ( @sentry = handle.GetEntity() ) is null || !sentry.IsAlive() )
+            // Remove invalid or hacked sentries.
+            if( !handle.IsValid() || ( @sentry = handle.GetEntity() ) is null || !sentry.IsAlive() || sentry.pev.owner !is monster.edict() )
             {
                 deployedSentries.removeAt(ui);
                 continue;
             }
 
-            if( !monster.m_hEnemy.IsValid() || monster.m_hEnemy.GetEntity() is null )
+            if( monster.m_MonsterState != MONSTERSTATE::MONSTERSTATE_SCRIPT
+            && ( !monster.m_hEnemy.IsValid() || monster.m_hEnemy.GetEntity() is null ) )
             {
                 CBaseEntity@ enemy;
                 auto childSentry = cast<CBaseMonster@>( sentry );
@@ -291,8 +293,25 @@ final class ASGruntEngineer : EntityOverriden, IConfigurable
         g_EntityFuncs.DispatchKeyValue( sentry.edict(), "displayname", "H.E.C.U. Automatic Sentry MK1" );
         g_EntityFuncs.DispatchKeyValue( sentry.edict(), "classify", "4" );
 
-        if( RandomUint( 1, monster ) == 0 )
-            sentry.pev.spawnflags |= 32;
+        switch( Difficulty::Level() )
+        {
+            case Medium:
+            case Punished:
+            {
+                // 25%
+                if( RandomUint( 3, monster ) == 0 )
+                    sentry.pev.spawnflags |= 32;
+                break;
+            }
+            case TorturedStandard:
+            case TorturedLegacy:
+            {
+                // 50% (No repeat, literally 50/50)
+                if( RandomUint( 1, monster ) == 0 )
+                    sentry.pev.spawnflags |= 32;
+                break;
+            }
+        }
 
         sentry.pev.angles.y = monster.pev.angles.y;
         sentry.pev.targetname = "sentry_" + monster.GetTargetname();

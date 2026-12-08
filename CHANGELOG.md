@@ -1,3 +1,6 @@
+# 8/12/2026
+- Engineer grunts that are not in combat will be notified when one of its sentry sees a enemy.
+
 # 28/11/2026
 - Added weapon_bts_chemlight (Chemical light stick) similarly to flares but uses the player's color config.
 - Predict delay on high-latency players for flares, chemical lights and Night Vision of HEV suit, Sniper Rifle and Crossbow. to make the light effect not to "flicker"
