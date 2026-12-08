@@ -235,6 +235,18 @@ final class ASGruntEngineer : EntityOverriden, IConfigurable
                 continue;
             }
 
+            if( !monster.m_hEnemy.IsValid() || monster.m_hEnemy.GetEntity() is null )
+            {
+                CBaseEntity@ enemy;
+                auto childSentry = cast<CBaseMonster@>( sentry );
+
+                if( childSentry.m_hEnemy.IsValid() && ( @enemy = childSentry.m_hEnemy.GetEntity() ) !is null )
+                {
+                    monster.PushEnemy( enemy, enemy.pev.origin );
+                    return EntityOverridenAction::None;
+                }
+            }
+
             if( ( sentry.pev.origin - monster.pev.origin ).Length() <= this.spacing )
             {
                 return EntityOverridenAction::None;
