@@ -2447,7 +2447,7 @@
         "slot": 0
     },
     "weapon_bts_beretta": {
-        "deploy_time": 1.0,
+        "deploy_time": 0.60,
         "flashlight_ammount": 100,
         "flashlight_drain": 0.8,
         "flashlight_reload": 2.5,
@@ -2462,7 +2462,7 @@
             "stand": 0.03,
             "stand_trained": 0.007
         },
-        "primary_cooldown": 0.15,
+        "primary_cooldown": 0.10,
         "primary_damage": 15,
         "primary_dropammo": 15,
         "primary_kickback": {
@@ -2656,7 +2656,7 @@
             "stand": 0.011,
             "stand_trained": 0.007
         },
-        "primary_cooldown": 0.15,
+        "primary_cooldown": 0.10,
         "primary_damage": 15,
         "primary_dropammo": 17,
         "primary_kickback": {
@@ -2669,7 +2669,7 @@
             "stand_trained": 2.0
         },
         "primary_maxammo": 120,
-        "primary_trained_cooldown": 0.15,
+        "primary_trained_cooldown": 0.10,
         "reload_anim": 6,
         "reload_empty_anim": 5,
         "reload_sound": "bts_rc/weapons/9mm_clip.wav",
@@ -2711,7 +2711,7 @@
             "stand": 0.04,
             "stand_trained": 0.007
         },
-        "primary_cooldown": 0.15,
+        "primary_cooldown": 0.10,
         "primary_damage": 15,
         "primary_dropammo": 17,
         "primary_kickback": {
@@ -2724,7 +2724,7 @@
             "stand_trained": 2.0
         },
         "primary_maxammo": 120,
-        "primary_trained_cooldown": 0.15,
+        "primary_trained_cooldown": 0.10,
         "reload_anim": 6,
         "reload_empty_anim": 5,
         "reload_sound": "bts_rc/weapons/9mm_clip.wav",
@@ -2807,7 +2807,7 @@
             "stand": 0.01,
             "stand_trained": 0.006
         },
-        "primary_cooldown": 0.15,
+        "primary_cooldown": 0.13,
         "primary_damage": 16,
         "primary_dropammo": 17,
         "primary_kickback": {
@@ -2819,7 +2819,7 @@
             "stand_trained": 2.0
         },
         "primary_maxammo": 120,
-        "primary_trained_cooldown": 0.15,
+        "primary_trained_cooldown": 0.13,
         "reload_anim": 6,
         "reload_empty_anim": 5,
         "reload_sound": "bts_rc/weapons/9mm_clip.wav",
