@@ -52,6 +52,8 @@ final class ASCaption
     float ScrollThink;
     float ScrollRate;
 
+    Vector FadeScreen;
+
     RGBA Color(255, 255, 255, 255);
 }
 
@@ -85,6 +87,20 @@ final class env_credits : ScriptBaseMonsterEntity
             return index;
 
         ASCaption@ credit = this.m_Credits[index];
+
+        if( credit.FadeScreen != g_vecZero )
+        {
+            Player::ScreenFade::Create()
+                .SetAllPlayers()
+                .SetColor( RGBA_BLACK )
+                .SetDuration( credit.FadeScreen[0], credit.FadeScreen[1], credit.FadeScreen[2] )
+                .SetFlag( FFADE::FFADE_INMUTABLE )
+                .SetFlag( FFADE::FFADE_INOUT )
+                .SetPriority(999)
+            .Send();
+
+            credit.FadeScreen = g_vecZero;
+        }
 
         HUDTextParams params = credit.Params;
         params.channel = ++index;
@@ -458,7 +474,7 @@ final class env_credits : ScriptBaseMonsterEntity
             int[]a(0);a[1];
         }
 
-        float fadeTime = float( json[ "fadetime" ] );
+        Vector fadeScreenDuration( float( json[ "screen_fadein" ] ), float( json[ "screen_fadetime" ] ), float( json[ "screen_fadeout" ] ) );
 
         dictionary@ captions = cast<dictionary@>( json[ "captions" ] );
         const uint length = captions.getSize();
@@ -489,6 +505,10 @@ final class env_credits : ScriptBaseMonsterEntity
 
             if( config.exists( "scroll_rate" ) )
                 caption.ScrollRate = float( config[ "scroll_rate" ] );
+
+            caption.FadeScreen[0] = float( config[ "screen_fadein" ] );
+            caption.FadeScreen[1] = float( config[ "screen_fadetime" ] );
+            caption.FadeScreen[2] = float( config[ "screen_fadeout" ] );
 
             if( !caption.Scroll )
             {
@@ -542,6 +562,10 @@ final class env_credits : ScriptBaseMonsterEntity
                 g_EngineFuncs.ServerPrint( "\tGreen = " + caption.Color.g + "\n" );
                 g_EngineFuncs.ServerPrint( "\tBlue = " + caption.Color.b + "\n" );
 
+                g_EngineFuncs.ServerPrint( "\tScreenFade[0] = " + caption.FadeScreen[0] + "\n" );
+                g_EngineFuncs.ServerPrint( "\tScreenFade[1] = " + caption.FadeScreen[1] + "\n" );
+                g_EngineFuncs.ServerPrint( "\tScreenFade[2] = " + caption.FadeScreen[2] + "\n" );
+
                 if( !caption.Target.IsEmpty() )
                 {
                     g_EngineFuncs.ServerPrint( "\tTarget = " + caption.Target + "\n" );
@@ -577,7 +601,7 @@ final class env_credits : ScriptBaseMonsterEntity
         Player::ScreenFade::Create()
             .SetAllPlayers()
             .SetColor( RGBA_BLACK )
-            .SetDuration( fadeTime, 1.0f, fadeTime )
+            .SetDuration( fadeScreenDuration[0], fadeScreenDuration[1], fadeScreenDuration[2] )
             .SetFlag( FFADE::FFADE_INMUTABLE )
             .SetFlag( FFADE::FFADE_INOUT )
             .SetPriority(999)
@@ -589,7 +613,7 @@ final class env_credits : ScriptBaseMonsterEntity
         self.pev.message = string_t( string( json[ "target" ] ) );
         g_EntityFuncs.FireTargets( string( self.pev.message ), self, self, USE_TOGGLE, 0.0f, float( json[ "delay" ] ) );
 
-        self.pev.nextthink = g_Engine.time + ( fadeTime * 2 );
+        self.pev.nextthink = g_Engine.time + ( fadeScreenDuration[0] + fadeScreenDuration[1] );
 
         this.m_Thinking = true;
     }
