@@ -104,19 +104,12 @@ class weapon_bts_uzisd : BTS_FireWeapon // disable-line W120
         BTS_FireWeapon::Spawn();
     }
 
-    void Attack( CBasePlayer@ player, AttackType type ) override
+    void PrimaryAttack()
     {
+        CBasePlayer@ player = this.owner;
+
         bool isTrainedPersonal = util::IsTrainedPersonal( player );
-        this.SetCooldown( isTrainedPersonal, type );
-
-        switch( type )
-        {
-            case AttackType::Tertiary:
-                return;
-        }
-
-        if( type == AttackType::Secondary && ( player.m_afButtonPressed & IN_ATTACK2 ) == 0 )
-            return;
+        this.SetCooldown( isTrainedPersonal, AttackType::Primary );
 
         if( self.m_iClip <= 0 )
         {
