@@ -365,16 +365,16 @@ class weapon_bts_xbow : BTS_FireWeapon // disable-line W120
 
         gpWeaponXBowConfig.DisableZoom( player, self );
 
+        PlaySound( "bts_rc/weapons/xbow_fire1.ogg", 1.0, 93 + Math.RandomLong( 0, 15 ) );
+
         if( self.m_iClip > 0 )
         {
             PlayAnim( WeaponXBowAnim::Fire1, PLAYER_ANIM::PLAYER_ATTACK1 );
-            PlaySound( "bts_rc/weapons/xbow_fire1.ogg", 1.0, 93 + Math.RandomLong( 0, 15 ) );
             g_SoundSystem.EmitSoundDyn( player.edict(), CHAN_BODY, "bts_rc/weapons/xbow_magin.wav", 0.25, ATTN_NORM, 0, 93 + Math.RandomLong( 0, 15 ) );
         }
         else
         {
             PlayAnim( WeaponXBowAnim::Fire3, PLAYER_ANIM::PLAYER_ATTACK1 );
-            PlaySound( "bts_rc/weapons/xbow_fire1.ogg", 1.0, 93 + Math.RandomLong( 0, 15 ) );
         }
 
         CBaseEntity@ preBolt = g_EntityFuncs.Create( "electro_bolt", g_vecZero, g_vecZero, false, player.edict() );

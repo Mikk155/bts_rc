@@ -200,7 +200,7 @@ class weapon_bts_mp5gl : BTS_FireWeapon // disable-line W120
                 pGrenade.pev.dmg = gpWeaponMP5GLConfig.secondary_damage;
             }
 
-            PlayAnim( WeaponMP5GLAnim::Launch );
+            PlayAnim( WeaponMP5GLAnim::Launch, PLAYER_ANIM::PLAYER_ATTACK1 );
 
             if( Math.RandomLong( 0, 1 ) != 0 )
             {
