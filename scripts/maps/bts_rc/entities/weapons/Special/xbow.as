@@ -351,10 +351,7 @@ class weapon_bts_xbow : BTS_FireWeapon // disable-line W120
     void PrimaryAttack() override
     {
         if( self.m_iClip == 0 )
-        {
-            this.PlayEmptySound();
             return;
-        }
 
         CBasePlayer@ player = this.owner;
 
@@ -419,8 +416,6 @@ class weapon_bts_xbow : BTS_FireWeapon // disable-line W120
 
     float Idle() override
     {
-        self.ResetEmptySound();
-
         float flRand = Math.RandomFloat( 0, 1 );
 
         if( flRand <= 0.75 )

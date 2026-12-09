@@ -130,10 +130,7 @@ class weapon_bts_glock : BTS_FireWeapon // disable-line W120
         this.SetCooldown( isTrainedPersonal, type );
 
         if( self.m_iClip <= 0 )
-        {
-            this.PlayEmptySound();
             return;
-        }
 
         // Glock shoots on primary AND secondary attack (secondary is faster but less accurate)
         float cone = weapons::Accuracy( player, ( type == AttackType::Primary ) ?

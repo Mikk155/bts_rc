@@ -174,11 +174,7 @@ class weapon_bts_mp5gl : BTS_FireWeapon // disable-line W120
         if( type == AttackType::Secondary )
         {
             if( player.pev.waterlevel == WATERLEVEL_HEAD || player.m_rgAmmo( self.m_iSecondaryAmmoType ) <= 0 )
-            {
-                this.PlayEmptySound( AttackType::Secondary );
-                self.m_flNextSecondaryAttack = g_Engine.time + 0.15f;
                 return;
-            }
 
             player.m_iWeaponVolume = NORMAL_GUN_VOLUME;
             player.m_iWeaponFlash = BRIGHT_GUN_FLASH;
@@ -213,8 +209,6 @@ class weapon_bts_mp5gl : BTS_FireWeapon // disable-line W120
 
             player.pev.punchangle.x = -10.0f;
 
-            CheckDepletedAmmo( self.m_iSecondaryAmmoType );
-
             self.m_flNextPrimaryAttack = self.m_flNextSecondaryAttack = self.m_flNextTertiaryAttack = g_Engine.time + 2.5f;
             self.m_flTimeWeaponIdle = g_Engine.time + 5.0f;
             return;
@@ -226,11 +220,7 @@ class weapon_bts_mp5gl : BTS_FireWeapon // disable-line W120
         }
 
         if( self.m_iClip <= 0 )
-        {
-            this.PlayEmptySound();
-            self.m_flNextPrimaryAttack = g_Engine.time + 0.09f;
             return;
-        }
 
         if( m_iFireMode == MP5GLMode::Burst )
         {
@@ -302,8 +292,6 @@ class weapon_bts_mp5gl : BTS_FireWeapon // disable-line W120
 
     float Idle() override
     {
-        self.ResetEmptySound();
-
         switch( Math.RandomLong( 0, 2 ) )
         {
             case 0:

@@ -109,8 +109,6 @@ class weapon_bts_glocksd : BTS_FireWeapon // disable-line W120
 
     float Idle() override
     {
-        self.ResetEmptySound();
-
         if( self.m_iClip <= 0 )
         {
             return 2.0f;
@@ -156,10 +154,7 @@ class weapon_bts_glocksd : BTS_FireWeapon // disable-line W120
             case AttackType::Primary:
             {
                 if( self.m_iClip <= 0 )
-                {
-                    this.PlayEmptySound();
                     return;
-                }
 
                 uint8 anim = self.m_iClip > 1 ? WeaponGlockSDAnim::Shoot : WeaponGlockSDAnim::ShootEmpty;
                 string szSound = ( Math.RandomLong( 0, 1 ) == 0 ) ? "bts_rc/weapons/glocksd_fire1.wav" : "bts_rc/weapons/glocksd_fire2.wav";

@@ -185,10 +185,7 @@ class weapon_bts_sw637 : BTS_FireWeapon // disable-line W120
         this.SetCooldown( isTrainedPersonal, type );
 
         if( self.m_iClip <= 0 )
-        {
-            this.PlayEmptySound();
             return;
-        }
 
         m_fReloading = false;
 

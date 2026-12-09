@@ -111,8 +111,6 @@ class weapon_bts_eagle : BTS_FireWeapon // disable-line W120
 
     float Idle() override
     {
-        self.ResetEmptySound();
-
         if( self.m_iClip <= 0 )
         {
             return 2.0f;

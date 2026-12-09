@@ -622,14 +622,46 @@ abstract class ASWeaponConfig : IConfigurable
 
     // Called at CollectedHook
     void WeaponEquiped( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) { }
+
     // Called just before WeaponDeploy at this class
     void WeaponHolster( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) { }
+
     // Pre call of PrimaryAttack
-    void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) { }
+    void WeaponPrimaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+    {
+        if( character.IsHEV )
+        {
+            if( this.max_clip != WEAPON_NOCLIP )
+            {
+                if( weapon.m_iClip <= 0 )
+                {
+                    player.SetSuitUpdate( "!HEV_AMO0", false, 0 );
+                }
+            }
+            else
+            {
+                if( player.m_rgAmmo( weapon.m_iPrimaryAmmoType ) <= 0 )
+                {
+                    player.SetSuitUpdate( "!HEV_AMO0", false, 0 );
+                }
+            }
+        }
+    }
+
     // Pre call of SecondaryAttack
-    void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) { }
+    void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+    {
+        if( character.IsHEV )
+        {
+            if( player.m_rgAmmo( weapon.m_iSecondaryAmmoType ) <= 0 )
+                player.SetSuitUpdate( "!HEV_AMO0", false, 0 );
+        }
+    }
+
     // Pre call of TertiaryAttack
-    void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) { }
+    void WeaponTertiaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )
+    {
+    }
 
     // PlayerThink call after Weapon's deploy and attack methods of this class has been called
     void PlayerThink( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character )

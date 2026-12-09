@@ -159,11 +159,7 @@ class weapon_bts_mp5 : BTS_FireWeapon // disable-line W120
         }
 
         if( self.m_iClip <= 0 )
-        {
-            this.PlayEmptySound();
-            self.m_flNextPrimaryAttack = g_Engine.time + 0.09f;
             return;
-        }
 
         if( m_iFireMode == MP5Mode::Burst )
         {
@@ -235,8 +231,6 @@ class weapon_bts_mp5 : BTS_FireWeapon // disable-line W120
 
     float Idle() override
     {
-        self.ResetEmptySound();
-
         switch( Math.RandomLong( 0, 2 ) )
         {
             case 0:

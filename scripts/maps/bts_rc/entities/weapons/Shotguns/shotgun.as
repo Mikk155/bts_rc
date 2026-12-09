@@ -115,10 +115,7 @@ class weapon_bts_shotgun : BTS_FireWeapon // disable-line W120
         this.SetCooldown( isTrainedPersonal, type );
 
         if( player.pev.waterlevel == WATERLEVEL_HEAD )
-        {
-            this.PlayEmptySound();
             return;
-        }
 
         if( type == AttackType::Secondary )
         {
@@ -130,7 +127,6 @@ class weapon_bts_shotgun : BTS_FireWeapon // disable-line W120
                     return;
                 }
                 self.Reload();
-                this.PlayEmptySound( AttackType::Secondary );
                 return;
             }
 
@@ -179,11 +175,7 @@ class weapon_bts_shotgun : BTS_FireWeapon // disable-line W120
         }
 
         if( self.m_iClip <= 0 )
-        {
-            self.Reload();
-            this.PlayEmptySound();
             return;
-        }
 
         if( FinishReload( true ) )
             return;
@@ -295,8 +287,6 @@ class weapon_bts_shotgun : BTS_FireWeapon // disable-line W120
 
     float Idle() override
     {
-        self.ResetEmptySound();
-
         switch( Math.RandomLong( 0, 2 ) )
         {
             case 0:

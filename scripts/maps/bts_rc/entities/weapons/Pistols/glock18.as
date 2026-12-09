@@ -147,10 +147,7 @@ class weapon_bts_glock18 : BTS_FireWeapon // disable-line W120
         }
 
         if( self.m_iClip <= 0 )
-        {
-            this.PlayEmptySound();
             return;
-        }
 
         uint8 anim = self.m_iClip > 1 ? WeaponGlock18Anim::Shoot : WeaponGlock18Anim::ShootEmpty;
 

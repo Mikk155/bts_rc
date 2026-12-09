@@ -124,10 +124,7 @@ class weapon_bts_m4 : BTS_FireWeapon // disable-line W120
         }
 
         if( self.m_iClip <= 0 )
-        {
-            this.PlayEmptySound();
             return;
-        }
 
         if( m_iFireMode == M4Mode::Semi )
         {
@@ -186,8 +183,6 @@ class weapon_bts_m4 : BTS_FireWeapon // disable-line W120
 
     float Idle() override
     {
-        self.ResetEmptySound();
-
         switch( Math.RandomLong( 0, 1 ) )
         {
             case 0:
