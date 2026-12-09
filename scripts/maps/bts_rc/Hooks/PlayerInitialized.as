@@ -23,7 +23,7 @@ namespace Hooks
         if( g_Logger.get() !is null && g_Logger.get().trace.active )
             g_Logger.get().trace( "Initializing player \"{}\".", { player.pev.netname } );
 
-        if( !g_IsMainMap )
+        if( gpMap == MAP::TEST_CHAMBER )
         {
             // Set random class in test maps for my bots to spawn
             SetRandomClass( player, { Security, Scientist, Maintenance, Operative, HEV, Hazard } );
@@ -41,7 +41,7 @@ namespace Hooks
             m.End();
         }
 
-        if( g_IsMainMap )
+        if( gpMap != MAP::TEST_CHAMBER )
         {
             if( gpGameVersion == 526 )
             {
