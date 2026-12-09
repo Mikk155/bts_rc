@@ -105,7 +105,29 @@ final class env_credits : ScriptBaseMonsterEntity
         HUDTextParams params = credit.Params;
         params.channel = ++index;
 
-        g_PlayerFuncs.HudMessageAll( params, credit.Content );
+        string printContent = credit.Content;
+
+        if( credit.Scroll )
+        {
+            array<string> lines = printContent.Split( '\n' );
+
+            if( lines.length() > 1 )
+            {
+                float currentPosition = credit.__pos__;
+                printContent = "";
+
+                for( uint ui = 0; ui < lines.length(); ui++ )
+                {
+                    if( currentPosition < 0.99 )
+                    {
+                        currentPosition += 0.05f;
+                        printContent += lines[ui] + '\n';
+                    }
+                }
+            }
+        }
+
+        g_PlayerFuncs.HudMessageAll( params, printContent );
         this.PrintConsole( credit.Content );
 
         if( index == 1 )
