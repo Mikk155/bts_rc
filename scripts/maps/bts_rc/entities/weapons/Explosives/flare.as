@@ -116,6 +116,10 @@ final class ASWeaponFlareConfig : ASWeaponConfig, ASMFlareConfig, IPickable
         pickable.pev.angles.x = 0;
         pickable.pev.angles.z = 0;
         pickable.pev.angles.y = 90;
+
+        ASFlare@ flare = cast<ASFlare@>( CastToScriptClass( pickable ) );
+
+        flare.SetOwner( player.edict() );
     }
 
     void PickableHold( CBasePlayer@ player, Entity@ pickable ) override {}
