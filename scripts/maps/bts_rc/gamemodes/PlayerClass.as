@@ -576,11 +576,19 @@ void SetCharacter( CBasePlayer@ player, CCharacter@ character )
 
             if( active_item !is null )
             {
-                CBasePlayerItem@ weapon = cast<CBasePlayerItem@>( active_item );
+                CBasePlayerWeapon@ weapon = cast<CBasePlayerWeapon@>( active_item );
 
                 if( weapon !is null )
                 {
                     weapon.Deploy();
+
+                    ASWeaponConfig@ weaponConfig = g_WeaponsConfig.GetContext( weapon.GetClassname() );
+
+                    // Call deploy for vanilla weapons to update their models
+                    if( !weaponConfig.IsCustomWeapon() )
+                    {
+                        weaponConfig.WeaponDeploy( player, weapon, character );
+                    }
                 }
             }
         }
