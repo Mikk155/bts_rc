@@ -200,7 +200,7 @@ final class ASChemlight : ScriptBaseAnimating
         }
 
         // Stupid ass engine
-        if( self.pev.movetype == MOVETYPE::MOVETYPE_BOUNCE && self.pev.velocity.Length() <= 16 )
+        if( !Pickable::IsBeingHeld( self ) && self.pev.movetype == MOVETYPE::MOVETYPE_BOUNCE && self.pev.velocity.Length() <= 16 )
         {
             TraceResult tr;
             Vector vecEnd = self.pev.origin;
