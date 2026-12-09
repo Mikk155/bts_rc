@@ -129,6 +129,7 @@ class weapon_bts_sawsd : BTS_FireWeapon // disable-line W120
         {
             m_bFixBeltAfterReload = false;
             RecalculateBody( self.m_iClip );
+            PlayAnim( this.owner.pev.weaponanim );
         }
 
         if( this.owner.pev.sequence == 172 || this.owner.pev.sequence == 176 )
