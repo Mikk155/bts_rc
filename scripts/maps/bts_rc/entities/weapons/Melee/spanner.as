@@ -251,7 +251,7 @@ class weapon_bts_spanner : BTS_MeleeWeapon // disable-line W120
 
         weapons::SetCooldown( self, player, SP_REPAIR_COOLDOWN );
 
-        if( util::GetClass( player ) != Classification::Maintenance )
+        if( util::GetBaseClass( player ) != Classification::Maintenance )
         {
             RepairHud( "ONLY MAINTENANCE CAN REPAIR TURRETS", 1.5f, 255, 50, 50 );
             this.PlaySound( "buttons/button10.wav" );

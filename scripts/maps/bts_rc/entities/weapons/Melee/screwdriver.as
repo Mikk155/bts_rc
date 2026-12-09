@@ -48,9 +48,19 @@ string SD_HACKED_KEY        = "sentry_hacked"; // userdata flag, also read by la
 // Your 3-skin sentry model, under its own file name so no other sentry.mdl can be loaded in its place
 string SD_SENTRY_MODEL = "models/bts_rc/monsters/sentry.mdl";
 
+// Only monster_sentry has the 3 skins (HECU / Black Ops / Captured). monster_turret and monster_miniturret have their own
+// models without extra skins, so they keep their look when hacked.
+bool SD_HasCapturedLook( CBaseEntity@ entity )
+{
+    return ( entity !is null && entity.GetClassname() == "monster_sentry" );
+}
+
 // Put the captured model and skin on a hacked sentry
 void SD_ApplyCapturedLook( CBaseEntity@ sentry )
 {
+    if( !SD_HasCapturedLook( sentry ) )
+        return;
+
     if( string( sentry.pev.model ) != SD_SENTRY_MODEL )
     {
         // SetModel resets the collision box, so keep the old one
@@ -68,7 +78,7 @@ void SD_KeepCapturedLook( EHandle handle, bool reported )
 {
     CBaseEntity@ sentry = handle.GetEntity();
 
-    if( sentry is null || !sentry.IsAlive() )
+    if( sentry is null || !sentry.IsAlive() || !SD_HasCapturedLook( sentry ) )
         return;
 
     if( sentry.pev.skin != 2 || string( sentry.pev.model ) != SD_SENTRY_MODEL )
@@ -164,8 +174,8 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
             case AttackType::Tertiary:
                 return;
             case AttackType::Secondary:
-                // Only the Scientist role knows how to hack sentries
-                if( util::GetClass( player ) == Classification::Scientist )
+                // Only the Scientist role knows how to hack sentries (a Scientist wearing a HEV / Hazard suit still counts)
+                if( util::GetBaseClass( player ) == Classification::Scientist )
                     HackAttack( player );
                 else
                     DenyHack( player );
@@ -253,13 +263,10 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 
         string classname = entity.GetClassname();
 
-/*
+
         if( classname != "monster_sentry" && classname != "monster_turret" && classname != "monster_miniturret" )
             return false;
-*/
 
-        if( classname != "monster_sentry" )
-            return false;
 
         bool hacked = false;
 
@@ -306,16 +313,10 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 
     void StopHackTimer()
     {
-        if( m_pHackTimer !is null )
+        if( m_pHackTimer !is null && !m_pHackTimer.HasBeenRemoved() )
             g_Scheduler.RemoveTimer( m_pHackTimer );
 
         @m_pHackTimer = null;
-    }
-
-    // Stop scheduler when *this is destroyed as *this was passed by argument see: https://discord.com/channels/170051548284583937/1495865823208673441/1495865823208673441
-    ~weapon_bts_screwdriver()
-    {
-        this.StopHackTimer();
     }
 
     void ResetHackState()
@@ -382,7 +383,16 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 
         weapons::TraceEffects( tr );
         this.PlaySound( "buttons/blip1.wav", 1.0f, 100 + m_iHackHits * 5 );
-        this.PlaySound( ( RandomUint(1) == 0 ? "debris/metal1.wav" : "debris/metal3.wav" ), Math.RandomFloat(0.8, 0.9), ATTN_NORM, PITCH_NORM, CHAN_ITEM );
+
+    switch (Math.RandomLong(0, 1))
+        {
+            case 0:
+              g_SoundSystem.EmitSoundDyn(player.edict(), CHAN_WEAPON, "debris/metal1.wav", Math.RandomFloat(0.8, 0.9), ATTN_NORM, 0, PITCH_NORM);
+              break;
+            case 1:
+              g_SoundSystem.EmitSoundDyn(player.edict(), CHAN_WEAPON, "debris/metal3.wav", Math.RandomFloat(0.8, 0.9), ATTN_NORM, 0, PITCH_NORM);
+              break;
+        }
 
         if( m_iHackHits >= SD_HACK_HITS_REQUIRED )
         {
@@ -454,9 +464,12 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 
         sentry.SetClassification( CLASS_PLAYER_ALLY );
 
-        // Switch to the "Captured" skin (the model stores its variants as skins, not bodygroups)
-        SD_ApplyCapturedLook( sentry );
-        g_Scheduler.SetTimeout( "SD_KeepCapturedLook", 0.5f, EHandle( sentry ), false );
+        // Switch to the "Captured" skin (the model stores its variants as skins, not bodygroups). Sentry only.
+        if( SD_HasCapturedLook( sentry ) )
+        {
+            SD_ApplyCapturedLook( sentry );
+            g_Scheduler.SetTimeout( "SD_KeepCapturedLook", 0.5f, EHandle( sentry ), false );
+        }
 
         // Forget whoever it was targeting (it might have been the player)
         CBaseMonster@ monster = cast<CBaseMonster@>( sentry );
