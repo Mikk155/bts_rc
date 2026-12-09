@@ -194,6 +194,24 @@ final class ASDynamicEquipentConfig : IConfigurable
                     CBasePlayerItem@ item;
                     CBasePlayerAmmo@ ammo;
 
+                    CBasePlayerWeapon@ entityWeapon = cast<CBasePlayerWeapon@>( entity );
+
+                    // Weapons that are their own ammo (flare, chemlight, hand grenade)
+                    // can spawn with a negative primary ammo index.
+                    // Assign the configured slot before the player owns the item so we never index m_rgAmmo[-1] while adding or removing it.
+                    if( entityWeapon !is null && entityWeapon.m_iPrimaryAmmoType < 0 )
+                    {
+                        ASWeaponConfig@ weaponConfig = g_WeaponsConfig.GetContext( entityWeapon.GetClassname() );
+
+                        if( weaponConfig !is null )
+                        {
+                            int ammoIndex = g_PlayerFuncs.GetAmmoIndex( weaponConfig.primary_ammo );
+
+                            if( ammoIndex >= 0 )
+                                entityWeapon.m_iPrimaryAmmoType = ammoIndex;
+                        }
+                    }
+
                     if( ( @item = cast<CBasePlayerItem@>( entity ) ) !is null )
                         player.AddPlayerItem( item );
                     else if( ( @ammo = cast<CBasePlayerAmmo@>( entity ) ) !is null )
@@ -208,10 +226,17 @@ final class ASDynamicEquipentConfig : IConfigurable
                         // Weapons that are their own ammo i.e flare/grenade
                         if( data.m_Index < 0 )
                         {
-                            data.m_Index = g_PlayerFuncs.GetAmmoIndex( g_WeaponsConfig.GetContext( weapon.GetClassname() ).primary_ammo );
+                            ASWeaponConfig@ weaponConfig = g_WeaponsConfig.GetContext( weapon.GetClassname() );
+
+                            if( weaponConfig !is null )
+                                data.m_Index = g_PlayerFuncs.GetAmmoIndex( weaponConfig.primary_ammo );
                         }
 
                         data.m_Type = DynamicEquipmentType::Weapon;
+
+                        // Ensure to have a valid slot when this item is removed from the player's inventory.
+                        if( data.m_Index >= 0 )
+                            weapon.m_iPrimaryAmmoType = data.m_Index;
 
                         player.RemoveAllItems( false, false );
                     }
