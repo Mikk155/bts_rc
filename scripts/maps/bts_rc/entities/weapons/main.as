@@ -35,6 +35,7 @@
 #include "base/BTS_MeleeWeapon"
 #include "base/BTS_ThrowableWeapon"
 #include "base/BTS_Weapon"
+#include "base/IPickable"
 
 // Melee
 #include "Melee/axe"

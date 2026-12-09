@@ -97,6 +97,10 @@ void RegisterAllSpawners()
 {
 dictionary kvs;
 kvs = {
+    { "classname", "monster_zombie_grenadier" },
+    { "model", "models/bts_rc/monsters/robothwgrunt.mdl" }
+}; test_chamber::RegisterSpawner( "Zombie Grenadier", kvs );
+kvs = {
     { "bloodcolor", "-1" },
     { "classname", "monster_hwgrunt" },
     { "health", "500" },

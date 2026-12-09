@@ -445,8 +445,7 @@ class monster_panthereye : ScriptBaseMonsterEntity
 
                 if( hurt !is null )
                 {
-                    Math.MakeVectors( self.pev.angles );
-                    hurt.pev.velocity = hurt.pev.velocity + g_Engine.v_forward * 100 + g_Engine.v_up * 200;
+                    Knockback( hurt, 100.0, 200.0 );
                     hurt.TakeDamage( self.pev, self.pev, gpPanthereyeConfig.DamageHighSwipe, DMG_CLUB );
                     AttackSound( true );
                 }
@@ -463,8 +462,7 @@ class monster_panthereye : ScriptBaseMonsterEntity
 
                 if( hurt !is null )
                 {
-                    Math.MakeVectors( self.pev.angles );
-                    hurt.pev.velocity = hurt.pev.velocity + g_Engine.v_forward * 75 + g_Engine.v_up * 75;
+                    Knockback( hurt, 75.0, 75.0 );
                     hurt.TakeDamage( self.pev, self.pev, gpPanthereyeConfig.DamageLowSwipe, DMG_SLASH );
                     AttackSound( true ) ;
                 }
@@ -481,8 +479,7 @@ class monster_panthereye : ScriptBaseMonsterEntity
 
                 if( hurt !is null )
                 {
-                    Math.MakeVectors( self.pev.angles );
-                    hurt.pev.velocity = hurt.pev.velocity + g_Engine.v_forward * 100 + g_Engine.v_up * 200;
+                    Knockback( hurt, 100.0, 200.0 );
                     hurt.TakeDamage( self.pev, self.pev, gpPanthereyeConfig.DamageLongSwipe, DMG_CLUB );
                     AttackSound( true );
                 }
@@ -593,6 +590,20 @@ class monster_panthereye : ScriptBaseMonsterEntity
         }
 
         return true;
+    }
+
+    bool IsPushableTarget( CBaseEntity@ target )
+    {
+        return ( target !is null && target.IsAlive() && ( target.IsMonster() || target.IsPlayer() ) );
+    }
+
+    void Knockback( CBaseEntity@ target, float flForward, float flUp )
+    {
+        if( !IsPushableTarget( target ) )
+            return;
+
+        Math.MakeVectors( self.pev.angles );
+        target.pev.velocity = target.pev.velocity + g_Engine.v_forward * flForward + g_Engine.v_up * flUp;
     }
 
     CBaseEntity@ MeleeAttack( float flHeight, float flRange )
@@ -750,14 +761,17 @@ class monster_panthereye : ScriptBaseMonsterEntity
 
         if( other.TakeDamage( self.pev, self.pev, gpPanthereyeConfig.DamageLeap, DMG_SLASH ) == 1 )
         {
-            //Knock the player back
-            Vector vecForward;
-            g_EngineFuncs.AngleVectors( self.pev.angles, vecForward, void, void );
-            vecForward = vecForward * 500;
-            Vector vecPunch( 15.0, Math.RandomFloat(-5.0, 5.0), Math.RandomFloat(-5.0, 5.0) );
+            if( IsPushableTarget( other ) )
+            {
+                //Knock the player back
+                Vector vecForward;
+                g_EngineFuncs.AngleVectors( self.pev.angles, vecForward, void, void );
+                vecForward = vecForward * 500;
+                Vector vecPunch( 15.0, Math.RandomFloat(-5.0, 5.0), Math.RandomFloat(-5.0, 5.0) );
 
-            other.pev.punchangle = vecPunch;
-            other.pev.velocity = other.pev.velocity + vecForward;
+                other.pev.punchangle = vecPunch;
+                other.pev.velocity = other.pev.velocity + vecForward;
+            }
         }
     }
 

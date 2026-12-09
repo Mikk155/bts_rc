@@ -283,16 +283,6 @@ namespace monster_zombie_grenadier
             if( self.m_Activity == ACT_RANGE_ATTACK1 )
                 return 0;
 
-            // Take 30% damage from bullets
-            if( btscm::HasFlags( bitsDamageType, DMG_BULLET ) )
-            {
-                Vector vecDir = pev.origin - ( pevInflictor.absmin + pevInflictor.absmax ) * 0.5;
-                vecDir = vecDir.Normalize();
-                float flForce = self.DamageForce( flDamage );
-                pev.velocity = pev.velocity + vecDir * flForce;
-                flDamage *= 0.3;
-            }
-
             if( m_bGrenadeOut && self.m_LastHitGroup == HITGROUP_GRENADE )
             {
                 DropOrExplode( pevInflictor.origin );
