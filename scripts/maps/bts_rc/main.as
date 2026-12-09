@@ -72,24 +72,7 @@ void MapBegin( CBaseEntity@ activator, CBaseEntity@ caller, USE_TYPE use_type, f
     auto ckv = activator.GetCustomKeyvalues();
 
     Difficulty::UpdateDifficulty( ckv.GetKeyvalue( "$i_difficulty" ).GetInteger(), ckv.GetKeyvalue( "$i_hellbound" ).GetInteger() );
-
-    if( Difficulty::HellBound() )
-    {
-        uint updatedPlayers = 0;
-        for( int i = 0; i <= g_Engine.maxClients; i++ )
-        {
-            auto player = g_PlayerFuncs.FindPlayerByIndex(i);
-
-            if( player !is null )
-            {
-                UpdatePlayerData( player, util::GetClass( player ) );
-                updatedPlayers++;
-            }
-        }
-
-        if( g_Logger.get() !is null && g_Logger.get().debug.active )
-            g_Logger.get().debug( "Applied Hellbound player data to {} players.", { updatedPlayers } );
-    }
+    Difficulty::__MapBegin__();
 
     activator.pev.flags |= FL_KILLME; // Free the trigger_script entity slot.
 

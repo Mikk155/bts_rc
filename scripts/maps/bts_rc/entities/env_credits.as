@@ -675,7 +675,6 @@ final class env_credits : ScriptBaseMonsterEntity
                 music = "bts_rc/music/bts_rc_credits_alt3.ogg";
                 break;
             }
-
         }
 
         g_SoundSystem.PlaySound( self.edict(), SOUND_CHANNEL::CHAN_MUSIC, music, 1.0f, ATTN_NONE, 0, PITCH_NORM );
