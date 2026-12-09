@@ -15,7 +15,7 @@
 *   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
 **/
 
-final class ASWeaponFlareConfig : ASWeaponConfig, ASMFlareConfig
+final class ASWeaponFlareConfig : ASWeaponConfig, ASMFlareConfig, IPickable
 {
     const string& GetName() const override
     {
@@ -86,6 +86,54 @@ final class ASWeaponFlareConfig : ASWeaponConfig, ASMFlareConfig
     {
         flare_register(json);
         return ASWeaponConfig::Register( json );
+    }
+
+    bool PickableIsValid( CBasePlayer@ player, CBaseEntity@ pickable ) override
+    {
+        if( pickable is null )
+            return false;
+
+        ASFlare@ flare = cast<ASFlare@>( CastToScriptClass( pickable ) );
+
+        // Only flares that are still burning can be picked back up.
+        return ( flare !is null && g_Engine.time <= pickable.pev.dmgtime );
+    }
+
+    void PickableDrop( CBasePlayer@ player, Entity@ pickable ) override
+    {
+        if( !pickable.Valid )
+            return;
+
+        // Give the flare back the physics it had before HitFloor.
+        g_EntityFuncs.SetSize( pickable.toEntvars, g_vecZero, g_vecZero );
+
+        pickable.toEntvars.solid = SOLID::SOLID_BBOX;
+        pickable.toEntvars.movetype = MOVETYPE::MOVETYPE_BOUNCE;
+    }
+
+    void PickablePickup( CBasePlayer@ player, CBaseEntity@ pickable ) override
+    {
+        pickable.pev.angles.x = 0;
+        pickable.pev.angles.z = 0;
+        pickable.pev.angles.y = 90;
+    }
+
+    void PickableHold( CBasePlayer@ player, Entity@ pickable ) override {}
+
+    bool PickableCanThrow( CBasePlayer@ player, Entity@ pickable ) override
+    {
+        return true;
+    }
+
+    float PickableThrowForce( CBasePlayer@ player, Entity@ pickable ) override
+    {
+        if( pickable.Valid )
+        {
+            pickable.toEntvars.gravity = this.flare_gravity;
+            pickable.toEntvars.friction = 0.6f;
+        }
+
+        return this.primary_distance;
     }
 }
 

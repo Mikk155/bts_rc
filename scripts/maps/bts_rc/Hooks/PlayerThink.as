@@ -45,6 +45,10 @@ namespace Hooks
             return HOOK_CONTINUE;
         }
 
+        // HL2-like pickup items.
+        // Handle this before any early return so dead players still release whatever they were holding.
+        Pickable::__HandlePickups__( player, data );
+
         auto character = GetCharacter(player);
 
         // -TODO Move this to a IConfigurable context
