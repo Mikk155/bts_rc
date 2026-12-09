@@ -486,8 +486,20 @@ final class env_credits : ScriptBaseMonsterEntity
             dictionary@ config = cast<dictionary@>( captions[ string( ui ) ] );
 
             caption.Target = string( config[ "target" ] );
-            caption.Content = string( config[ "message" ] );
+            string diffTarget = "target_" + string( Difficulty::Level() );
+            if( config.exists( diffTarget ) )
+            {
+                caption.Target = string( config[ diffTarget ] );
+            }
+
             caption.Delay = float( config[ "delay" ] );
+            string diffDelay = "delay_" + string( Difficulty::Level() );
+            if( config.exists( diffDelay ) )
+            {
+                caption.Delay = float( config[ diffDelay ] );
+            }
+
+            caption.Content = string( config[ "message" ] );
 
             dictionary@ rgb;
             if( config.get( "rgb", @rgb ) )
