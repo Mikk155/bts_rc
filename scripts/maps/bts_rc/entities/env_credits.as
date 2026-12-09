@@ -316,7 +316,7 @@ final class env_credits : ScriptBaseMonsterEntity
 
         self.pev.nextthink = g_Engine.time;
 
-        if( m_Credits.length() <= 0 )
+        if( m_Credits.length() <= 0 && self.pev.frags <= g_Engine.time )
         {
             if( g_DataTracker.CurrentPlayerMessages.length() <= 0 )
             {
