@@ -91,6 +91,7 @@
 // Special firearms
 #include "Special/xbow"
 #include "Special/flamethrower"
+#include "Special/protogauss"
 
 final class ASGlobalWeaponConfig : IConfigurable
 {
