@@ -26,7 +26,7 @@
 // Fire system based on the Half-Life gauss secondary attack (charge -> beam with reflections -> recoil).
 
 // Prints in the server console the random overcharge time picked on every charge. Set to false once checked
-const bool PROTOGAUSS_DEBUG = false;
+const bool PROTOGAUSS_DEBUG = true;
 
 final class ASWeaponProtoGaussConfig : ASWeaponConfig
 {
