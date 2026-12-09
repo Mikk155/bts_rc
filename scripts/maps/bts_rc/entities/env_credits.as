@@ -306,7 +306,7 @@ final class env_credits : ScriptBaseMonsterEntity
             {
                 self.pev.nextthink = g_Engine.time + 5.0f;
 
-                if( !g_IsMainMap )
+                if( gpMap == MAP::TEST_CHAMBER )
                 {
                     g_EntityFuncs.FireTargets( self.pev.target, null, null, USE_TOGGLE, 0.0f );
                     self.pev.flags |= FL_KILLME;
@@ -419,7 +419,7 @@ final class env_credits : ScriptBaseMonsterEntity
 
     void Use( CBaseEntity@ activator, CBaseEntity@ caller, USE_TYPE useType, float value )
     {
-        if( !g_IsMainMap )
+        if( gpMap == MAP::TEST_CHAMBER )
         {
             CBasePlayer@ player;
 
@@ -435,7 +435,7 @@ final class env_credits : ScriptBaseMonsterEntity
 
         if( this.m_Thinking )
         {
-            if( !g_IsMainMap )
+            if( gpMap == MAP::TEST_CHAMBER )
             {
                 g_EntityFuncs.FireTargets( self.pev.target, null, null, USE_TOGGLE, 0.0f );
                 self.pev.flags |= FL_KILLME;

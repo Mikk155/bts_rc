@@ -55,8 +55,17 @@ const bool g_Debug = true;
 
 const SemanticVersion g_ScriptsVersion( 4, 11, 1 );
 
-// Whatever the current map is bts_rc
-const bool g_IsMainMap = ( string( g_Engine.mapname ) == "bts_rc" );
+enum MAP
+{
+    // bts_rc_test_chamber (or anything else.)
+    TEST_CHAMBER = 0,
+    // bts_rc_intro
+    INTRO,
+    // bts_rc
+    SIMULATION
+};
+
+const MAP gpMap = ( string( g_Engine.mapname ) == "bts_rc" ? MAP::SIMULATION : ( string( g_Engine.mapname ) == "bts_rc_intro" ? MAP::INTRO : MAP::TEST_CHAMBER ) );
 
 // Has the game started in the map?
 bool gpGameStarted;

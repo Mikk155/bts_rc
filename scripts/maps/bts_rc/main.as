@@ -37,7 +37,7 @@ void MapBegin( CBaseEntity@ activator, CBaseEntity@ caller, USE_TYPE use_type, f
     }
 
     if( g_Logger.get() !is null && g_Logger.get().info.active )
-        g_Logger.get().info( "Starting map gameplay. main map={} debug={}", { String::from_bool( g_IsMainMap ), String::from_bool( g_Debug ) } );
+        g_Logger.get().info( "Starting map gameplay. debug={}", { String::from_bool( g_Debug ) } );
 
 #if METAMOD_PLUGIN_ASCURL
     // Dont request every time while developing
@@ -61,7 +61,7 @@ void MapBegin( CBaseEntity@ activator, CBaseEntity@ caller, USE_TYPE use_type, f
     if( g_Logger.get() !is null && g_Logger.get().debug.active )
         g_Logger.get().debug( "Gameplay hooks registered." );
 
-    if( g_IsMainMap )
+    if( gpMap == MAP::SIMULATION )
     {
         randomizer::Initialize();
 
@@ -150,7 +150,7 @@ void MapActivate()
 
     meta_api::NoticeInstallation();
 
-    if( !g_IsMainMap )
+    if( gpMap == MAP::TEST_CHAMBER )
     {
         test_chamber::MapActivate();
 
@@ -194,7 +194,7 @@ void MapInit()
 
     btscm::CustomMonsterMapInit(); // Nero ADDED 2026-01-07 Custom Monsters
 
-    if( !g_IsMainMap )
+    if( gpMap == MAP::TEST_CHAMBER )
     {
         test_chamber::MapInit();
 
