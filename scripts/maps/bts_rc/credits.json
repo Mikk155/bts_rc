@@ -7,12 +7,6 @@
     "target": "credits_cam1",
     "delay": 2.0,
 
-    "music": "music\bts_rc_credits.ogg",
-    "music_2": "music\bts_rc_credits_alt.ogg",
-    "music_3": "music\bts_rc_credits_alt2.ogg",
-    "music_4": "music\bts_rc_credits_alt3.ogg",
-    "music_5": "music\bts_rc_credits_alt4.ogg",
-
     "captions":
     [
         {

@@ -627,6 +627,37 @@ final class env_credits : ScriptBaseMonsterEntity
 
         self.pev.nextthink = g_Engine.time + ( fadeScreenDuration[0] + fadeScreenDuration[1] );
 
+        string music;
+
+        switch( Difficulty::Level() )
+        {
+            case Difficulty::Storymode:
+            {
+                music = "bts_rc/music/bts_rc_credits.ogg";
+                break;
+            }
+            case Difficulty::Relaxed:
+            {
+                music = "bts_rc/music/bts_rc_credits_alt.ogg";
+                break;
+            }
+            case Difficulty::Medium:
+            case Difficulty::Punished:
+            {
+                music = "bts_rc/music/bts_rc_credits_alt2.ogg";
+                break;
+            }
+            case Difficulty::TorturedStandard:
+            case Difficulty::TorturedLegacy:
+            {
+                music = "bts_rc/music/bts_rc_credits_alt3.ogg";
+                break;
+            }
+
+        }
+
+        g_SoundSystem.PlaySound( self.edict(), SOUND_CHANNEL::CHAN_MUSIC, music, 1.0f, ATTN_NONE, 0, PITCH_NORM );
+
         this.m_Thinking = true;
     }
 }
