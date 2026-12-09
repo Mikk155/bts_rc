@@ -638,7 +638,7 @@ abstract class ASWeaponConfig : IConfigurable
                     player.SetSuitUpdate( "!HEV_AMO0", false, 0 );
                 }
             }
-            else
+            else if( weapon.m_iPrimaryAmmoType > 0 )
             {
                 if( player.m_rgAmmo( weapon.m_iPrimaryAmmoType ) <= 0 )
                 {
@@ -653,8 +653,13 @@ abstract class ASWeaponConfig : IConfigurable
     {
         if( character.IsHEV )
         {
-            if( player.m_rgAmmo( weapon.m_iSecondaryAmmoType ) <= 0 )
-                player.SetSuitUpdate( "!HEV_AMO0", false, 0 );
+            if( weapon.m_iSecondaryAmmoType > 0 )
+            {
+                if( player.m_rgAmmo( weapon.m_iSecondaryAmmoType ) <= 0 )
+                {
+                    player.SetSuitUpdate( "!HEV_AMO0", false, 0 );
+                }
+            }
         }
     }
 
