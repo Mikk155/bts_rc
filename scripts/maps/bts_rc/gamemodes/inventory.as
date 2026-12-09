@@ -48,7 +48,8 @@ namespace InventoryItem
                 ChatColor::Say( player, ChatColor::Color::Red, message, player, true );
                 return;
             }
-            else if( player.m_rgAmmo( weapon.m_iPrimaryAmmoType ) == weaponConfig.primary_maxammo )
+            else if( weapon.m_iPrimaryAmmoType >= 0 && weapon.m_iPrimaryAmmoType < int( MAX_AMMO_TYPES )
+            && player.m_rgAmmo( weapon.m_iPrimaryAmmoType ) == weaponConfig.primary_maxammo )
             {
                 if( gpEquipment.m_Logger.get() !is null && gpEquipment.m_Logger.get().trace.active )
                     gpEquipment.m_Logger.get().trace( "Player \"{}\" already has maximum ammo for \"{}\".", { player.pev.netname, equipItemName } );

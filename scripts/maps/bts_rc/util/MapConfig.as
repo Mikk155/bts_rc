@@ -93,6 +93,19 @@ void RegisterContexts()
         g_Logger.get().debug( "Map configuration contexts registered." );
 }
 
+void RegisteredContext( IConfigurable@ ctx )
+{
+    // IPickable interface.
+    {
+        IPickable@ pickable = cast<IPickable@>( ctx );
+
+        if( pickable !is null )
+        {
+            Pickable::__gpPickableInterfaces__.insertLast( pickable );
+        }
+    }
+}
+
 // Inherit from this interface to configure contexts from one key at the root json
 // Register your contexts at ASMapConfig::Registry()
 // Do NOT hold references to your object if Register can return false.
@@ -616,6 +629,13 @@ final class ASMapConfig : IConfigurable
 
         if( m_Logger.get() !is null && m_Logger.get().debug.active )
             m_Logger.get().debug( "Map configuration contexts validated." );
+
+        uint length = this.m_Contexts.length();
+        Pickable::__gpPickableInterfaces__.resize(0);
+        for( uint ui = 0; ui < length; ui++ )
+        {
+            RegisteredContext( this.m_Contexts[ui] );
+        }
 
         chrono.Stop();
 

@@ -167,6 +167,8 @@ final class env_flame : ScriptBaseEntity
                 }
                 g_EntityFuncs.SetOrigin( self, target.Center() );
             }
+
+            self.pev.velocity.z = Math.RandomLong( 30, 60 );
         }
         else
         {
@@ -180,7 +182,6 @@ final class env_flame : ScriptBaseEntity
             }
 
             self.pev.velocity = self.pev.velocity * 0.8f;
-            self.pev.velocity.z = Math.RandomLong( 30, 60 );
         }
 
         if( this.m_NextBurnEffect <= g_Engine.time )

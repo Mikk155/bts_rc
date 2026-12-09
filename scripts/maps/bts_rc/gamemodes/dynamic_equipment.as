@@ -194,6 +194,29 @@ final class ASDynamicEquipentConfig : IConfigurable
                     CBasePlayerItem@ item;
                     CBasePlayerAmmo@ ammo;
 
+                    CBasePlayerWeapon@ entityWeapon = cast<CBasePlayerWeapon@>( entity );
+
+                    // Weapons that are their own ammo (flare, chemlight, hand grenade) can spawn with a stale or negative ammo index.
+                    // Resolve the configured ammo slots before the player owns the item so nothing ever indexes-
+                    // -CBasePlayer::m_rgAmmo with an invalid slot while being added to or removed from the player.
+                    if( entityWeapon !is null )
+                    {
+                        ASWeaponConfig@ weaponConfig = g_WeaponsConfig.GetContext( entityWeapon.GetClassname() );
+
+                        if( weaponConfig !is null )
+                        {
+                            int ammoIndex = g_PlayerFuncs.GetAmmoIndex( weaponConfig.primary_ammo );
+
+                            if( ammoIndex >= 0 && ammoIndex < int( MAX_AMMO_TYPES ) )
+                                entityWeapon.m_iPrimaryAmmoType = ammoIndex;
+
+                            ammoIndex = g_PlayerFuncs.GetAmmoIndex( weaponConfig.secondary_ammo );
+
+                            if( ammoIndex >= 0 && ammoIndex < int( MAX_AMMO_TYPES ) )
+                                entityWeapon.m_iSecondaryAmmoType = ammoIndex;
+                        }
+                    }
+
                     if( ( @item = cast<CBasePlayerItem@>( entity ) ) !is null )
                         player.AddPlayerItem( item );
                     else if( ( @ammo = cast<CBasePlayerAmmo@>( entity ) ) !is null )
@@ -206,12 +229,19 @@ final class ASDynamicEquipentConfig : IConfigurable
                         data.m_Index = weapon.m_iPrimaryAmmoType;
 
                         // Weapons that are their own ammo i.e flare/grenade
-                        if( data.m_Index < 0 )
+                        if( data.m_Index < 0 || data.m_Index >= int( MAX_AMMO_TYPES ) )
                         {
-                            data.m_Index = g_PlayerFuncs.GetAmmoIndex( g_WeaponsConfig.GetContext( weapon.GetClassname() ).primary_ammo );
+                            ASWeaponConfig@ weaponConfig = g_WeaponsConfig.GetContext( weapon.GetClassname() );
+
+                            if( weaponConfig !is null )
+                                data.m_Index = g_PlayerFuncs.GetAmmoIndex( weaponConfig.primary_ammo );
                         }
 
                         data.m_Type = DynamicEquipmentType::Weapon;
+
+                        // Ensure to have a valid slot when this item is removed from the player's inventory.
+                        if( data.m_Index >= 0 && data.m_Index < int( MAX_AMMO_TYPES ) )
+                            weapon.m_iPrimaryAmmoType = data.m_Index;
 
                         player.RemoveAllItems( false, false );
                     }
@@ -446,6 +476,12 @@ final class ASDynamicEquipentConfig : IConfigurable
         if( data is null )
             return true;
 
+        // If validation could not resolve a valid ammo slot for this weapon/ammo type, fall back to the
+        // default pickup handling instead of indexing CBasePlayer::m_rgAmmo out of range.
+        if( ( data.type == DynamicEquipmentType::Weapon || data.type == DynamicEquipmentType::Ammunition )
+        && ( data.index < 0 || data.index >= int( MAX_AMMO_TYPES ) ) )
+            return true;
+
         CBasePlayerWeapon@ weapon;
 
         // If it's a weapon equip it and set ammo to zero
@@ -455,8 +491,9 @@ final class ASDynamicEquipentConfig : IConfigurable
             {
                 this.Lock();
                 Player::GiveItem( player, data.classname );
+                int oldAmmo = player.m_rgAmmo( data.index );
                 @weapon = cast<CBasePlayerWeapon@>( player.HasNamedPlayerItem( data.classname ) );
-                player.m_rgAmmo( data.index, 0 );
+                player.m_rgAmmo( data.index, oldAmmo );
                 this.UnLock();
             }
             else

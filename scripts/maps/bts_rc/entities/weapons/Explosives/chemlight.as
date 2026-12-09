@@ -15,7 +15,7 @@
 *   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
 **/
 
-final class ASWeaponChemlightConfig : ASWeaponConfig, ASMChemlightConfig
+final class ASWeaponChemlightConfig : ASWeaponConfig, ASMChemlightConfig, IPickable
 {
     const string& GetName() const override
     {
@@ -86,6 +86,54 @@ final class ASWeaponChemlightConfig : ASWeaponConfig, ASMChemlightConfig
     {
         chemlight_register(json);
         return ASWeaponConfig::Register( json );
+    }
+
+    bool PickableIsValid( CBasePlayer@ player, CBaseEntity@ pickable ) override
+    {
+        if( pickable is null )
+            return false;
+
+        ASChemlight@ chemlight = cast<ASChemlight@>( CastToScriptClass( pickable ) );
+
+        // Only chemlights that are still lit can be picked back up.
+        return ( chemlight !is null && g_Engine.time <= pickable.pev.dmgtime );
+    }
+
+    void PickableDrop( CBasePlayer@ player, Entity@ pickable ) override
+    {
+        if( !pickable.Valid )
+            return;
+
+        // Give the chemlight back the physics it had before HitFloor.
+        g_EntityFuncs.SetSize( pickable.toEntvars, g_vecZero, g_vecZero );
+
+        pickable.toEntvars.solid = SOLID::SOLID_BBOX;
+        pickable.toEntvars.movetype = MOVETYPE::MOVETYPE_BOUNCE;
+    }
+
+    void PickablePickup( CBasePlayer@ player, CBaseEntity@ pickable ) override
+    {
+        pickable.pev.angles.x = 0;
+        pickable.pev.angles.z = 0;
+        pickable.pev.angles.y = 90;
+    }
+
+    void PickableHold( CBasePlayer@ player, Entity@ pickable ) override {}
+
+    bool PickableCanThrow( CBasePlayer@ player, Entity@ pickable ) override
+    {
+        return true;
+    }
+
+    float PickableThrowForce( CBasePlayer@ player, Entity@ pickable ) override
+    {
+        if( pickable.Valid )
+        {
+            pickable.toEntvars.gravity = this.chemlight_gravity;
+            pickable.toEntvars.friction = 0.6f;
+        }
+
+        return this.primary_distance;
     }
 }
 
