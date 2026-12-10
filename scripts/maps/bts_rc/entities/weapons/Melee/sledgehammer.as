@@ -72,13 +72,13 @@ final class ASWeaponSledgeHammerConfig : ASWeaponConfig
     float energy_regen_interval = 0.6f;
     // Regeneration speed multipliers. 2.0 = twice as fast, 0.5 = half as fast
     // Standing still
-    float energy_regen_still_multiplier = 3.0f;
+    float energy_regen_still_multiplier = 1.0f;
     // Walking (slow / crouched movement)
-    float energy_regen_walk_multiplier = 2.0f;
+    float energy_regen_walk_multiplier = 0.5f;
     // Running
-    float energy_regen_run_multiplier = 1.0f;
+    float energy_regen_run_multiplier = 0.25f;
     // In the air: jumping, falling, ladders
-    float energy_regen_jump_multiplier = 0.5f;
+    float energy_regen_jump_multiplier = 0.12f;
 
     const string& GetName() const override {
         return "weapon_bts_sledgehammer";
