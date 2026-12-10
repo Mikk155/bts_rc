@@ -670,7 +670,7 @@ final class env_credits : ScriptBaseMonsterEntity
                 break;
             }
             case Difficulty::TorturedStandard:
-			{
+            {
                 music = "bts_rc/music/bts_rc_credits_alt3.ogg";
                 break;
             }

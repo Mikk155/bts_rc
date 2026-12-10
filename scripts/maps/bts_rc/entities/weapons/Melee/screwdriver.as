@@ -390,7 +390,7 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
         weapons::TraceEffects( tr );
         this.PlaySound( "buttons/blip1.wav", 1.0f, 100 + m_iHackHits * 5 );
 
-        this.PlaySound( ( RandomUint(1) == 0 ? "debris/metal1.wav" : "debris/metal3.wav" ), Math.RandomFloat(0.8, 0.9), ATTN_NORM, PITCH_NORM, CHAN_ITEM );
+        this.PlaySound( ( RandomUint(1) == 0 ? "debris/metal1.wav" : "debris/metal3.wav" ), Math.RandomFloat( 0.8f, 0.9f ), PITCH_NORM, ATTN_NORM, CHAN_ITEM );
 
         if( m_iHackHits >= SD_HACK_HITS_REQUIRED )
         {

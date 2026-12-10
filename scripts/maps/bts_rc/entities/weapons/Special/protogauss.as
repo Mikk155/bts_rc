@@ -197,7 +197,6 @@ final class ASWeaponProtoGaussConfig : ASWeaponConfig
     void Precache() override
     {
         g_SoundSystem.PrecacheSound( "weapons/gauss2.wav" );
-        g_SoundSystem.PrecacheSound( "weapons/electro4.wav" );
         g_SoundSystem.PrecacheSound( "weapons/electro5.wav" );
         g_SoundSystem.PrecacheSound( "weapons/electro6.wav" );
         g_SoundSystem.PrecacheSound( "ambience/pulsemachine.wav" );
@@ -330,10 +329,6 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
                 g_SoundSystem.EmitSoundDyn( player.edict(), CHAN_WEAPON, "weapons/electro4.wav", 1.0f, ATTN_NORM, 0, 80 + Math.RandomLong( 0, 0x3F ) );
                 PlayAnim( WeaponProtoGaussAnim::Idle );
             }
-            else
-            {
-                this.PlayEmptySound();
-            }
 
             self.m_flNextPrimaryAttack = g_Engine.time + 0.5f;
             return;
@@ -345,7 +340,6 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
             {
                 if( player.m_rgAmmo( self.m_iPrimaryAmmoType ) <= 0 )
                 {
-                    this.PlayEmptySound();
                     self.m_flNextPrimaryAttack = g_Engine.time + 0.5f;
                     return;
                 }
@@ -649,8 +643,6 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
 
     void WeaponIdle() override
     {
-        self.ResetEmptySound();
-
         CBasePlayer@ player = this.owner;
 
         // Button released while charging: fire
@@ -878,8 +870,11 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
 
                 // The robo grunts (robogrunt.as / robogrunt_boss.as) scale every damage by its type.
                 // and the heavy one's shield hitgroup takes none.
-                if( pEntity.GetUserData().get( "robogrunt", robogrunt ) && robogrunt );
+                bool robogrunt;
+                if( pEntity.GetUserData().get( "robogrunt", robogrunt ) && robogrunt )
+                {
                     this.PierceArmor( player, pEntity, flDamage, healthBefore, tr.vecEndPos );
+                }
             }
 
             if( pEntity.ReflectGauss() )

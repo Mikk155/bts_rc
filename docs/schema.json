@@ -139,12 +139,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -410,12 +404,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -683,12 +671,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -954,12 +936,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -1227,12 +1203,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -1498,12 +1468,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -1771,12 +1735,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -2042,12 +2000,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -2315,12 +2267,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -2586,12 +2532,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -2877,12 +2817,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -3167,12 +3101,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -3438,12 +3366,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -3729,12 +3651,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -4000,12 +3916,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -4291,12 +4201,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -4562,12 +4466,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -4853,12 +4751,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -5124,12 +5016,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -5397,12 +5283,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -5668,12 +5548,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -5941,12 +5815,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -6212,12 +6080,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -6485,12 +6347,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -6757,12 +6613,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -7028,12 +6878,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -7318,12 +7162,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -7589,12 +7427,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -7880,12 +7712,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -8152,12 +7978,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -8423,12 +8243,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -8705,12 +8519,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -8995,12 +8803,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -9272,12 +9074,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -9543,12 +9339,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -9837,12 +9627,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -10142,12 +9926,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -10413,12 +10191,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -10704,12 +10476,6 @@
 "tertiary_distance": {
 "type": "number"
 },
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
-},
 "primary_miss_cooldown": {
 "type": "number"
 },
@@ -10937,7 +10703,27 @@
 "energy_regen_interval": {
 "type": "number",
 "minimum": 0.05,
-"description": "Seconds per energy unit"
+"description": "Seconds per energy unit. Base speed, running uses it as it is"
+},
+"energy_regen_still_multiplier": {
+"type": "number",
+"minimum": 0,
+"description": "Regeneration speed multiplier while standing still"
+},
+"energy_regen_walk_multiplier": {
+"type": "number",
+"minimum": 0,
+"description": "Regeneration speed multiplier while walking"
+},
+"energy_regen_run_multiplier": {
+"type": "number",
+"minimum": 0,
+"description": "Regeneration speed multiplier while running"
+},
+"energy_regen_jump_multiplier": {
+"type": "number",
+"minimum": 0,
+"description": "Regeneration speed multiplier while in the air (jumping / falling)"
 },
 "name": {
 "type": "string"
@@ -11040,12 +10826,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
@@ -11361,12 +11141,6 @@
 },
 "tertiary_distance": {
 "type": "number"
-},
-"subsequent_hits_deduction": {
-"type": "number",
-"maximum": 1.0,
-"minimum": 0.1,
-"description": "Damage multiplier applied to consecutive hits."
 },
 "primary_miss_cooldown": {
 "type": "number"
