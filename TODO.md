@@ -90,7 +90,7 @@ This file contains the list of to-do in the project.
 - [x] Remove all ``gp`` prefixes to ``g_`` to non properties declarations.
 - [x] Fix schema error of items not pasing their type defined in parent
     > [Error] <root>->dynamic_equipment->weapon_bts_sbshotgun expected "type" at schema but is undefined!
-    Moved to Issue [#132](https://github.com/Mikk155/bts_rc/issues/132)
+    Moved to Issue [#132](https://github.com/Sven-Community/map-bts-rc/issues/132)
 - [x] Add a chrono since map started and ended for player data storage.
 - [x] Add crossbow sprite when zoom in to sprite txt file.
 - [x] Remove various json ValueOrDefault use opIndex when the value type is known as strict type (i.e string and bool)
@@ -153,7 +153,7 @@ This file contains the list of to-do in the project.
 - [x] Split weapons from the Firearms directory to new or existent folders like pistols/, rifles/
 - [x] Optimize & simplify monster_zombie_parasite
 - [x] Optimize & simplify monster_zombie_gunner
-- [x] Merge in player_voices into CCharacter [#37](https://github.com/Mikk155/bts_rc/issues/37)
+- [x] Merge in player_voices into CCharacter [#37](https://github.com/Sven-Community/map-bts-rc/issues/37)
 - [x] Debug command to show and select a CCharacter.
 - [x] Create a IThrowable interface that enforces to set various variables and a Throw(IThrowable@) method for handling all the logic using the ASWeaponConfig defined variables with the IThrowable interface.
 - [x] **Flare / Flare Gun**: Fix projectile world model (currently invisible or stuck inside the world geometry).
@@ -167,8 +167,8 @@ This file contains the list of to-do in the project.
 - [x] **SAW**: Fix bodygroup not updating after reload (they remain empty).
 - [x] **SAW**: Fix paused animation (missing the bullet-feeding animation from the original SAW).
 - [x] **Flamethrower**:  Fix bad view offset.
-- [x] **Flamethrower**:  Implement a class to set monsters on fire. [#87](https://github.com/Mikk155/bts_rc/issues/87)
-- [x] **Sniper Rifle**: Assign a different view model when using zoom. [#72](https://github.com/Mikk155/bts_rc/issues/72), [#87](https://github.com/Mikk155/bts_rc/issues/87)
+- [x] **Flamethrower**:  Implement a class to set monsters on fire. [#87](https://github.com/Sven-Community/map-bts-rc/issues/87)
+- [x] **Sniper Rifle**: Assign a different view model when using zoom. [#72](https://github.com/Sven-Community/map-bts-rc/issues/72), [#87](https://github.com/Sven-Community/map-bts-rc/issues/87)
 - [x] **Grenade**: Implement grenade roll as a secondary attack.
 - [x] **Crossbow**: Remove zoom after firing.
 - [x] **Crossbow**: Hide the view model when aiming down sights (ADS).
@@ -182,12 +182,12 @@ This file contains the list of to-do in the project.
 - [x] Make the laser activate automatically after the deploy phase finishes.
 - [x] **SetThink Weapons**: Purge old weapon thinks and transition to `BTS_Weapon` schedule callbacks.
 - [x] Flashlight/Laser shutdown on panthereye's freeze attack.
-- [x] Relocate the play sound of ``"bts_rc/fvox/ammowarning.wav"`` in low ammo grenade launcher to a composition namespace [#80](https://github.com/Mikk155/bts_rc/issues/80)
+- [x] Relocate the play sound of ``"bts_rc/fvox/ammowarning.wav"`` in low ammo grenade launcher to a composition namespace [#80](https://github.com/Sven-Community/map-bts-rc/issues/80)
 - [x] Expose to JSON weapons rate of fire
 - [x] Expose to JSON melee weapon list of monsters that can be pushed (additional to headcrabs)
 - [x] make item tracking optional
 - [x] add a command registry entry to test changing classification (Maybe CTextMenu?)
-- [x] make medkit to not automatically recharge, only using health stations [#97](https://github.com/Mikk155/bts_rc/issues/97)
+- [x] make medkit to not automatically recharge, only using health stations [#97](https://github.com/Sven-Community/map-bts-rc/issues/97)
 - [x] move player characters to default config
 - [x] Expose to JSON remaining weapons accuracy cone
 - [x] Optimize & simplify monster_parasite

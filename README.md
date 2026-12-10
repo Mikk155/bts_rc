@@ -1,15 +1,15 @@
 ## Description
 
-Scripts used for the Sven Co-op map "[Black-Mesa training simulation: Resonance cascade](https://mikk155.github.io/bts_rc/)"
+Scripts used for the Sven Co-op map "[Black-Mesa training simulation: Resonance cascade](https://Sven-Community.github.io/map-bts-rc/)"
 
 ---
 
-- [Site](https://mikk155.github.io/bts_rc/)
-- [Documentation](https://github.com/Mikk155/bts_rc/wiki)
+- [Site](https://Sven-Community.github.io/map-bts-rc/)
+- [Documentation](https://github.com/Sven-Community/map-bts-rc/wiki)
 <!--
-- [Documentation](https://mikk155.github.io/bts_rc/#documentation)
+- [Documentation](https://Sven-Community.github.io/map-bts-rc/#documentation)
 -->
-- [Credits](https://mikk155.github.io/bts_rc/#community)
-- [Changelog](https://mikk155.github.io/bts_rc/#section_changelog)
-- [Contributing](https://mikk155.github.io/bts_rc/#section_chaContributingngelog)
+- [Credits](https://Sven-Community.github.io/map-bts-rc/#community)
+- [Changelog](https://Sven-Community.github.io/map-bts-rc/#section_changelog)
+- [Contributing](https://Sven-Community.github.io/map-bts-rc/#section_chaContributingngelog)
 - [License](LICENSE.txt)

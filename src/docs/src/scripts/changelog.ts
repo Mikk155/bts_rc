@@ -22,7 +22,7 @@ export async function initChangelog() : Promise<void>
         }
         else
         {
-            res = await fetch( "https://raw.githubusercontent.com/Mikk155/bts_rc/main/CHANGELOG.md" );
+            res = await fetch( "https://raw.githubusercontent.com/Sven-Community/map-bts-rc/main/CHANGELOG.md" );
         }
     }
     catch( err )

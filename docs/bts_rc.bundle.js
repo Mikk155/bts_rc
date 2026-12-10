@@ -77,7 +77,7 @@ async function y() {
 	}
 	let t = e, n;
 	try {
-		n = v ? await fetch("/__changelog.md") : await fetch("https://raw.githubusercontent.com/Mikk155/bts_rc/main/CHANGELOG.md");
+		n = v ? await fetch("/__changelog.md") : await fetch("https://raw.githubusercontent.com/Sven-Community/map-bts-rc/main/CHANGELOG.md");
 	} catch (t) {
 		console.error("Fetch failed:", t), e.innerHTML = "Failed to fetch changelog";
 		return;
@@ -254,7 +254,7 @@ async function x() {
 	if (await r(v)) return;
 	let i = /* @__PURE__ */ new Map(), a;
 	try {
-		a = await fetch("https://api.github.com/repos/Mikk155/bts_rc/contributors");
+		a = await fetch("https://api.github.com/repos/Sven-Community/map-bts-rc/contributors");
 	} catch (e) {
 		console.error("Fetch failed: ", e), await r(!0);
 		return;
@@ -304,7 +304,7 @@ async function S() {
 				n.remove();
 				return;
 			}
-			window.open(`https://github.com/Mikk155/bts_rc/releases/tag/${e}`, "_blank");
+			window.open(`https://github.com/Sven-Community/map-bts-rc/releases/tag/${e}`, "_blank");
 		}), t.appendChild(n);
 	}
 	function n() {
@@ -327,7 +327,7 @@ async function S() {
 	if (i && Date.now() - i.timestamp < 3e5 || v) return;
 	let a = null;
 	try {
-		let e = await fetch("https://api.github.com/repos/Mikk155/bts_rc/tags");
+		let e = await fetch("https://api.github.com/repos/Sven-Community/map-bts-rc/tags");
 		if (!e.ok) throw Error(`HTTP ${e.status}`);
 		let t = await e.json();
 		if (!Array.isArray(t) || t.length === 0) throw Error("Invalid response");
@@ -5385,7 +5385,7 @@ async function In() {
 	}
 }
 function Ln() {
-	return Fn ||= fetch(v ? "/__default_config.json" : "https://raw.githubusercontent.com/Mikk155/bts_rc/main/scripts/maps/bts_rc/default_config.json").then(async (e) => {
+	return Fn ||= fetch(v ? "/__default_config.json" : "https://raw.githubusercontent.com/Sven-Community/map-bts-rc/main/scripts/maps/bts_rc/default_config.json").then(async (e) => {
 		if (!e.ok) throw Error(`Could not load default configuration (${e.status}).`);
 		let t = await e.json();
 		if (!Rn(t)) throw Error("Default configuration must be a JSON object.");

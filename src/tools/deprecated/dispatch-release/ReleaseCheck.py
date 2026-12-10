@@ -187,21 +187,21 @@ class ReleaseCheck( PyTest ):
 <details>
 <summary>Changelog</summary>
 
-## Full changelog can be found [here](https://github.com/Mikk155/bts_rc/blob/main/CHANGELOG.md).
+## Full changelog can be found [here](https://github.com/Sven-Community/map-bts-rc/blob/main/CHANGELOG.md).
 
 {changelog}
 
-Read full change log at [here](https://github.com/Mikk155/bts_rc/blob/main/CHANGELOG.md).
+Read full change log at [here](https://github.com/Sven-Community/map-bts-rc/blob/main/CHANGELOG.md).
 </details>
 """ );
 
                 PyTest.AddWebhookFooter( f"""# {PyTest.GetGithubRepository()} map scripts [Version {self.m_ProjectVersion}](https://github.com/{PyTest.GetGithubUsername()}/{PyTest.GetGithubRepository()}/tree/{self.m_ProjectVersion})
 
-## Full changelog can be found [here](https://github.com/Mikk155/bts_rc/blob/main/CHANGELOG.md).
+## Full changelog can be found [here](https://github.com/Sven-Community/map-bts-rc/blob/main/CHANGELOG.md).
 
 {changelog}
 
-Read full change log at [here](https://github.com/Mikk155/bts_rc/blob/main/CHANGELOG.md).""" );
+Read full change log at [here](https://github.com/Sven-Community/map-bts-rc/blob/main/CHANGELOG.md).""" );
 
                 self.m_GithubData[ "abort" ] = False;
 

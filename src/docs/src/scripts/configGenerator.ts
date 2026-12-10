@@ -217,7 +217,7 @@ function loadDefaultConfig() : Promise<Config>
     {
         const path = DEV
             ? "/__default_config.json"
-            : "https://raw.githubusercontent.com/Mikk155/bts_rc/main/scripts/maps/bts_rc/default_config.json";
+            : "https://raw.githubusercontent.com/Sven-Community/map-bts-rc/main/scripts/maps/bts_rc/default_config.json";
 
         defaultConfigPromise = fetch( path ).then( async response =>
         {

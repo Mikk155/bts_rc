@@ -3,7 +3,7 @@
 *.wav binary
 *.ico binary
 
-docs/bts_rc.bundle.js -delta -diff
+docs/map-bts-rc.bundle.js -delta -diff
 docs/schema.json -delta -diff
 
 *.as text eol=lf
@@ -18,4 +18,3 @@ docs/* linguist-documentation=false
 *.ts linguist-language=TypeScript
 *.html linguist-language=HTML
 *.css linguist-language=HTML
-*.md linguist-language=HTML
