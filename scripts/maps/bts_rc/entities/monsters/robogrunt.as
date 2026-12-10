@@ -654,7 +654,10 @@ class ASRoboGrunt : EntityOverriden, IConfigurable
                 monster.pev.rendercolor[1] = colour.g;
                 monster.pev.rendercolor[2] = colour.b;
 
-                data[ "shockmode" ] = g_Engine.time;
+                if( nextShock <= g_Engine.time )
+                {
+                    data[ "shockmode" ] = Math.RandomFloat( this.shock_cooldown[0], this.shock_cooldown[1] );
+                }
             }
         }
 

@@ -2354,7 +2354,7 @@
             5.0,
             10.0
         ],
-        "shock_damage": 10,
+        "shock_damage": 20,
         "shock_radius": 128
     },
     "robo_grunt_boss": {
@@ -2407,7 +2407,7 @@
             2.0,
             8.0
         ],
-        "shock_damage": 10,
+        "shock_damage": 20,
         "shock_radius": 256
     },
     "wall_recharger": {
