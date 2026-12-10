@@ -2576,7 +2576,7 @@
         "primary_damage": 8,
         "primary_distance": 800,
         "primary_dropammo": 40,
-        "primary_maxammo": 200,
+        "primary_maxammo": 100,
         "primary_trained_cooldown": 0.1,
         "slot": 7,
         "weight": 30
@@ -3629,6 +3629,27 @@
         "secondary_cooldown": 0.5,
         "slot": 6,
         "weight": 10
+    },
+    "weapon_bts_protogauss": {
+        "charge_step_ammo": 10,
+        "charge_steps": 5,
+        "charge_time": 3.0,
+        "deploy_time": 1.0,
+        "explosion_damage": 500,
+        "max_clip": -1,
+        "name": "Prototype Mk. II Tau Cannon",
+        "overcharge_friendly_fire": true,
+        "overcharge_hev_multiplier": 0.3,
+        "overcharge_radius": 500,
+        "overcharge_time_max": 4.0,
+        "overcharge_time_min": 2.5,
+        "position": 3,
+        "primary_cooldown": 0.5,
+        "primary_damage": 100,
+        "primary_dropammo": 20,
+        "primary_maxammo": 100,
+        "slot": 7,
+        "weight": 30
     },
     "weapon_crowbar": {
         "deploy_time": 0.4,
