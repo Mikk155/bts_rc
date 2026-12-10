@@ -68,8 +68,17 @@ final class ASWeaponSledgeHammerConfig : ASWeaponConfig
     float charge_loop_time = 0.0f;
     // Seconds after the recovery of a charged attack before energy starts coming back
     float energy_regen_delay = 3.0f;
-    // Seconds per unit of energy regenerated
+    // Seconds per unit of energy regenerated. This is the base speed, the multipliers below change it depending on what the player is doing
     float energy_regen_interval = 0.6f;
+    // Regeneration speed multipliers. 2.0 = twice as fast, 0.5 = half as fast
+    // Standing still
+    float energy_regen_still_multiplier = 3.0f;
+    // Walking (slow / crouched movement)
+    float energy_regen_walk_multiplier = 2.0f;
+    // Running
+    float energy_regen_run_multiplier = 1.0f;
+    // In the air: jumping, falling, ladders
+    float energy_regen_jump_multiplier = 0.5f;
 
     const string& GetName() const override {
         return "weapon_bts_sledgehammer";
@@ -120,7 +129,11 @@ final class ASWeaponSledgeHammerConfig : ASWeaponConfig
                 "charge_windup_time": { "type": "number", "minimum": 0, "description": "Seconds of wind up animation before the charge loop" },
                 "charge_loop_time": { "type": "number", "minimum": 0, "description": "Seconds between restarts of the charge loop animation. 0 sends it once" },
                 "energy_regen_delay": { "type": "number", "minimum": 0, "description": "Delay before energy regenerates" },
-                "energy_regen_interval": { "type": "number", "minimum": 0.05, "description": "Seconds per energy unit" }
+                "energy_regen_interval": { "type": "number", "minimum": 0.05, "description": "Seconds per energy unit. Base speed, running uses it as it is" },
+                "energy_regen_still_multiplier": { "type": "number", "minimum": 0, "description": "Regeneration speed multiplier while standing still" },
+                "energy_regen_walk_multiplier": { "type": "number", "minimum": 0, "description": "Regeneration speed multiplier while walking" },
+                "energy_regen_run_multiplier": { "type": "number", "minimum": 0, "description": "Regeneration speed multiplier while running" },
+                "energy_regen_jump_multiplier": { "type": "number", "minimum": 0, "description": "Regeneration speed multiplier while in the air (jumping / falling)" }
             }
         }""";
     }
@@ -136,6 +149,10 @@ final class ASWeaponSledgeHammerConfig : ASWeaponConfig
         this.charge_loop_time = config.ValueOrDefault( "charge_loop_time", this.charge_loop_time, false, false );
         this.energy_regen_delay = config.ValueOrDefault( "energy_regen_delay", this.energy_regen_delay, false, false );
         this.energy_regen_interval = config.ValueOrDefault( "energy_regen_interval", this.energy_regen_interval, false, false );
+        this.energy_regen_still_multiplier = config.ValueOrDefault( "energy_regen_still_multiplier", this.energy_regen_still_multiplier, false, false );
+        this.energy_regen_walk_multiplier = config.ValueOrDefault( "energy_regen_walk_multiplier", this.energy_regen_walk_multiplier, false, false );
+        this.energy_regen_run_multiplier = config.ValueOrDefault( "energy_regen_run_multiplier", this.energy_regen_run_multiplier, false, false );
+        this.energy_regen_jump_multiplier = config.ValueOrDefault( "energy_regen_jump_multiplier", this.energy_regen_jump_multiplier, false, false );
 
         return ASWeaponConfig::Register( config );
     }
@@ -175,6 +192,9 @@ final class weapon_bts_sledgehammer : BTS_MeleeCharge // disable-line W120
 {
     private float m_flChargeStart = 0.0f;
     private float m_flNextRegen = 0.0f;
+    // Last time the regeneration was accounted, and the fraction of energy not yet given
+    private float m_flLastRegen = 0.0f;
+    private float m_flRegenAccum = 0.0f;
     private int m_iBurnt = 0;
     private float m_flNextLoopAnim = 0.0f;
     private EHandle m_hSoundSource;
@@ -311,26 +331,70 @@ final class weapon_bts_sledgehammer : BTS_MeleeCharge // disable-line W120
         m_flNextRegen = from + gpWeaponSledgeHammerConfig.energy_regen_delay;
     }
 
-    // Time based, so it also catches up on the time spent holstered
+    // How fast the energy comes back right now, as a multiplier over "energy_regen_interval"
+    private float GetRegenMultiplier( CBasePlayer@ player )
+    {
+        ASWeaponSledgeHammerConfig@ cfg = @gpWeaponSledgeHammerConfig;
+
+        // In the air: jumping, falling, ladders...
+        if( ( player.pev.flags & FL_ONGROUND ) == 0 )
+            return cfg.energy_regen_jump_multiplier;
+
+        Vector velocity = player.pev.velocity;
+        float speed = Vector( velocity.x, velocity.y, 0.0f ).Length();
+
+        if( speed < 10.0f )
+            return cfg.energy_regen_still_multiplier;
+
+        float maxSpeed = ( player.pev.maxspeed > 0.0f ? player.pev.maxspeed : g_EngineFuncs.CVarGetFloat( "sv_maxspeed" ) );
+
+        if( maxSpeed <= 0.0f )
+            maxSpeed = 270.0f;
+
+        // Walking and crouch walking are well below running speed
+        if( speed < maxSpeed * 0.6f )
+            return cfg.energy_regen_walk_multiplier;
+
+        return cfg.energy_regen_run_multiplier;
+    }
+
+    // Time based. The speed depends on what the player is doing (still > walking > running > jumping),
+    // time that wasn't accounted live (holstered) is given at the base speed.
     private void RegenerateEnergy( CBasePlayer@ player )
     {
-        if( g_Engine.time < m_flNextRegen )
+        float now = g_Engine.time;
+        float from = Math.max( m_flLastRegen, m_flNextRegen );
+
+        m_flLastRegen = now;
+
+        if( now <= from )
             return;
 
-        float interval = gpWeaponSledgeHammerConfig.energy_regen_interval;
         int energy = GetEnergy( player );
         int maximum = gpWeaponSledgeHammerConfig.primary_maxammo;
 
         if( energy >= maximum )
         {
-            m_flNextRegen = g_Engine.time + interval;
+            m_flRegenAccum = 0.0f;
             return;
         }
 
-        int ticks = 1 + int( ( g_Engine.time - m_flNextRegen ) / interval );
+        float dt = now - from;
+        float rate = 1.0f / gpWeaponSledgeHammerConfig.energy_regen_interval; // energy per second
 
-        player.m_rgAmmo( self.m_iPrimaryAmmoType, ( energy + ticks > maximum ? maximum : energy + ticks ) );
-        m_flNextRegen += ticks * interval;
+        // Normal thinks are tiny steps. A big one is the time spent with the weapon holstered
+        if( dt <= 0.5f )
+            rate *= GetRegenMultiplier( player );
+
+        m_flRegenAccum += dt * rate;
+
+        int whole = int( m_flRegenAccum );
+
+        if( whole > 0 )
+        {
+            player.m_rgAmmo( self.m_iPrimaryAmmoType, ( energy + whole > maximum ? maximum : energy + whole ) );
+            m_flRegenAccum -= float( whole );
+        }
     }
 
     private float GetChargeDamage()
