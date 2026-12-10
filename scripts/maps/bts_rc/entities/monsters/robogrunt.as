@@ -171,6 +171,9 @@ class ASRoboGrunt : EntityOverriden, IConfigurable
         if( !condition )
             return false;
 
+        dictionary@ data = monster.GetUserData();
+        data.set( "robogrunt", true );
+
         g_EntityFuncs.DispatchKeyValue( monster.edict(), "$i_puddleskin", "3" );
         env_flame::SetResistance( monster, 0.70f );
 

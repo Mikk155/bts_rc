@@ -773,14 +773,6 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
         this.Fire( player, vecSrc, vecMuzzle, vecAiming, damage, fraction );
     }
 
-    // The robo grunts (robogrunt.as / robogrunt_boss.as) scale every damage by its type, and the heavy one's shield hitgroup takes none.
-    bool IsArmoredRobot( CBaseEntity@ entity )
-    {
-        string model = string( entity.pev.model );
-
-        return ( model == "models/bts_rc/monsters/rgrunt_opfor.mdl" || model == "models/bts_rc/monsters/robothwgrunt.mdl" );
-    }
-
     // The beam is armor piercing: after the regular hit (so the robot still reacts, smokes, shows sparks...) whatever its armor
     // took away from the damage is applied directly, so it always loses the full damage of the shot.
     void PierceArmor( CBasePlayer@ player, CBaseEntity@ entity, float damage, float healthBefore, const Vector&in hitPos )
@@ -884,7 +876,9 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
                 pEntity.TraceAttack( player.pev, flDamage, vecDir, tr, DMG_ENERGYBEAM );
                 g_WeaponFuncs.ApplyMultiDamage( player.pev, player.pev );
 
-                if( this.IsArmoredRobot( pEntity ) )
+                // The robo grunts (robogrunt.as / robogrunt_boss.as) scale every damage by its type.
+                // and the heavy one's shield hitgroup takes none.
+                if( pEntity.GetUserData().get( "robogrunt", robogrunt ) && robogrunt );
                     this.PierceArmor( player, pEntity, flDamage, healthBefore, tr.vecEndPos );
             }
 
