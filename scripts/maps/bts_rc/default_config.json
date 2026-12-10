@@ -2442,12 +2442,12 @@
             "stand_trained": -1.5
         },
         "secondary_miss_cooldown": 1.35,
-        "secondary_miss_trained_cooldown": 1.20,
+        "secondary_miss_trained_cooldown": 1.2,
         "secondary_trained_cooldown": 0.25,
         "slot": 0
     },
     "weapon_bts_beretta": {
-        "deploy_time": 0.60,
+        "deploy_time": 0.6,
         "flashlight_ammount": 100,
         "flashlight_drain": 0.8,
         "flashlight_reload": 2.5,
@@ -2462,7 +2462,7 @@
             "stand": 0.03,
             "stand_trained": 0.007
         },
-        "primary_cooldown": 0.10,
+        "primary_cooldown": 0.1,
         "primary_damage": 15,
         "primary_dropammo": 15,
         "primary_kickback": {
@@ -2576,7 +2576,7 @@
         "primary_damage": 8,
         "primary_distance": 800,
         "primary_dropammo": 40,
-        "primary_maxammo": 200,
+        "primary_maxammo": 100,
         "primary_trained_cooldown": 0.1,
         "slot": 7,
         "weight": 30
@@ -2656,7 +2656,7 @@
             "stand": 0.011,
             "stand_trained": 0.007
         },
-        "primary_cooldown": 0.10,
+        "primary_cooldown": 0.1,
         "primary_damage": 15,
         "primary_dropammo": 17,
         "primary_kickback": {
@@ -2669,7 +2669,7 @@
             "stand_trained": 2.0
         },
         "primary_maxammo": 120,
-        "primary_trained_cooldown": 0.10,
+        "primary_trained_cooldown": 0.1,
         "reload_anim": 6,
         "reload_empty_anim": 5,
         "reload_sound": "bts_rc/weapons/9mm_clip.wav",
@@ -2711,7 +2711,7 @@
             "stand": 0.04,
             "stand_trained": 0.007
         },
-        "primary_cooldown": 0.10,
+        "primary_cooldown": 0.1,
         "primary_damage": 15,
         "primary_dropammo": 17,
         "primary_kickback": {
@@ -2724,7 +2724,7 @@
             "stand_trained": 2.0
         },
         "primary_maxammo": 120,
-        "primary_trained_cooldown": 0.10,
+        "primary_trained_cooldown": 0.1,
         "reload_anim": 6,
         "reload_empty_anim": 5,
         "reload_sound": "bts_rc/weapons/9mm_clip.wav",
@@ -3214,6 +3214,27 @@
         "slot": 0,
         "weight": 10
     },
+    "weapon_bts_protogauss": {
+        "charge_step_ammo": 10,
+        "charge_steps": 5,
+        "charge_time": 3.0,
+        "deploy_time": 1.0,
+        "explosion_damage": 500,
+        "max_clip": -1,
+        "name": "Prototype Mk. II Tau Cannon",
+        "overcharge_friendly_fire": true,
+        "overcharge_hev_multiplier": 0.3,
+        "overcharge_radius": 500,
+        "overcharge_time_max": 4.0,
+        "overcharge_time_min": 2.5,
+        "position": 3,
+        "primary_cooldown": 0.5,
+        "primary_damage": 100,
+        "primary_dropammo": 20,
+        "primary_maxammo": 100,
+        "slot": 7,
+        "weight": 30
+    },
     "weapon_bts_python": {
         "deploy_time": 1.0,
         "laser_accuracy": 3.0,
@@ -3456,7 +3477,6 @@
         "secondary_miss_trained_cooldown": 2.7,
         "secondary_trained_cooldown": 2.2,
         "slot": 0,
-
         "weight": 15
     },
     "weapon_bts_sniperrifle": {

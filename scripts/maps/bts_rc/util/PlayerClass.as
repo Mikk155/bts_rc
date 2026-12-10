@@ -71,4 +71,24 @@ namespace util
     {
         return GetClass( cast<CBasePlayer@>(player) );
     }
+
+    /// Get the role of the player. Same as GetClass, except a player wearing a HEV / Hazard suit
+    /// gives the role he had before putting it on (a Scientist in a HEV suit is still a Scientist).
+    const Classification GetBaseClass( CBasePlayer @player )
+    {
+        int baseClass;
+        dictionary @data = player.GetUserData();
+
+        if( data.get( "base_class", baseClass ) )
+            return Classification( baseClass );
+
+        return GetClass(player);
+    }
+
+    /// Get the role of the player. Same as GetClass, except a player wearing a HEV / Hazard suit
+    /// gives the role he had before putting it on (a Scientist in a HEV suit is still a Scientist).
+    const Classification GetBaseClass(CBaseEntity @player)
+    {
+        return GetBaseClass(cast<CBasePlayer @>(player));
+    }
 }

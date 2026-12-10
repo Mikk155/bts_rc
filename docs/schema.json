@@ -10703,7 +10703,342 @@
 "energy_regen_interval": {
 "type": "number",
 "minimum": 0.05,
-"description": "Seconds per energy unit"
+"description": "Seconds per energy unit. Base speed, running uses it as it is"
+},
+"energy_regen_still_multiplier": {
+"type": "number",
+"minimum": 0,
+"description": "Regeneration speed multiplier while standing still"
+},
+"energy_regen_walk_multiplier": {
+"type": "number",
+"minimum": 0,
+"description": "Regeneration speed multiplier while walking"
+},
+"energy_regen_run_multiplier": {
+"type": "number",
+"minimum": 0,
+"description": "Regeneration speed multiplier while running"
+},
+"energy_regen_jump_multiplier": {
+"type": "number",
+"minimum": 0,
+"description": "Regeneration speed multiplier while in the air (jumping / falling)"
+},
+"name": {
+"type": "string"
+},
+"primary_maxammo": {
+"type": "integer"
+},
+"secondary_maxammo": {
+"type": "integer"
+},
+"primary_dropammo": {
+"type": "integer"
+},
+"secondary_dropammo": {
+"type": "integer"
+},
+"secondary_default_ammo": {
+"type": "array",
+"description": "Minimum and maximum secondary ammo supplied when the weapon is picked up.",
+"items": {
+"type": "integer",
+"minimum": 0
+},
+"minItems": 2,
+"maxItems": 2
+},
+"primary_damage": {
+"type": "number"
+},
+"secondary_damage": {
+"type": "number"
+},
+"tertiary_damage": {
+"type": "number"
+},
+"primary_cooldown": {
+"type": "number"
+},
+"secondary_cooldown": {
+"type": "number"
+},
+"tertiary_cooldown": {
+"type": "number"
+},
+"primary_rate_of_fire": {
+"type": "number",
+"exclusiveMinimum": 0,
+"description": "Primary attacks per minute. When set, this replaces the primary cooldown."
+},
+"secondary_rate_of_fire": {
+"type": "number",
+"exclusiveMinimum": 0,
+"description": "Secondary attacks per minute. When set, this replaces the secondary cooldown."
+},
+"tertiary_rate_of_fire": {
+"type": "number",
+"exclusiveMinimum": 0,
+"description": "Tertiary attacks per minute. When set, this replaces the tertiary cooldown."
+},
+"iron_sight_accuracy": {
+"type": "number",
+"exclusiveMinimum": 0,
+"maximum": 1,
+"description": "Accuracy-cone multiplier while the iron-sight key is held."
+},
+"automatic_accuracy_multiplier": {
+"type": "number",
+"minimum": 1,
+"description": "Accuracy-cone multiplier applied by weapons during sustained automatic fire."
+},
+"primary_trained_cooldown": {
+"type": "number"
+},
+"secondary_trained_cooldown": {
+"type": "number"
+},
+"tertiary_trained_cooldown": {
+"type": "number"
+},
+"max_clip": {
+"type": "integer"
+},
+"slot": {
+"type": "integer"
+},
+"position": {
+"type": "integer"
+},
+"weight": {
+"type": "integer"
+},
+"deploy_time": {
+"type": "number"
+},
+"primary_distance": {
+"type": "number"
+},
+"secondary_distance": {
+"type": "number"
+},
+"tertiary_distance": {
+"type": "number"
+},
+"primary_miss_cooldown": {
+"type": "number"
+},
+"primary_miss_trained_cooldown": {
+"type": "number"
+},
+"secondary_miss_cooldown": {
+"type": "number"
+},
+"secondary_miss_trained_cooldown": {
+"type": "number"
+},
+"secondary_accuracy": {
+"type": "object",
+"unevaluatedProperties": false,
+"title": "Weapon aim accuracy",
+"description": "weapon accuracy modifiers.",
+"properties": {
+"stand": {
+"type": "number"
+},
+"stand_trained": {
+"type": "number"
+},
+"crouch": {
+"type": "number"
+},
+"crouch_trained": {
+"type": "number"
+},
+"run": {
+"type": "number"
+},
+"run_trained": {
+"type": "number"
+}
+}
+},
+"primary_accuracy": {
+"type": "object",
+"unevaluatedProperties": false,
+"title": "Weapon aim accuracy",
+"description": "weapon accuracy modifiers.",
+"properties": {
+"stand": {
+"type": "number"
+},
+"stand_trained": {
+"type": "number"
+},
+"crouch": {
+"type": "number"
+},
+"crouch_trained": {
+"type": "number"
+},
+"run": {
+"type": "number"
+},
+"run_trained": {
+"type": "number"
+}
+}
+},
+"primary_spread": {
+"type": "array",
+"description": "Explicit X/Y/Z spread vector for weapons such as shotguns.",
+"items": {
+"type": "number",
+"minimum": 0
+},
+"minItems": 3,
+"maxItems": 3
+},
+"secondary_spread": {
+"type": "array",
+"description": "Explicit X/Y/Z spread vector for the secondary attack.",
+"items": {
+"type": "number",
+"minimum": 0
+},
+"minItems": 3,
+"maxItems": 3
+},
+"primary_kickback": {
+"type": "object",
+"unevaluatedProperties": false,
+"title": "Weapon accuracy",
+"description": "weapon kickback modifiers.",
+"properties": {
+"force": {
+"type": "boolean",
+"description": "if true the values are set, if false the values are added and accumulated."
+},
+"stand": {
+"type": "number"
+},
+"stand_trained": {
+"type": "number"
+},
+"crouch": {
+"type": "number"
+},
+"crouch_trained": {
+"type": "number"
+},
+"run": {
+"type": "number"
+},
+"run_trained": {
+"type": "number"
+}
+}
+},
+"secondary_kickback": {
+"type": "object",
+"unevaluatedProperties": false,
+"title": "Weapon kickback",
+"description": "weapon kickback modifiers.",
+"properties": {
+"force": {
+"type": "boolean",
+"description": "if true the values are set, if false the values are added and accumulated."
+},
+"stand": {
+"type": "number"
+},
+"stand_trained": {
+"type": "number"
+},
+"crouch": {
+"type": "number"
+},
+"crouch_trained": {
+"type": "number"
+},
+"run": {
+"type": "number"
+},
+"run_trained": {
+"type": "number"
+}
+}
+},
+"reload_time": {
+"type": "number"
+},
+"reload_anim": {
+"type": "integer"
+},
+"reload_empty_anim": {
+"type": "integer"
+},
+"reload_sound": {
+"type": "string"
+}
+}
+},
+"weapon_bts_protogauss": {
+"type": "object",
+"unevaluatedProperties": false,
+"title": "Weapon configuration",
+"description": "Control prototype gauss configuration",
+"properties": {
+"charge_time": {
+"type": "number",
+"exclusiveMinimum": 0,
+"description": "Seconds holding the primary attack until fully charged. Damage per shot is primary_damage multiplied by the charge step reached (1 on press, up to charge_steps at full charge)."
+},
+"charge_steps": {
+"type": "integer",
+"minimum": 1,
+"description": "Ammo is taken in this many chunks, evenly spaced along the charge time."
+},
+"charge_step_ammo": {
+"type": "integer",
+"minimum": 1,
+"description": "Ammo taken on every charge chunk."
+},
+"overcharge_time_min": {
+"type": "number",
+"minimum": 0,
+"description": "Minimum seconds the weapon stays fully charged (electrical noise) before it explodes and kills the holder."
+},
+"overcharge_time_max": {
+"type": "number",
+"minimum": 0,
+"description": "Maximum seconds the weapon stays fully charged before it explodes. A random time between min and max is picked every charge."
+},
+"explosion_damage": {
+"type": "integer",
+"minimum": 0,
+"description": "Damage at the center of the overcharge explosion. It falls off towards overcharge_radius. The holder is always gibbed, unless HEV."
+},
+"overcharge_radius": {
+"type": "number",
+"exclusiveMinimum": 0,
+"description": "Radius of the overcharge explosion."
+},
+"overcharge_friendly_fire": {
+"type": "boolean",
+"description": "true: the overcharge explosion also damages other players near the holder. false: it only damages the holder (monsters are always damaged)."
+},
+"overcharge_hev_multiplier": {
+"type": "number",
+"minimum": 0,
+"description": "Damage multiplier of the overcharge explosion when the holder is HEV (to himself and everything around). 1.0 is the same damage as the other roles."
+},
+"recoil_max_speed": {
+"type": "number",
+"minimum": 0,
+"description": "Maximum horizontal speed the recoil can give a full charge. The recoil only happens on the ground, is never vertical and never pushes the player past this speed. 0 disables the recoil."
 },
 "name": {
 "type": "string"

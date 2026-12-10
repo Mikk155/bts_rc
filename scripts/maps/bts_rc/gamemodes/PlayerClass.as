@@ -520,6 +520,14 @@ void SetClass( CBasePlayer@ player, const Classification&in classify )
 
     Classification oldClassify = util::GetClass( player );
 
+    // Remember the role behind a suit: putting on a HEV / Hazard suit keeps the role the player had, any other class is its own role
+    Classification baseClassify = classify;
+
+    if( ( classify == Classification::HEV || classify == Classification::Hazard ) && oldClassify != Classification::Unset )
+        baseClassify = util::GetBaseClass( player );
+
+    data[ "base_class" ] = int( baseClassify );
+
     if( oldClassify == Classification::Unset )
     {
         g_DataTracker.Track( player );
@@ -548,6 +556,7 @@ void SetClass( CBasePlayer@ player, const Classification&in classify )
     {
         data.delete( "pm_equiped" );
         data.delete( "character" );
+        data.delete( "base_class" );
         player.RemoveAllItems( false, false );
         return;
     }
