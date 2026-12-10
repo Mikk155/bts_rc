@@ -132,9 +132,9 @@ final class ASWeaponScrewDriverConfig : ASWeaponConfig
         g_SoundSystem.PrecacheSound( "buttons/blip1.wav" );
         g_SoundSystem.PrecacheSound( "buttons/button3.wav" );
         g_SoundSystem.PrecacheSound( "buttons/button10.wav" );
-    g_SoundSystem.PrecacheSound( "debris/metal1.wav" );
-    g_SoundSystem.PrecacheSound( "debris/metal3.wav" );
-    g_SoundSystem.PrecacheSound( "debris/metal6.wav" );
+        g_SoundSystem.PrecacheSound( "debris/metal1.wav" );
+        g_SoundSystem.PrecacheSound( "debris/metal3.wav" );
+        g_SoundSystem.PrecacheSound( "debris/metal6.wav" );
         g_Game.PrecacheModel( SD_SENTRY_MODEL );
         ASWeaponConfig::Precache();
     }
@@ -324,6 +324,7 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
     {
         this.StopHackTimer();
     }
+
     void ResetHackState()
     {
         StopHackTimer();
@@ -482,6 +483,6 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 
         HackHud( "SENTRY HACKED", 2.0f, 0, 255, 0 );
         this.PlaySound( "buttons/button3.wav" );
-    this.PlaySound( "debris/metal6.wav" ); // get hacked ya ASSHOLE -- Arase
+        this.PlaySound( "debris/metal6.wav" ); // get hacked ya ASSHOLE -- Arase
     }
 }
