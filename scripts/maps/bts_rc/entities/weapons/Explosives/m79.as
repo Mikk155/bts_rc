@@ -83,10 +83,7 @@ class weapon_bts_m79 : BTS_FireWeapon // disable-line W120
         this.SetCooldown( util::IsTrainedPersonal( this.owner ), AttackType::Primary );
 
         if( player.pev.waterlevel == WATERLEVEL_HEAD || self.m_iClip <= 0 )
-        {
-            self.PlayEmptySound();
             return;
-        }
 
         player.m_iWeaponVolume = NORMAL_GUN_VOLUME;
         player.m_iWeaponFlash = BRIGHT_GUN_FLASH;
@@ -115,14 +112,11 @@ class weapon_bts_m79 : BTS_FireWeapon // disable-line W120
         PlayAnim( WeaponM79Anim::Shoot, PLAYER_ANIM::PLAYER_ATTACK1 );
         PlaySound( "bts_rc/weapons/m79_fire.wav", Math.RandomFloat( 0.95f, 1.0f ), 93 + Math.RandomLong( 0, 15 ) );
 
-        CheckDepletedAmmo( self.m_iPrimaryAmmoType );
-
         self.m_flTimeWeaponIdle = g_Engine.time + 5.0f;
     }
 
     float Idle() override
     {
-        self.ResetEmptySound();
         PlayAnim( WeaponM79Anim::Idle );
         return Math.RandomFloat( 5.0f, 6.0f );
     }

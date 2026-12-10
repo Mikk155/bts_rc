@@ -630,7 +630,7 @@ final class ASMapConfig : IConfigurable
             m_Logger.get().debug( "Map configuration contexts validated." );
 
         uint length = this.m_Contexts.length();
-        Pickable::__gpPickableInterfaces__.resize(0);
+        Pickable::__gpPickableInterfaces__ = { Pickable::ASPickableObjects() };
         for( uint ui = 0; ui < length; ui++ )
         {
             RegisteredContext( this.m_Contexts[ui] );

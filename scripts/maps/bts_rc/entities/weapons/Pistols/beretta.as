@@ -104,8 +104,6 @@ class weapon_bts_beretta : BTS_FireWeapon // disable-line W120
 
     float Idle() override
     {
-        self.ResetEmptySound();
-
         switch( RandomUint( 2 ) )
         {
             case 0:

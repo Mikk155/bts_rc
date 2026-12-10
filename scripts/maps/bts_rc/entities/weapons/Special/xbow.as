@@ -351,10 +351,7 @@ class weapon_bts_xbow : BTS_FireWeapon // disable-line W120
     void PrimaryAttack() override
     {
         if( self.m_iClip == 0 )
-        {
-            this.PlayEmptySound();
             return;
-        }
 
         CBasePlayer@ player = this.owner;
 
@@ -365,16 +362,16 @@ class weapon_bts_xbow : BTS_FireWeapon // disable-line W120
 
         gpWeaponXBowConfig.DisableZoom( player, self );
 
+        PlaySound( "bts_rc/weapons/xbow_fire1.ogg", 1.0, 93 + Math.RandomLong( 0, 15 ) );
+
         if( self.m_iClip > 0 )
         {
             PlayAnim( WeaponXBowAnim::Fire1, PLAYER_ANIM::PLAYER_ATTACK1 );
-            PlaySound( "bts_rc/weapons/xbow_fire1.ogg", 1.0, 93 + Math.RandomLong( 0, 15 ) );
             g_SoundSystem.EmitSoundDyn( player.edict(), CHAN_BODY, "bts_rc/weapons/xbow_magin.wav", 0.25, ATTN_NORM, 0, 93 + Math.RandomLong( 0, 15 ) );
         }
         else
         {
             PlayAnim( WeaponXBowAnim::Fire3, PLAYER_ANIM::PLAYER_ATTACK1 );
-            PlaySound( "bts_rc/weapons/xbow_fire1.ogg", 1.0, 93 + Math.RandomLong( 0, 15 ) );
         }
 
         CBaseEntity@ preBolt = g_EntityFuncs.Create( "electro_bolt", g_vecZero, g_vecZero, false, player.edict() );
@@ -419,8 +416,6 @@ class weapon_bts_xbow : BTS_FireWeapon // disable-line W120
 
     float Idle() override
     {
-        self.ResetEmptySound();
-
         float flRand = Math.RandomFloat( 0, 1 );
 
         if( flRand <= 0.75 )

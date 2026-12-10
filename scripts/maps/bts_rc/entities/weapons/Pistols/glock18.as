@@ -126,7 +126,7 @@ class weapon_bts_glock18 : BTS_FireWeapon // disable-line W120
             g_EngineFuncs.ClientPrintf( this.owner, print_center, " Semi-Auto\n" );
             PlaySound( "hlclassic/weapons/reload2.wav", 0.8f, 98 );
         }
-        PlayAnim( WeaponGlock18Anim::AddSilencer, PLAYER_ANIM::PLAYER_RELOAD );
+        PlayAnim( WeaponGlock18Anim::AddSilencer );
         self.m_flTimeWeaponIdle = g_Engine.time + Math.RandomFloat( 5.0f, 10.0f );
         weapons::SetCooldown( self, this.owner, 0.5f );
     }
@@ -147,10 +147,7 @@ class weapon_bts_glock18 : BTS_FireWeapon // disable-line W120
         }
 
         if( self.m_iClip <= 0 )
-        {
-            this.PlayEmptySound();
             return;
-        }
 
         uint8 anim = self.m_iClip > 1 ? WeaponGlock18Anim::Shoot : WeaponGlock18Anim::ShootEmpty;
 

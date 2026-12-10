@@ -126,7 +126,7 @@ namespace Hooks
             }
         }
 
-        if( !g_IsMainMap )
+        if( gpMap == MAP::TEST_CHAMBER )
         {
             TraceResult tr;
             Math.MakeVectors( player.pev.v_angle );

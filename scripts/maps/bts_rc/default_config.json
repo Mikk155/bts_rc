@@ -3377,7 +3377,7 @@
         "max_clip": 8,
         "name": "Spas-12 Special",
         "position": 12,
-        "primary_cooldown": 0.85,
+        "primary_cooldown": 1.0,
         "primary_damage": 18,
         "primary_dropammo": 3,
         "primary_kickback": {
@@ -3395,7 +3395,7 @@
             0.0
         ],
         "primary_trained_cooldown": 0.85,
-        "secondary_cooldown": 1.5,
+        "secondary_cooldown": 1.7,
         "secondary_damage": 18,
         "secondary_kickback": {
             "crouch": 16.8,

@@ -191,6 +191,14 @@ abstract class BTS_Item : ScriptBasePlayerAmmoEntity
         return( player !is null && player.IsPlayer() && player.IsAlive() );
     }
 
+    void Use( CBaseEntity@ activator, CBaseEntity@ caller, USE_TYPE useType, float value )
+    {
+        if( activator !is null && activator.IsPlayer() )
+        {
+            self.Touch( activator );
+        }
+    }
+
     void PickupObject( CBasePlayer@ player, const string&in name = String::EMPTY_STRING )
     {
         if( gpItemsConfig.m_Logger.get() !is null && gpItemsConfig.m_Logger.get().trace.active )

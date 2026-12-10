@@ -120,10 +120,7 @@ class weapon_bts_sniperrifle : BTS_FireWeapon // disable-line W120
     void PrimaryAttack() override
     {
         if( self.m_iClip <= 0 )
-        {
-            this.PlayEmptySound();
             return;
-        }
 
         CBasePlayer@ player = this.owner;
 
@@ -177,8 +174,6 @@ class weapon_bts_sniperrifle : BTS_FireWeapon // disable-line W120
     {
         if( this.owner.m_iFOV != 0 )
             return 0.1f;
-
-        self.ResetEmptySound();
 
         if( m_bReloading && g_Engine.time >= m_flReloadStart + 2.324f )
         {

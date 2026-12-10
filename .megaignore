@@ -14,6 +14,7 @@
 -f:*.editorconfig
 -f:.gitattributes*
 -f:.gitignore*
+-f:.gitmodules*
 -f:as.predefined*
 -f:AUTHORS.md*
 -f:CHANGELOG.md*

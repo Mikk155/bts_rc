@@ -128,29 +128,19 @@ class weapon_bts_sbshotgun : BTS_FireWeapon // disable-line W120
             self.Reload();
     }
 
-    void Attack( CBasePlayer@ player, AttackType type ) override
+    void PrimaryAttack() override
     {
+        CBasePlayer@ player = this.owner;
+
         bool isTrainedPersonal = util::IsTrainedPersonal( player );
 
-        this.SetCooldown( isTrainedPersonal, type );
+        this.SetCooldown( isTrainedPersonal, AttackType::Primary );
 
         if( player.pev.waterlevel == WATERLEVEL_HEAD )
-        {
-            this.PlayEmptySound();
             return;
-        }
-
-        if( type != AttackType::Primary )
-        {
-            return;
-        }
 
         if( self.m_iClip <= 0 )
-        {
-            self.Reload();
-            this.PlayEmptySound();
             return;
-        }
 
         if( FinishReload( true ) )
             return;
@@ -265,8 +255,6 @@ class weapon_bts_sbshotgun : BTS_FireWeapon // disable-line W120
 
     float Idle() override
     {
-        self.ResetEmptySound();
-
         switch( Math.RandomLong( 0, 2 ) )
         {
             case 0:

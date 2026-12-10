@@ -128,6 +128,7 @@ class weapon_bts_saw : BTS_FireWeapon // disable-line W120
         {
             m_bFixBeltAfterReload = false;
             RecalculateBody( self.m_iClip );
+            PlayAnim( this.owner.pev.weaponanim );
         }
 
         if( this.owner.pev.sequence == 172 || this.owner.pev.sequence == 176 )
@@ -147,10 +148,7 @@ class weapon_bts_saw : BTS_FireWeapon // disable-line W120
         }
 
         if( player.pev.waterlevel == WATERLEVEL_HEAD || self.m_iClip <= 0 )
-        {
-            this.PlayEmptySound();
             return;
-        }
 
         m_bAlternatingEject = !m_bAlternatingEject;
 
@@ -198,8 +196,6 @@ class weapon_bts_saw : BTS_FireWeapon // disable-line W120
 
     float Idle() override
     {
-        self.ResetEmptySound();
-
         const float flNextIdle = Math.RandomFloat( 0.0f, 1.0f );
         if( flNextIdle <= 0.95f )
         {

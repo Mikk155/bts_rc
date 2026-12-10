@@ -1,5 +1,15 @@
+# 09/12/2026
+- Added ``env_credits`` with scrolling credits, per-caption screen fades and music.
+- Added difficulty commands for runtime updates.
+- Added item interactions through ``Use`` for ease of pickup, ammo handling and weapon redeployment.
+- Fixed saw reload animation, weapon animations and sounds, shotgun cooldown and Uzi secondary attack.
+- Fixed Panthereye pushing bsp models, Zombie Grenadier sliding and thrown flame velocity.
+
 # 8/12/2026
 - Engineer grunts that are not in combat will be notified when one of its sentry sees a enemy.
+- Engineer's sentries can now autostart based on difficulty.
+- Added HL2-style item pickup, throwing and dropping.
+- Fixed weapon pickups that share ammo and updated the default configuration.
 
 # 28/11/2026
 - Added weapon_bts_chemlight (Chemical light stick) similarly to flares but uses the player's color config.

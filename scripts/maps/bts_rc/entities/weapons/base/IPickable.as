@@ -42,7 +42,9 @@ namespace Pickable
             string classname = pickable.GetClassname();
 
             if( classname == "grenade" )
+            {
                 return ( string( pickable.pev.model ) == gpWeaponHandGrenadeConfig.world_model );
+            }
 
             return false;
         }
@@ -53,10 +55,27 @@ namespace Pickable
 
         void PickablePickup( CBasePlayer@ player, CBaseEntity@ pickable ) override
         {
+            string classname = pickable.GetClassname();
+
+            if( classname == "grenade" )
+            {
+                @pickable.pev.owner = player.edict();
+            }
         }
 
         void PickableHold( CBasePlayer@ player, Entity@ pickable ) override
         {
+            if( pickable.Valid )
+            {
+                string classname = pickable.toEntity.GetClassname();
+
+                if( classname == "grenade" )
+                {
+                    pickable.toEntvars.angles.x = 0;
+                    pickable.toEntvars.angles.y = 0;
+                    pickable.toEntvars.angles.z = 90;
+                }
+            }
         }
 
         bool PickableCanThrow( CBasePlayer@ player, Entity@ pickable ) override
@@ -66,11 +85,11 @@ namespace Pickable
 
         float PickableThrowForce( CBasePlayer@ player, Entity@ pickable ) override
         {
-            return 500;
+            return 300;
         }
     }
 
-    array<IPickable@> __gpPickableInterfaces__ = { ASPickableObjects() };
+    array<IPickable@> __gpPickableInterfaces__;
 
     // Return whatever the given entity is being held pickup.
     bool IsBeingHeld( CBaseEntity@ pickup )

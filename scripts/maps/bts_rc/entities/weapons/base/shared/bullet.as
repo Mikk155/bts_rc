@@ -456,13 +456,12 @@ final class ASBullet
                 this.m_Player,
                 this.m_Config.GetCooldown( this.m_PlayerIsTrainedPersonal, this.m_AttackType, true )
             );
-            this.m_WeaponEntity.PlayEmptySound();
             HEVVoice::UpdateAmmo( this.m_Player, this.m_WeaponEntity, ammo, this.ReserveAmmo, this.MaxAmmo );
             Clear();
             return false;
         }
 
-        this.m_WeaponEntity.pev.fuser3 = weapons::SetCooldown(
+        weapons::SetCooldown(
             this.m_WeaponEntity,
             this.m_Player,
             this.m_Config.GetCooldown( this.m_PlayerIsTrainedPersonal, this.m_AttackType )

@@ -70,7 +70,7 @@ final class ASZombieUncrabConfig : IConfigurable
             return false;
 
         // "Prisoner" flag on test map zombies
-        if( !g_IsMainMap && ( zombie.pev.spawnflags & 16 ) != 0 )
+        if( gpMap == MAP::TEST_CHAMBER && ( zombie.pev.spawnflags & 16 ) != 0 )
             return false;
 
         string classname = zombie.GetClassname();

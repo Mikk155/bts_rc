@@ -86,7 +86,7 @@ final class func_bts_recharger : ScriptBaseEntity
 
     void Spawn()
     {
-        if( !g_IsMainMap )
+        if( gpMap == MAP::TEST_CHAMBER )
             SetDebugName( self, "HEV/Hazard exclusive charger" );
 
         self.pev.solid = SOLID_BSP;

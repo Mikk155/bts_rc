@@ -138,10 +138,7 @@ class weapon_bts_glock17f : BTS_FireWeapon // disable-line W120
         this.SetCooldown( isTrainedPersonal, type );
 
         if( self.m_iClip <= 0 )
-        {
-            this.PlayEmptySound();
             return;
-        }
 
         // Wait for player to press attack key
         if( ( player.m_afButtonPressed & IN_ATTACK ) == 0 )

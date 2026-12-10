@@ -93,25 +93,15 @@ class weapon_bts_uzi : BTS_FireWeapon // disable-line W120
         BTS_FireWeapon::Spawn();
     }
 
-    void Attack( CBasePlayer@ player, AttackType type ) override
+    void PrimaryAttack()
     {
+        CBasePlayer@ player = this.owner;
+
         bool isTrainedPersonal = util::IsTrainedPersonal( player );
-        this.SetCooldown( isTrainedPersonal, type );
-
-        switch( type )
-        {
-            case AttackType::Tertiary:
-                return;
-        }
-
-        if( type == AttackType::Secondary && ( player.m_afButtonPressed & IN_ATTACK2 ) == 0 )
-            return;
+        this.SetCooldown( isTrainedPersonal, AttackType::Primary );
 
         if( self.m_iClip <= 0 )
-        {
-            this.PlayEmptySound();
             return;
-        }
 
         bullet.Weapon( this )
             .Sound( "bts_rc/weapons/uzi_fire1.wav", Math.RandomFloat( 0.92f, 1.0f ) )
@@ -124,8 +114,6 @@ class weapon_bts_uzi : BTS_FireWeapon // disable-line W120
 
     float Idle() override
     {
-        self.ResetEmptySound();
-
         switch( Math.RandomLong( 0, 2 ) )
         {
             case 0:
