@@ -1,4 +1,4 @@
 // https://codeberg.org/anggaranothing/svencoop-py-asdocs-vscode
 #include ".vscode/sven.as.predefined"
-// https://github.com/Mikk155/sc-as-utils
+// https://github.com/Sven-Community/as-utils
 #include "scripts/mikk155/meta_api/as.predefined"

@@ -38,11 +38,11 @@ class Builder:
 
     @staticmethod
     def GetGithubUsername() -> str:
-        return "Mikk155";
+        return "Sven-Community";
 
     @staticmethod
     def GetGithubRepository() -> str:
-        return "bts_rc";
+        return "map-bts-rc";
 
     @staticmethod
     def Type() -> BuildType:

@@ -171,11 +171,11 @@ class ReleaseCheck( IBuilder ):
 <details>
 <summary>Changelog</summary>
 
-## Full changelog can be found [here](https://github.com/Mikk155/bts_rc/blob/main/CHANGELOG.md).
+## Full changelog can be found [here](https://github.com/Sven-Community/map-bts-rc/blob/main/CHANGELOG.md).
 
 {changelog}
 
-Read full change log at [here](https://github.com/Mikk155/bts_rc/blob/main/CHANGELOG.md).
+Read full change log at [here](https://github.com/Sven-Community/map-bts-rc/blob/main/CHANGELOG.md).
 </details>
 """ );
 
@@ -183,11 +183,11 @@ Read full change log at [here](https://github.com/Mikk155/bts_rc/blob/main/CHANG
         if Builder.GetWebhook() is not None:
             gpLogFooterMessages.append( f"""# {Builder.GetGithubRepository()} map scripts [Version {self.m_ProjectVersion}](https://github.com/{Builder.GetGithubUsername()}/{Builder.GetGithubRepository()}/tree/{self.m_ProjectVersion});
 
-## Full changelog can be found [here](https://github.com/Mikk155/bts_rc/blob/main/CHANGELOG.md).
+## Full changelog can be found [here](https://github.com/Sven-Community/map-bts-rc/blob/main/CHANGELOG.md).
 
 {changelog}
 
-Read full change log at [here](https://github.com/Mikk155/bts_rc/blob/main/CHANGELOG.md).""" );
+Read full change log at [here](https://github.com/Sven-Community/map-bts-rc/blob/main/CHANGELOG.md).""" );
 
         self.m_GithubData[ "abort" ] = False;
         self.m_GithubData[ "version" ] = self.m_ProjectVersion;

@@ -245,7 +245,7 @@ export async function initContributors() : Promise<void>
 
     try
     {
-        res = await fetch( "https://api.github.com/repos/Mikk155/bts_rc/contributors" );
+        res = await fetch( "https://api.github.com/repos/Sven-Community/map-bts-rc/contributors" );
     }
     catch( err )
     {
