@@ -2369,6 +2369,7 @@
             7.0
         ],
         "shield_blast_bonus": 1.1,
+        "shield_blast_chance": 3,
         "shield_blast_colours": [
             [
                 188,
@@ -2395,10 +2396,12 @@
                 255
             ]
         ],
+        "shield_blast_crowd": 3,
         "shield_blast_damage": 15,
         "shield_blast_push": 1337,
         "shield_blast_radius": 240,
         "shield_blast_range": 220,
+        "shield_melee_range": 80,
         "shock_active": 0.7,
         "shock_cooldown": [
             2.0,

@@ -11922,6 +11922,21 @@
 "unevaluatedProperties": false,
 "title": "Robot grunt configuration",
 "properties": {
+"shield_blast_crowd": {
+"type": "number",
+"minimum": 1,
+"description": "The shield blast is a crowd-control move. Only use it when at least this many enemies are close, or as a random alternative to a normal melee."
+},
+"shield_melee_range": {
+"type": "number",
+"minimum": 1,
+"description": "Distance at which both melee attacks are considered."
+},
+"shield_blast_chance": {
+"type": "number",
+"minimum": 1,
+"description": "Chance of using the shield instead of regular melee. RandomUint( <chance> ) == 0. 3 equals ~25% chance, 0 100%"
+},
 "dmg_shield": {
 "type": "number",
 "minimum": 0.0,
