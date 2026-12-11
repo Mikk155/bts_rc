@@ -89,7 +89,7 @@ namespace EntityOverriden
 
                     if( overrider !is null && overrider.Find( overriden, index, void ) )
                     {
-                        if( overrider.CheckFlags( overrider.TakeDamage( index, cast<CBaseMonster@>( overriden ), info ), index ) )
+                        if( overrider.CheckFlags( overrider.DealsDamage( index, cast<CBaseMonster@>( overriden ), info ), index ) )
                             break;
                     }
                 }

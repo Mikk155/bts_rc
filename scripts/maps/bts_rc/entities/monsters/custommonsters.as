@@ -25,7 +25,6 @@
 #include "monster_snapbug"
 #include "monster_zombie_gunner"
 #include "monster_zombie_parasite"
-#include "monster_parasite"
 
 namespace btscm
 {
@@ -40,7 +39,6 @@ void CustomMonsterMapInit()
     monster_snapbug::Register();
     monster_zombie_gunner::Register();
     monster_zombie_parasite::Register();
-    monster_parasite::Register();
 
     //handles snapbugs attached to players
     g_Hooks.RegisterHook( Hooks::Player::PlayerTakeDamage, @PlayerTakeDamage);
