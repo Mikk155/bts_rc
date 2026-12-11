@@ -251,3 +251,83 @@ namespace util
         }
     }
 }
+
+namespace util
+{
+    /**
+     * @brief Scales a value linearly between @p min and @p max based on the current or simulated player count.
+     *
+     * When there is 1 (or 0) player connected, returns @p min.
+     * As the player count approaches `g_Engine.maxClients`, the value scales linearly toward @p max.
+     * The final scaled value is rounded away from @p min (ceiling when scaling up, floor when scaling down).
+     *
+     * @param[in] min The baseline value used when only a single player is in the server.
+     * @param[in] max The target value used when the server reaches `g_Engine.maxClients`.
+     * @param[in] simulated Optional simulated player count (clamped to `[0, g_Engine.maxClients]`).
+     *                      If `0`, uses the active player count from `g_PlayerFuncs.GetNumPlayers()`.
+     *
+     * @return The resulting interpolated and rounded value.
+     */
+    float ScalePlayers( float min, float max, int simulated = 0 )
+    {
+        simulated = Math.min( Math.max( simulated, 0 ), g_Engine.maxClients );
+
+        if( simulated == 0 )
+        {
+            simulated = g_PlayerFuncs.GetNumPlayers();
+        }
+
+        if( g_Engine.maxClients <= 1 || simulated <= 1 )
+        {
+            return min;
+        }
+
+        float t = float( simulated - 1 ) / float( g_Engine.maxClients - 1 );
+
+        t = Math.clamp( 0.0f, 1.0f, t );
+
+        float scaled = min + t * ( max - min );
+
+        return ( min <= max ) ? Math.Ceil( scaled ) : Math.Floor( scaled );
+    }
+
+    /**
+     * @brief Scales a value linearly between @p min and @p max based on the current or simulated difficulty.
+     *
+     * When the difficulty is `Difficulty::Storymode` (0), returns @p min.
+     * As the difficulty approaches `Difficulty::TorturedLegacy`, the value scales linearly toward @p max.
+     * The final scaled value is rounded away from @p min (ceiling when scaling up, floor when scaling down).
+     *
+     * @param[in] min The baseline value used when the difficulty is `Difficulty::Storymode`.
+     * @param[in] max The target value used when the difficulty reaches `Difficulty::TorturedLegacy`.
+     * @param[in] simulated Optional simulated difficulty level. If `-1` (or less), uses `Difficulty::Level()`.
+     *
+     * @return The resulting interpolated and rounded value.
+     */
+    float ScaleDifficulty( float min, float max, int simulated = -1 )
+    {
+        int difficulty = ( simulated > -1 ? simulated : int( Difficulty::Level() ) );
+
+        switch( difficulty )
+        {
+            case Difficulty::Storymode:
+            {
+                return min;
+            }
+            case Difficulty::TorturedLegacy:
+            {
+                return max;
+            }
+            default:
+            {
+                float t = float( int( difficulty ) ) / float( int( Difficulty::__Size__ ) - 1 );
+
+                t = Math.clamp( 0.0f, 1.0f, t );
+
+                float scaled = min + t * ( max - min );
+
+                return ( min <= max ) ? Math.Ceil( scaled ) : Math.Floor( scaled );
+            }
+        }
+    }
+}

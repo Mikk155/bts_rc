@@ -66,24 +66,7 @@ final class ASDynamicEquipmentData
     {
         if( !gpDynamicEquipment.Active )
             return this.max;
-
-        players = Math.min( Math.max( players, 0 ), g_Engine.maxClients );
-
-        if( players == 0 )
-        {
-            players = g_PlayerFuncs.GetNumPlayers();
-        }
-
-        if( g_Engine.maxClients <= 1 || players == 1 )
-            return this.max;
-
-        // t = 0.0 when solo (1 player), 1.0 when full (g_Engine.maxClients players)
-        float t = float( players - 1 ) / float( g_Engine.maxClients - 1 );
-
-        // Lerp from this.max (solo) to data.min (full)
-        float result = float( this.max ) + t * float( this.min - this.max );
-
-        return Math.max( 1, int( Math.Ceil( result ) ) );
+        return int( util::ScalePlayers( this.min, this.max, ( players <= 0 ? -1 : players ) ) );
     }
 }
 
