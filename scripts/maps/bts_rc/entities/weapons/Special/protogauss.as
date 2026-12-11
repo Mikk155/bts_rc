@@ -342,7 +342,7 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
             }
             else
             {
-                this.PlayEmptySound();
+                self.PlayEmptySound();
             }
 
             self.m_flNextPrimaryAttack = g_Engine.time + 0.5f;
@@ -355,7 +355,7 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
             {
                 if( player.m_rgAmmo( self.m_iPrimaryAmmoType ) <= 0 )
                 {
-                    this.PlayEmptySound();
+                    self.PlayEmptySound();
                     self.m_flNextPrimaryAttack = g_Engine.time + 0.5f;
                     return;
                 }
