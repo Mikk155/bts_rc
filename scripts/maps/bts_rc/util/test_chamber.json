@@ -1,0 +1,44 @@
+{
+    "spawn_menu":
+    [
+        {
+            "name": "Zombie Grenadier",
+            "classname": "monster_zombie_grenadier",
+            "model": "models/bts_rc/monsters/robothwgrunt.mdl"
+        },
+        {
+            "name": "Enforcer",
+            "bloodcolor": "-1",
+            "classname": "monster_hwgrunt",
+            "health": "500",
+            "$i_spark_color": "4",
+            "soundlist": "rgrunts.txt",
+            "model": "models/bts_rc/monsters/robothwgrunt.mdl"
+        },
+        {
+            "name": "Robot",
+            "soundlist": "rgrunts.txt",
+            "is_player_ally": "1",
+            "bloodcolor": "-1",
+            "health": "100",
+            "classname": "monster_human_grunt_ally",
+            "$i_spark_color": "4",
+            "model": "models/bts_rc/monsters/rgrunt_opfor.mdl"
+
+        },
+        {
+            "name": "Zombie Engineer",
+            "classname": "monster_zombie_soldier",
+            "model": "models/bts_rc/monsters/zombie_engineer.mdl"
+        },
+        {
+            "name": "HEV Zombie",
+            "bloodcolor": "1",
+            "classname": "monster_zombie_soldier",
+            "$i_spark_hitgroup": "10",
+            "$i_spark_color": "5",
+            "soundlist": "zombie_hev.txt",
+            "model": "models/bts_rc/monsters/zombie_hev.mdl"
+        }
+    ]
+}
