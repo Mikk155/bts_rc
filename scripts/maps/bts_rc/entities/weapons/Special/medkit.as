@@ -110,7 +110,8 @@ final class ASWeaponMedkitConfig : ASWeaponConfig
         weapons::SetCooldown( weapon, player, this.GetCooldown( false, AttackType::Primary ) );
     }
 
-    // Reviving is open to everybody up to "revive_max_difficulty". Above it only Scientists can revive.
+    // Reviving is open to everybody up to "revive_max_difficulty" (for now its Storymode, Relaxed & Punished).
+    // Above it only Scientists can revive.
     // The role is the base role, so a Scientist wearing a HEV / Hazard suit is still a Scientist.
     bool CanRevive( CBasePlayer@ player )
     {

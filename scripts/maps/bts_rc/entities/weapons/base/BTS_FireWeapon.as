@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -36,37 +36,9 @@ abstract class BTS_FireWeapon : BTS_Weapon
         return def;
     }
 
-    void PlayEmptySound( AttackType type = AttackType::Primary )
-    {
-        self.pev.fuser4 = g_Engine.time + config.GetCooldown( util::IsTrainedPersonal( this.owner ), type, true );
-
-        if( self.m_bPlayEmptySound )
-        {
-            self.m_bPlayEmptySound = false;
-            PlaySound( "hlclassic/weapons/357_cock1.wav", 0.8f );
-            CheckDepletedAmmo( type == AttackType::Secondary ? self.m_iSecondaryAmmoType : self.m_iPrimaryAmmoType );
-        }
-    }
-
     void ItemPostFrame()
     {
         BaseClass.ItemPostFrame();
-
-        if( self.pev.fuser3 > 0.0f )
-        {
-            self.m_flNextPrimaryAttack = self.pev.fuser3;
-            self.m_flNextSecondaryAttack = self.pev.fuser3;
-            self.m_flNextTertiaryAttack = self.pev.fuser3;
-            self.pev.fuser3 = 0.0f;
-        }
-
-        if( self.pev.fuser4 > 0.0f )
-        {
-            self.m_flNextPrimaryAttack = self.pev.fuser4;
-            self.m_flNextSecondaryAttack = self.pev.fuser4;
-            self.m_flNextTertiaryAttack = self.pev.fuser4;
-            self.pev.fuser4 = 0.0f;
-        }
     }
 
     void Reload()

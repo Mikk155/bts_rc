@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -37,7 +37,7 @@ void MapBegin( CBaseEntity@ activator, CBaseEntity@ caller, USE_TYPE use_type, f
     }
 
     if( g_Logger.get() !is null && g_Logger.get().info.active )
-        g_Logger.get().info( "Starting map gameplay. main map={} debug={}", { String::from_bool( g_IsMainMap ), String::from_bool( g_Debug ) } );
+        g_Logger.get().info( "Starting map gameplay. debug={}", { String::from_bool( g_Debug ) } );
 
 #if METAMOD_PLUGIN_ASCURL
     // Dont request every time while developing
@@ -61,7 +61,7 @@ void MapBegin( CBaseEntity@ activator, CBaseEntity@ caller, USE_TYPE use_type, f
     if( g_Logger.get() !is null && g_Logger.get().debug.active )
         g_Logger.get().debug( "Gameplay hooks registered." );
 
-    if( g_IsMainMap )
+    if( gpMap == MAP::SIMULATION )
     {
         randomizer::Initialize();
 
@@ -72,24 +72,7 @@ void MapBegin( CBaseEntity@ activator, CBaseEntity@ caller, USE_TYPE use_type, f
     auto ckv = activator.GetCustomKeyvalues();
 
     Difficulty::UpdateDifficulty( ckv.GetKeyvalue( "$i_difficulty" ).GetInteger(), ckv.GetKeyvalue( "$i_hellbound" ).GetInteger() );
-
-    if( Difficulty::HellBound() )
-    {
-        uint updatedPlayers = 0;
-        for( int i = 0; i <= g_Engine.maxClients; i++ )
-        {
-            auto player = g_PlayerFuncs.FindPlayerByIndex(i);
-
-            if( player !is null )
-            {
-                UpdatePlayerData( player, util::GetClass( player ) );
-                updatedPlayers++;
-            }
-        }
-
-        if( g_Logger.get() !is null && g_Logger.get().debug.active )
-            g_Logger.get().debug( "Applied Hellbound player data to {} players.", { updatedPlayers } );
-    }
+    Difficulty::__MapBegin__();
 
     activator.pev.flags |= FL_KILLME; // Free the trigger_script entity slot.
 
@@ -150,7 +133,7 @@ void MapActivate()
 
     meta_api::NoticeInstallation();
 
-    if( !g_IsMainMap )
+    if( gpMap == MAP::TEST_CHAMBER )
     {
         test_chamber::MapActivate();
 
@@ -194,7 +177,7 @@ void MapInit()
 
     btscm::CustomMonsterMapInit(); // Nero ADDED 2026-01-07 Custom Monsters
 
-    if( !g_IsMainMap )
+    if( gpMap == MAP::TEST_CHAMBER )
     {
         test_chamber::MapInit();
 

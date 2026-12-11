@@ -34,7 +34,7 @@ export async function initVersionRelease() : Promise<void>
             }
 
             window.open(
-                `https://github.com/Mikk155/bts_rc/releases/tag/${tagName}`,
+                `https://github.com/Sven-Community/map-bts-rc/releases/tag/${tagName}`,
                 "_blank"
             );
         } );
@@ -85,7 +85,7 @@ export async function initVersionRelease() : Promise<void>
     {
         const res =
             await fetch(
-                "https://api.github.com/repos/Mikk155/bts_rc/tags"
+                "https://api.github.com/repos/Sven-Community/map-bts-rc/tags"
             );
 
         if( !res.ok )

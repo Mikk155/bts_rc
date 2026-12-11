@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -23,7 +23,7 @@ namespace Hooks
         if( g_Logger.get() !is null && g_Logger.get().trace.active )
             g_Logger.get().trace( "Initializing player \"{}\".", { player.pev.netname } );
 
-        if( !g_IsMainMap )
+        if( gpMap == MAP::TEST_CHAMBER )
         {
             // Set random class in test maps for my bots to spawn
             SetRandomClass( player, { Security, Scientist, Maintenance, Operative, HEV, Hazard } );
@@ -41,14 +41,14 @@ namespace Hooks
             m.End();
         }
 
-        if( g_IsMainMap )
+        if( gpMap != MAP::TEST_CHAMBER )
         {
             if( gpGameVersion == 526 )
             {
                 g_PlayerFuncs.ClientPrint( player, HUD_PRINTTALK, "NOTICE: If you have played older versions of this map previously\n" );
                 g_PlayerFuncs.ClientPrint( player, HUD_PRINTTALK, "\t\tPlease consider updating manually to the latest version as many assets has been modified\n" );
                 g_PlayerFuncs.ClientPrint( player, HUD_PRINTTALK, "\t\tAnd your gameplay most likely will be affected. Open the console to get the download link.\n" );
-                g_PlayerFuncs.ClientPrint( player, HUD_PRINTCONSOLE, "https://github.com/Mikk155/bts_rc/releases/tag/" + g_ScriptsVersion.ToString() + "\n" );
+                g_PlayerFuncs.ClientPrint( player, HUD_PRINTCONSOLE, "https://github.com/Sven-Community/map-bts-rc/releases/tag/" + g_ScriptsVersion.ToString() + "\n" );
             }
 
             // Nero ADDED 2026-01-10

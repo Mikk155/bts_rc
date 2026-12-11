@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -456,13 +456,12 @@ final class ASBullet
                 this.m_Player,
                 this.m_Config.GetCooldown( this.m_PlayerIsTrainedPersonal, this.m_AttackType, true )
             );
-            this.m_WeaponEntity.PlayEmptySound();
             HEVVoice::UpdateAmmo( this.m_Player, this.m_WeaponEntity, ammo, this.ReserveAmmo, this.MaxAmmo );
             Clear();
             return false;
         }
 
-        this.m_WeaponEntity.pev.fuser3 = weapons::SetCooldown(
+        weapons::SetCooldown(
             this.m_WeaponEntity,
             this.m_Player,
             this.m_Config.GetCooldown( this.m_PlayerIsTrainedPersonal, this.m_AttackType )

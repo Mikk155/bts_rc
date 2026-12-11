@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -130,10 +130,7 @@ abstract class weapon_bts_m16_base : BTS_FireWeapon
         if( type == AttackType::Secondary )
         {
             if( player.pev.waterlevel == WATERLEVEL_HEAD || player.m_rgAmmo( self.m_iSecondaryAmmoType ) <= 0 )
-            {
-                this.PlayEmptySound( AttackType::Secondary );
                 return;
-            }
 
             player.m_iWeaponVolume = LOUD_GUN_VOLUME;
             player.m_iWeaponFlash = BRIGHT_GUN_FLASH;
@@ -185,10 +182,7 @@ abstract class weapon_bts_m16_base : BTS_FireWeapon
         }
 
         if( self.m_iClip <= 0 )
-        {
-            this.PlayEmptySound();
             return;
-        }
 
         float cone = weapons::Accuracy( player, this.config.primary_accuracy, isTrainedPersonal );
 
@@ -269,8 +263,6 @@ abstract class weapon_bts_m16_base : BTS_FireWeapon
 
     float Idle() override
     {
-        self.ResetEmptySound();
-
         float flNextIdle = Math.RandomFloat( 0.0f, 1.0f );
         if( flNextIdle <= 0.66f )
         {

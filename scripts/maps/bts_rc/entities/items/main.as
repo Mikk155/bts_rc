@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -189,6 +189,14 @@ abstract class BTS_Item : ScriptBasePlayerAmmoEntity
     bool IsValid( CBaseEntity@ player )
     {
         return( player !is null && player.IsPlayer() && player.IsAlive() );
+    }
+
+    void Use( CBaseEntity@ activator, CBaseEntity@ caller, USE_TYPE useType, float value )
+    {
+        if( activator !is null && activator.IsPlayer() )
+        {
+            self.Touch( activator );
+        }
     }
 
     void PickupObject( CBasePlayer@ player, const string&in name = String::EMPTY_STRING )

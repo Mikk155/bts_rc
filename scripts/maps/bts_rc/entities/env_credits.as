@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -52,6 +52,8 @@ final class ASCaption
     float ScrollThink;
     float ScrollRate;
 
+    Vector FadeScreen;
+
     RGBA Color(255, 255, 255, 255);
 }
 
@@ -86,10 +88,46 @@ final class env_credits : ScriptBaseMonsterEntity
 
         ASCaption@ credit = this.m_Credits[index];
 
+        if( credit.FadeScreen != g_vecZero )
+        {
+            Player::ScreenFade::Create()
+                .SetAllPlayers()
+                .SetColor( RGBA_BLACK )
+                .SetDuration( credit.FadeScreen[0], credit.FadeScreen[1], credit.FadeScreen[2] )
+                .SetFlag( FFADE::FFADE_INMUTABLE )
+                .SetFlag( FFADE::FFADE_INOUT )
+                .SetPriority(999)
+            .Send();
+
+            credit.FadeScreen = g_vecZero;
+        }
+
         HUDTextParams params = credit.Params;
         params.channel = ++index;
 
-        g_PlayerFuncs.HudMessageAll( params, credit.Content );
+        string printContent = credit.Content;
+
+        if( credit.Scroll )
+        {
+            array<string> lines = printContent.Split( '\n' );
+
+            if( lines.length() > 1 )
+            {
+                float currentPosition = credit.__pos__;
+                printContent = "";
+
+                for( uint ui = 0; ui < lines.length(); ui++ )
+                {
+                    if( currentPosition < 0.99 )
+                    {
+                        currentPosition += 0.05f;
+                        printContent += lines[ui] + '\n';
+                    }
+                }
+            }
+        }
+
+        g_PlayerFuncs.HudMessageAll( params, printContent );
         this.PrintConsole( credit.Content );
 
         if( index == 1 )
@@ -300,13 +338,13 @@ final class env_credits : ScriptBaseMonsterEntity
 
         self.pev.nextthink = g_Engine.time;
 
-        if( m_Credits.length() <= 0 )
+        if( m_Credits.length() <= 0 && self.pev.frags <= g_Engine.time )
         {
             if( g_DataTracker.CurrentPlayerMessages.length() <= 0 )
             {
                 self.pev.nextthink = g_Engine.time + 5.0f;
 
-                if( !g_IsMainMap )
+                if( gpMap == MAP::TEST_CHAMBER )
                 {
                     g_EntityFuncs.FireTargets( self.pev.target, null, null, USE_TOGGLE, 0.0f );
                     self.pev.flags |= FL_KILLME;
@@ -419,7 +457,7 @@ final class env_credits : ScriptBaseMonsterEntity
 
     void Use( CBaseEntity@ activator, CBaseEntity@ caller, USE_TYPE useType, float value )
     {
-        if( !g_IsMainMap )
+        if( gpMap == MAP::TEST_CHAMBER )
         {
             CBasePlayer@ player;
 
@@ -435,7 +473,7 @@ final class env_credits : ScriptBaseMonsterEntity
 
         if( this.m_Thinking )
         {
-            if( !g_IsMainMap )
+            if( gpMap == MAP::TEST_CHAMBER )
             {
                 g_EntityFuncs.FireTargets( self.pev.target, null, null, USE_TOGGLE, 0.0f );
                 self.pev.flags |= FL_KILLME;
@@ -458,7 +496,7 @@ final class env_credits : ScriptBaseMonsterEntity
             int[]a(0);a[1];
         }
 
-        float fadeTime = float( json[ "fadetime" ] );
+        Vector fadeScreenDuration( float( json[ "screen_fadein" ] ), float( json[ "screen_fadetime" ] ), float( json[ "screen_fadeout" ] ) );
 
         dictionary@ captions = cast<dictionary@>( json[ "captions" ] );
         const uint length = captions.getSize();
@@ -470,8 +508,20 @@ final class env_credits : ScriptBaseMonsterEntity
             dictionary@ config = cast<dictionary@>( captions[ string( ui ) ] );
 
             caption.Target = string( config[ "target" ] );
-            caption.Content = string( config[ "message" ] );
+            string diffTarget = "target_" + string( Difficulty::Level() );
+            if( config.exists( diffTarget ) )
+            {
+                caption.Target = string( config[ diffTarget ] );
+            }
+
             caption.Delay = float( config[ "delay" ] );
+            string diffDelay = "delay_" + string( Difficulty::Level() );
+            if( config.exists( diffDelay ) )
+            {
+                caption.Delay = float( config[ diffDelay ] );
+            }
+
+            caption.Content = string( config[ "message" ] );
 
             dictionary@ rgb;
             if( config.get( "rgb", @rgb ) )
@@ -489,6 +539,10 @@ final class env_credits : ScriptBaseMonsterEntity
 
             if( config.exists( "scroll_rate" ) )
                 caption.ScrollRate = float( config[ "scroll_rate" ] );
+
+            caption.FadeScreen[0] = float( config[ "screen_fadein" ] );
+            caption.FadeScreen[1] = float( config[ "screen_fadetime" ] );
+            caption.FadeScreen[2] = float( config[ "screen_fadeout" ] );
 
             if( !caption.Scroll )
             {
@@ -542,6 +596,10 @@ final class env_credits : ScriptBaseMonsterEntity
                 g_EngineFuncs.ServerPrint( "\tGreen = " + caption.Color.g + "\n" );
                 g_EngineFuncs.ServerPrint( "\tBlue = " + caption.Color.b + "\n" );
 
+                g_EngineFuncs.ServerPrint( "\tScreenFade[0] = " + caption.FadeScreen[0] + "\n" );
+                g_EngineFuncs.ServerPrint( "\tScreenFade[1] = " + caption.FadeScreen[1] + "\n" );
+                g_EngineFuncs.ServerPrint( "\tScreenFade[2] = " + caption.FadeScreen[2] + "\n" );
+
                 if( !caption.Target.IsEmpty() )
                 {
                     g_EngineFuncs.ServerPrint( "\tTarget = " + caption.Target + "\n" );
@@ -577,7 +635,7 @@ final class env_credits : ScriptBaseMonsterEntity
         Player::ScreenFade::Create()
             .SetAllPlayers()
             .SetColor( RGBA_BLACK )
-            .SetDuration( fadeTime, 1.0f, fadeTime )
+            .SetDuration( fadeScreenDuration[0], fadeScreenDuration[1], fadeScreenDuration[2] )
             .SetFlag( FFADE::FFADE_INMUTABLE )
             .SetFlag( FFADE::FFADE_INOUT )
             .SetPriority(999)
@@ -589,7 +647,41 @@ final class env_credits : ScriptBaseMonsterEntity
         self.pev.message = string_t( string( json[ "target" ] ) );
         g_EntityFuncs.FireTargets( string( self.pev.message ), self, self, USE_TOGGLE, 0.0f, float( json[ "delay" ] ) );
 
-        self.pev.nextthink = g_Engine.time + ( fadeTime * 2 );
+        self.pev.nextthink = g_Engine.time + ( fadeScreenDuration[0] + fadeScreenDuration[1] );
+
+        string music;
+
+        switch( Difficulty::Level() )
+        {
+            case Difficulty::Storymode:
+            {
+                music = "bts_rc/music/bts_rc_credits.ogg";
+                break;
+            }
+            case Difficulty::Relaxed:
+            {
+                music = "bts_rc/music/bts_rc_credits_alt.ogg";
+                break;
+            }
+            case Difficulty::Medium:
+            case Difficulty::Punished:
+            {
+                music = "bts_rc/music/bts_rc_credits_alt2.ogg";
+                break;
+            }
+            case Difficulty::TorturedStandard:
+            {
+                music = "bts_rc/music/bts_rc_credits_alt3.ogg";
+                break;
+            }
+            case Difficulty::TorturedLegacy:
+            {
+                music = "bts_rc/music/bts_rc_credits_alt4.ogg";
+                break;
+            }
+        }
+
+        g_SoundSystem.PlaySound( self.edict(), SOUND_CHANNEL::CHAN_MUSIC, music, 1.0f, ATTN_NONE, 0, PITCH_NORM );
 
         this.m_Thinking = true;
     }

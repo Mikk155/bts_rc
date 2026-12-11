@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -344,14 +344,14 @@ final class ASPlayerCharactersConfig : IConfigurable
                             "classify":
                             {
                                 "type": "number",
-                                "description": "Classification used for the character, See: https://github.com/Mikk155/bts_rc/wiki/characters#playable-characters",
+                                "description": "Classification used for the character, See: https://github.com/Sven-Community/map-bts-rc/wiki/characters#playable-characters",
                                 "minimum": 0,
                                 "maximum": 6
                             },
                             "hands":
                             {
                                 "type": "number",
-                                "description": "View model hands used for the character, See: https://github.com/Mikk155/bts_rc/wiki/characters#player-view-hands",
+                                "description": "View model hands used for the character, See: https://github.com/Sven-Community/map-bts-rc/wiki/characters#player-view-hands",
                                 "minimum": 0,
                                 "maximum": 9
                             },
@@ -502,7 +502,7 @@ void SetClass( CBasePlayer@ player, const Classification&in classify )
 
     dictionary@ data = player.GetUserData();
 
-    data.delete( "trained_personal" );
+    data.delete( "trained_override" );
     env_flame::SetResistance( player, 1.0f );
 
     Classification oldClassify = util::GetClass( player );
@@ -565,11 +565,19 @@ void SetCharacter( CBasePlayer@ player, CCharacter@ character )
 
             if( active_item !is null )
             {
-                CBasePlayerItem@ weapon = cast<CBasePlayerItem@>( active_item );
+                CBasePlayerWeapon@ weapon = cast<CBasePlayerWeapon@>( active_item );
 
                 if( weapon !is null )
                 {
                     weapon.Deploy();
+
+                    ASWeaponConfig@ weaponConfig = g_WeaponsConfig.GetContext( weapon.GetClassname() );
+
+                    // Call deploy for vanilla weapons to update their models
+                    if( !weaponConfig.IsCustomWeapon() )
+                    {
+                        weaponConfig.WeaponDeploy( player, weapon, character );
+                    }
                 }
             }
         }
@@ -639,9 +647,8 @@ ASCommand ASTrainedPersonalComand(  // disable-line W117
 function( CBasePlayer@ player, array<string>@ arguments )
 {
     dictionary@ data = player.GetUserData();
-    // Testing override on top of the role (Security / Operative are trained). Cleared when the class changes
     bool state = !util::IsTrainedPersonal( player );
-    data[ "trained_personal" ] = state;
+    data[ "trained_override" ] = state;
     g_PlayerFuncs.ClientPrint( player, HUD::HUD_PRINTCONSOLE, "Set trained state to " + ( state ? "true" : "false" ) + "\n" );
 }, true, "class" );
 

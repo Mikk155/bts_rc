@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -120,18 +120,12 @@ class weapon_bts_flamethrower : BTS_FireWeapon // disable-line W120
         this.SetCooldown( is_trained_personal, AttackType::Primary );
 
         if( player.pev.waterlevel == 3 )
-        {
-            self.PlayEmptySound();
             return;
-        }
 
         int ammo1 = player.m_rgAmmo( self.m_iPrimaryAmmoType );
 
         if( ammo1 <= 0 )
-        {
-            self.PlayEmptySound();
             return;
-        }
 
         --ammo1;
         player.m_rgAmmo( self.m_iPrimaryAmmoType, ammo1 );
@@ -163,8 +157,6 @@ class weapon_bts_flamethrower : BTS_FireWeapon // disable-line W120
 
     float Idle() override
     {
-        self.ResetEmptySound();
-
         float flRand = Math.RandomFloat( 0.0f, 1.0f );
 
         if( flRand <= 0.5f )

@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -127,10 +127,7 @@ class weapon_bts_flaregun : BTS_FireWeapon
         this.SetCooldown( util::IsTrainedPersonal( this.owner ), type );
 
         if( player.pev.waterlevel == WATERLEVEL_HEAD || self.m_iClip <= 0 )
-        {
-            self.PlayEmptySound();
             return;
-        }
 
         player.m_iWeaponVolume = NORMAL_GUN_VOLUME;
         player.m_iWeaponFlash = BRIGHT_GUN_FLASH;
@@ -163,14 +160,11 @@ class weapon_bts_flaregun : BTS_FireWeapon
 
         player.pev.punchangle.x = Math.RandomFloat( -2.0f, -3.0f );
 
-        CheckDepletedAmmo( self.m_iPrimaryAmmoType );
-
         self.m_flTimeWeaponIdle = g_Engine.time + 5.0f;
     }
 
     float Idle() override
     {
-        self.ResetEmptySound();
         this.owner.GetAutoaimVector( AUTOAIM_10DEGREES );
 
         float flRand = Math.RandomFloat( 0.0f, 1.0f );

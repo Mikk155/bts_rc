@@ -12,7 +12,7 @@ To ensure quality and consistency across all community contributions, please fol
    Navigate to your `Sven Co-op/` directory and clone this repository under the folder name `svencoop_event_bts`. This directory name is critical to allow the event system to override local assets correctly:
    ```bash
    cd "C:\Program Files (x86)\Steam\steamapps\common\Sven Co-op"
-   git clone --recurse-submodules https://github.com/Mikk155/bts_rc.git svencoop_event_bts
+   git clone --recurse-submodules https://github.com/Sven-Community/map-bts-rc svencoop_event_bts
    ```
    If you already cloned the repository without its submodules, initialize them from the repository directory:
    ```bash
@@ -131,7 +131,10 @@ Before opening a Pull Request, please follow this sequence of steps to ensure yo
    ```
 2. **Verify Git Status**: Run `git status` to ensure all generated changes (like license headers) are included in your commit and your working tree is clean.
 3. **Manual Test**: Run the map locally in Sven Co-op and confirm that your logic executes without compilation warnings or runtime script errors in the console.
-4. **Change log**: Add a new entry on the top of the [changelog](CHANGELOG.md) file following the format used explained [here](https://github.com/Mikk155/bts_rc/wiki/changelog)
+4. **Change log**: Add a new entry on the top of the [changelog](CHANGELOG.md) file following the format used explained [here](https://github.com/Sven-Community/map-bts-rc/wiki/changelog)
+
+### Testing
+Refeer to [Testing Guidelines](https://github.com/Sven-Community/map-bts-rc/wiki/testing_guidelines)
 
 ### Submitting a Pull Request
 

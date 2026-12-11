@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -239,14 +239,6 @@ abstract class BTS_Weapon : ScriptBasePlayerWeaponEntity
         CBasePlayer@ player = this.owner;
         edict_t@ source = ( player !is null ) ? player.edict() : self.edict();
         g_SoundSystem.EmitSoundDyn( source, channel, soundName, volume, attenuation, 0, pitch );
-    }
-
-    /// Call after decrementing clip or ammo to notify HEV users of depletion
-    void CheckDepletedAmmo( int ammoType )
-    {
-        bool isSecondary = ( ammoType == self.m_iSecondaryAmmoType );
-        if( ( isSecondary || self.m_iClip <= 0 ) && this.owner.m_rgAmmo( ammoType ) <= 0 && util::IsHEV( this.owner ) )
-            this.owner.SetSuitUpdate( "!HEV_AMO0", false, 0 );
     }
 
     /// Returns true if the reload was initiated, false if conditions aren't met

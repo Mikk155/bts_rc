@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -171,6 +171,9 @@ class ASRoboGrunt : EntityOverriden, IConfigurable
         if( !condition )
             return false;
 
+        dictionary@ data = monster.GetUserData();
+        data.set( "robogrunt", true );
+
         g_EntityFuncs.DispatchKeyValue( monster.edict(), "$i_puddleskin", "3" );
         env_flame::SetResistance( monster, 0.70f );
 
@@ -258,7 +261,7 @@ class ASRoboGrunt : EntityOverriden, IConfigurable
             {
                 monster.pev.solid = SOLID_NOT;
                 ExplosiveDeath( monster );
-                EntityOverridenAction::Remove;
+                return EntityOverridenAction::Remove;
             }
 
             float timeRemaining = Math.max( 0.0f, dieThink - g_Engine.time );
@@ -278,21 +281,29 @@ class ASRoboGrunt : EntityOverriden, IConfigurable
         return EntityOverridenAction::None;
     }
 
+    // Returns 0 while healthy and ramps up to 1 as health drops below shock_active.
+    float GetGlowProgress( CBaseMonster@ monster )
+    {
+        float maxHealth = Math.max( 1.0f, monster.pev.max_health );
+        float healthPercent = Math.clamp( 0.0f, 1.0f, monster.pev.health / maxHealth );
+
+        if( this.shock_active > 0.0f && healthPercent <= this.shock_active )
+        {
+            return Math.clamp( 0.0f, 1.0f, 1.0f - healthPercent / this.shock_active );
+        }
+
+        if( this.shock_active <= 0.0f && healthPercent <= 0.0f )
+            return 1.0f;
+
+        return 0.0f;
+    }
+
     // Get RGB based on monster health, Alpha is the health percentage.
     RGBA GetGlowColor( CBaseMonster@ monster )
     {
         float maxHealth = Math.max( 1.0f, monster.pev.max_health );
         float healthPercent = Math.clamp( 0.0f, 1.0f, monster.pev.health / maxHealth );
-        float glowProgress = 0.0f;
-
-        if( this.shock_active > 0.0f && healthPercent <= this.shock_active )
-        {
-            glowProgress = Math.clamp( 0.0f, 1.0f, 1.0f - healthPercent / this.shock_active );
-        }
-        else if( this.shock_active <= 0.0f && healthPercent <= 0.0f )
-        {
-            glowProgress = 1.0f;
-        }
+        float glowProgress = this.GetGlowProgress( monster );
 
         return RGBA(
             int( ASRoboGruntGlowColor.r + ( ( 255 - ASRoboGruntGlowColor.r ) * glowProgress ) ),
@@ -304,29 +315,37 @@ class ASRoboGrunt : EntityOverriden, IConfigurable
 
     private float m_NearbyLastCheck;
     private float m_NearbyLastRange;
+    private EHandle m_NearbyOwner;
     private array<EHandle> m_NearbyEnemies;
 
     // Get a list of all entities nearby
     const array<EHandle>@ EnemiesNearby( CBaseMonster@ monster, int range, float nextCheck = 1.0f )
     {
-        if( this.m_NearbyLastCheck > g_Engine.time && this.m_NearbyLastRange == range )
+        CBaseEntity@ owner = this.m_NearbyOwner.GetEntity();
+
+        if( this.m_NearbyLastCheck > g_Engine.time
+        &&  this.m_NearbyLastRange == range
+        &&  owner is monster )
             return @this.m_NearbyEnemies;
 
-        // Rebuild list every second
+        // Rebuild list every second (per monster and radius)
         this.m_NearbyLastCheck = g_Engine.time + nextCheck;
         this.m_NearbyLastRange = range;
+        this.m_NearbyOwner = EHandle( monster );
 
         this.m_NearbyEnemies.resize(0);
 
         CBaseEntity@ entity = null;
-        while( ( @entity = g_EntityFuncs.FindEntityInSphere( entity, monster.pev.origin, range, "*", "classname" ) ) !is null
-        && entity.pev.takedamage != DAMAGE_NO
-        && ( entity.pev.flags & ( FL_MONSTER | FL_CLIENT ) ) != 0
-        && entity.IsAlive()
-        && entity !is monster
-        && monster.FVisible( entity, true )
-        && monster.IRelationship( entity ) != R_AL )
+        while( ( @entity = g_EntityFuncs.FindEntityInSphere( entity, monster.pev.origin, range, "*", "classname" ) ) !is null )
         {
+            if( entity.pev.takedamage == DAMAGE_NO
+            ||  ( entity.pev.flags & ( FL_MONSTER | FL_CLIENT ) ) == 0
+            ||  !entity.IsAlive()
+            ||  entity is monster
+            ||  !monster.FVisible( entity, true )
+            ||  monster.IRelationship( entity ) == R_AL )
+                continue;
+
             this.m_NearbyEnemies.insertLast( EHandle( entity ) );
         }
 
@@ -554,7 +573,7 @@ class ASRoboGrunt : EntityOverriden, IConfigurable
             bRicochet = true;
             info.flDamage *= this.dmg_bullet;
         }
-        else if( ( info.bitsDamageType & DMG_CLUB | DMG_SLASH ) != 0 )
+        else if( ( info.bitsDamageType & ( DMG_CLUB | DMG_SLASH ) ) != 0 )
         {
             bRicochet = true;
             info.flDamage *= this.dmg_melee;
@@ -635,7 +654,10 @@ class ASRoboGrunt : EntityOverriden, IConfigurable
                 monster.pev.rendercolor[1] = colour.g;
                 monster.pev.rendercolor[2] = colour.b;
 
-                data[ "shockmode" ] = g_Engine.time;
+                if( nextShock <= g_Engine.time )
+                {
+                    data[ "shockmode" ] = Math.RandomFloat( this.shock_cooldown[0], this.shock_cooldown[1] );
+                }
             }
         }
 

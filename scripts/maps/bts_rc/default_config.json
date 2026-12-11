@@ -2354,7 +2354,7 @@
             5.0,
             10.0
         ],
-        "shock_damage": 10,
+        "shock_damage": 20,
         "shock_radius": 128
     },
     "robo_grunt_boss": {
@@ -2369,6 +2369,7 @@
             7.0
         ],
         "shield_blast_bonus": 1.1,
+        "shield_blast_chance": 3,
         "shield_blast_colours": [
             [
                 188,
@@ -2395,16 +2396,18 @@
                 255
             ]
         ],
+        "shield_blast_crowd": 3,
         "shield_blast_damage": 15,
         "shield_blast_push": 1337,
         "shield_blast_radius": 240,
         "shield_blast_range": 220,
+        "shield_melee_range": 80,
         "shock_active": 0.7,
         "shock_cooldown": [
             2.0,
             8.0
         ],
-        "shock_damage": 10,
+        "shock_damage": 20,
         "shock_radius": 256
     },
     "wall_recharger": {
@@ -2442,12 +2445,12 @@
             "stand_trained": -1.5
         },
         "secondary_miss_cooldown": 1.35,
-        "secondary_miss_trained_cooldown": 1.20,
+        "secondary_miss_trained_cooldown": 1.2,
         "secondary_trained_cooldown": 0.25,
         "slot": 0
     },
     "weapon_bts_beretta": {
-        "deploy_time": 0.60,
+        "deploy_time": 0.6,
         "flashlight_ammount": 100,
         "flashlight_drain": 0.8,
         "flashlight_reload": 2.5,
@@ -2462,7 +2465,7 @@
             "stand": 0.03,
             "stand_trained": 0.007
         },
-        "primary_cooldown": 0.10,
+        "primary_cooldown": 0.1,
         "primary_damage": 15,
         "primary_dropammo": 15,
         "primary_kickback": {
@@ -2656,7 +2659,7 @@
             "stand": 0.011,
             "stand_trained": 0.007
         },
-        "primary_cooldown": 0.10,
+        "primary_cooldown": 0.1,
         "primary_damage": 15,
         "primary_dropammo": 17,
         "primary_kickback": {
@@ -2669,7 +2672,7 @@
             "stand_trained": 2.0
         },
         "primary_maxammo": 120,
-        "primary_trained_cooldown": 0.10,
+        "primary_trained_cooldown": 0.1,
         "reload_anim": 6,
         "reload_empty_anim": 5,
         "reload_sound": "bts_rc/weapons/9mm_clip.wav",
@@ -2711,7 +2714,7 @@
             "stand": 0.04,
             "stand_trained": 0.007
         },
-        "primary_cooldown": 0.10,
+        "primary_cooldown": 0.1,
         "primary_damage": 15,
         "primary_dropammo": 17,
         "primary_kickback": {
@@ -2724,7 +2727,7 @@
             "stand_trained": 2.0
         },
         "primary_maxammo": 120,
-        "primary_trained_cooldown": 0.10,
+        "primary_trained_cooldown": 0.1,
         "reload_anim": 6,
         "reload_empty_anim": 5,
         "reload_sound": "bts_rc/weapons/9mm_clip.wav",
@@ -3214,6 +3217,27 @@
         "slot": 0,
         "weight": 10
     },
+    "weapon_bts_protogauss": {
+        "charge_step_ammo": 10,
+        "charge_steps": 5,
+        "charge_time": 3.0,
+        "deploy_time": 1.0,
+        "explosion_damage": 500,
+        "max_clip": -1,
+        "name": "Prototype Mk. II Tau Cannon",
+        "overcharge_friendly_fire": true,
+        "overcharge_hev_multiplier": 0.3,
+        "overcharge_radius": 500,
+        "overcharge_time_max": 4.0,
+        "overcharge_time_min": 2.5,
+        "position": 3,
+        "primary_cooldown": 0.5,
+        "primary_damage": 100,
+        "primary_dropammo": 20,
+        "primary_maxammo": 100,
+        "slot": 7,
+        "weight": 30
+    },
     "weapon_bts_python": {
         "deploy_time": 1.0,
         "laser_accuracy": 3.0,
@@ -3377,7 +3401,7 @@
         "max_clip": 8,
         "name": "Spas-12 Special",
         "position": 12,
-        "primary_cooldown": 0.85,
+        "primary_cooldown": 1.0,
         "primary_damage": 18,
         "primary_dropammo": 3,
         "primary_kickback": {
@@ -3395,7 +3419,7 @@
             0.0
         ],
         "primary_trained_cooldown": 0.85,
-        "secondary_cooldown": 1.5,
+        "secondary_cooldown": 1.7,
         "secondary_damage": 18,
         "secondary_kickback": {
             "crouch": 16.8,
@@ -3456,7 +3480,6 @@
         "secondary_miss_trained_cooldown": 2.7,
         "secondary_trained_cooldown": 2.2,
         "slot": 0,
-
         "weight": 15
     },
     "weapon_bts_sniperrifle": {
@@ -3629,27 +3652,6 @@
         "secondary_cooldown": 0.5,
         "slot": 6,
         "weight": 10
-    },
-    "weapon_bts_protogauss": {
-        "charge_step_ammo": 10,
-        "charge_steps": 5,
-        "charge_time": 3.0,
-        "deploy_time": 1.0,
-        "explosion_damage": 500,
-        "max_clip": -1,
-        "name": "Prototype Mk. II Tau Cannon",
-        "overcharge_friendly_fire": true,
-        "overcharge_hev_multiplier": 0.3,
-        "overcharge_radius": 500,
-        "overcharge_time_max": 4.0,
-        "overcharge_time_min": 2.5,
-        "position": 3,
-        "primary_cooldown": 0.5,
-        "primary_damage": 100,
-        "primary_dropammo": 20,
-        "primary_maxammo": 100,
-        "slot": 7,
-        "weight": 30
     },
     "weapon_crowbar": {
         "deploy_time": 0.4,

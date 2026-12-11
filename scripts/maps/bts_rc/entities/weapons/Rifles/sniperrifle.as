@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -120,10 +120,7 @@ class weapon_bts_sniperrifle : BTS_FireWeapon // disable-line W120
     void PrimaryAttack() override
     {
         if( self.m_iClip <= 0 )
-        {
-            this.PlayEmptySound();
             return;
-        }
 
         CBasePlayer@ player = this.owner;
 
@@ -177,8 +174,6 @@ class weapon_bts_sniperrifle : BTS_FireWeapon // disable-line W120
     {
         if( this.owner.m_iFOV != 0 )
             return 0.1f;
-
-        self.ResetEmptySound();
 
         if( m_bReloading && g_Engine.time >= m_flReloadStart + 2.324f )
         {

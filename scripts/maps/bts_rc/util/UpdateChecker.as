@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Mikk155/bts_rc
+*   https://github.com/Sven-Community/map-bts-rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -19,7 +19,7 @@
 void UpdateChecker()
 {
     // Tell server ops there's a new update
-    int requestID = g_EngineFuncs.CreateHTTPRequest( "https://api.github.com/repos/Mikk155/bts_rc/releases/latest", true, 0, 5000, 10000 );
+    int requestID = g_EngineFuncs.CreateHTTPRequest( "https://api.github.com/repos/Sven-Community/map-bts-rc/releases/latest", true, 0, 5000, 10000 );
     g_EngineFuncs.AppendHTTPRequestHeader(requestID, "User-Agent: sven-coop" );
     g_EngineFuncs.AppendHTTPRequestHeader(requestID, "Accept: application/vnd.github+json" );
     g_EngineFuncs.SetHTTPRequestCallback( requestID, function( int reqid )
@@ -42,7 +42,7 @@ void UpdateChecker()
                     if( latestVersion > g_ScriptsVersion )
                     {
                         g_EngineFuncs.ServerPrint( "Map scripts got a newer version released!\n" );
-                        g_EngineFuncs.ServerPrint( "https://github.com/Mikk155/bts_rc/releases/tag/" + latestVersion.ToString() + "\n" );
+                        g_EngineFuncs.ServerPrint( "https://github.com/Sven-Community/map-bts-rc/releases/tag/" + latestVersion.ToString() + "\n" );
                     }
                 }
             }
