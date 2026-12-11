@@ -29,24 +29,16 @@ namespace Hooks
         if( player is null )
             return HOOK_CONTINUE;
 
-        env_flame::IgniteCheck( info );
-
         auto character = GetCharacter(player);
 
         if( character is null )
             return HOOK_CONTINUE;
 
-        character.TakeDamage( player, @info );
+        env_flame::IgniteCheck( info );
 
-//        if( info.flDamage > 0 && ( info.pAttacker is null || info.pAttacker is player || info.pAttacker.IRelationship( player ) != R_AL ) )
-        // If hitting allies and they scream is annoying uncomment the above and remove the below.
-        if( info.flDamage > 0 )
-        {
-            CVoices@ voices = character.Voices;
+        character.TakeDamage( player, info );
 
-            if( voices !is null && voices.takedamage !is null )
-                voices.takedamage.PlaySound( player );
-        }
+        EntityOverriden::CallDealsDamage( info );
 
         return HOOK_CONTINUE;
     }

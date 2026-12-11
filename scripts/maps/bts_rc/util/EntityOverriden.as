@@ -19,6 +19,8 @@ namespace EntityOverriden
 {
     array<EntityOverriden@> gpEntityOverriden(0);
 
+    weakref<Logger> g_Logger = Logger::Shared( "EntityOverriden" );
+
     // Register the given EntityOverriden
     void Register( EntityOverriden@ instance )
     {
@@ -47,6 +49,53 @@ namespace EntityOverriden
             }
         }
         return added;
+    }
+
+    dictionary locked;
+
+    bool lock( CBaseEntity@ entity, const string&in fnName )
+    {
+        EHandle handle;
+
+        if( locked.get( fnName, handle ) && handle.IsValid() && handle.GetEntity() !is null && handle.GetEntity() is entity )
+        {
+            if( g_Logger.get() !is null && g_Logger.get().warning.active )
+            {
+                dictionary@ kwargs = { { "fnName", fnName } };
+                g_Logger.get().warning( "\"{fnName}\" locked! your EntityOverriden::{fnName} is in loop and the sub calls will be ignored. if re-call is intended first clean up by: EntityOverriden::lock.delete( {fnName} );", null, kwargs );
+            }
+            return false;
+        }
+
+        locked[ fnName ] = EHandle( entity );
+        return true;
+    }
+
+    void CallDealsDamage( DamageInfo@ info )
+    {
+        if( lock( info.pVictim, "DealsDamage" ) )
+        {
+            CBaseEntity@ overriden = ( info.pAttacker !is null ? info.pAttacker : ( info.pInflictor !is null ? info.pInflictor : null ) );
+
+            if( overriden !is null )
+            {
+                uint length = EntityOverriden::gpEntityOverriden.length();
+
+                for( uint ui = 0; ui < length; ui++ )
+                {
+                    EntityOverriden@ overrider = EntityOverriden::gpEntityOverriden[ui];
+
+                    int index;
+
+                    if( overrider !is null && overrider.Find( overriden, index, void ) )
+                    {
+                        if( overrider.CheckFlags( overrider.TakeDamage( index, cast<CBaseMonster@>( overriden ), info ), index ) )
+                            break;
+                    }
+                }
+            }
+            locked.delete( "DealsDamage" );
+        }
     }
 }
 
@@ -163,6 +212,12 @@ abstract class EntityOverriden
 
     // Called every time a entity in this.m_Handles takes damage. See EntityOverridenAction for bits
     uint TakeDamage( uint index, CBaseMonster@ monster, DamageInfo@ info )
+    {
+        return EntityOverridenAction::None;
+    }
+
+    // Called every time a entity in this.m_Handles deals damage to players or monsters. See EntityOverridenAction for bits
+    uint DealsDamage( uint index, CBaseMonster@ monster, DamageInfo@ info )
     {
         return EntityOverridenAction::None;
     }

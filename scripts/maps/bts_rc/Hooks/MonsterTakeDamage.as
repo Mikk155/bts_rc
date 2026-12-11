@@ -46,6 +46,8 @@ namespace Hooks
             }
         }
 
+        EntityOverriden::CallDealsDamage( info );
+
         dictionary@ data = info.pVictim.GetUserData();
 
         data[ "damage_taken" ] = int( info.flDamage );

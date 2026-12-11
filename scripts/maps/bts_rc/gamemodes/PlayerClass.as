@@ -185,6 +185,11 @@ final class CCharacter
         if( info.flDamage <= 0 )
             return;
 
+        if( this.Voices !is null && this.Voices.takedamage !is null )
+        {
+            this.Voices.takedamage.PlaySound( player );
+        }
+
         switch( Classify )
         {
             case Classification::Hazard:
