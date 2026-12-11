@@ -22,3 +22,4 @@ Several systems that directly affect level balance are configurables. Refeer to 
 ## Project documentation
 
 - [Changelog formatting rules](changelog)
+- [Testing guidelines](testing_guidelines)
