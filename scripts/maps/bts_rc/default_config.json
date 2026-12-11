@@ -2612,7 +2612,7 @@
         "primary_damage": 35,
         "primary_distance": 1500,
         "primary_dropammo": 1,
-        "primary_maxammo": 6,
+        "primary_maxammo": 5,
         "reload_anim": 3,
         "reload_empty_anim": 3,
         "slot": 4,

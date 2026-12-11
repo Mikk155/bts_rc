@@ -26,7 +26,7 @@
 // Fire system based on the Half-Life gauss secondary attack (charge -> beam with reflections -> recoil).
 
 // Prints in the server console the random overcharge time picked on every charge. Set to false once checked
-const bool PROTOGAUSS_DEBUG = true;
+const bool PROTOGAUSS_DEBUG = false;
 
 final class ASWeaponProtoGaussConfig : ASWeaponConfig
 {
@@ -78,6 +78,9 @@ final class ASWeaponProtoGaussConfig : ASWeaponConfig
 
     // Seconds holding the button until fully charged (full damage)
     float charge_time;
+    // Minimum seconds of charging before the beam can be fired. Releasing the button earlier keeps charging until this time,
+    // then fires. 0 = fire as soon as the button is released.
+    float min_charge_time = 0.6f;
     // Ammo is taken in this many chunks while charging
     int charge_steps;
     // Ammo taken in every chunk
@@ -121,6 +124,12 @@ final class ASWeaponProtoGaussConfig : ASWeaponConfig
                     "type": "number",
                     "exclusiveMinimum": 0,
                     "description": "Seconds holding the primary attack until fully charged. Damage per shot is primary_damage multiplied by the charge step reached (1 on press, up to charge_steps at full charge)."
+                },
+                "min_charge_time":
+                {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Minimum seconds of charging before the beam fires. Releasing the primary attack earlier keeps charging until this time and then fires. 0 fires as soon as the button is released."
                 },
                 "charge_steps":
                 {
@@ -183,6 +192,7 @@ final class ASWeaponProtoGaussConfig : ASWeaponConfig
     {
         this.charge_time = float( config[ "charge_time" ] );
         this.charge_steps = int( config[ "charge_steps" ] );
+        this.min_charge_time = config.ValueOrDefault( "min_charge_time", this.min_charge_time, false, false );
         this.charge_step_ammo = int( config[ "charge_step_ammo" ] );
         this.overcharge_time_min = float( config[ "overcharge_time_min" ] );
         this.overcharge_time_max = Math.max( this.overcharge_time_min, float( config[ "overcharge_time_max" ] ) );
@@ -653,9 +663,18 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
 
         CBasePlayer@ player = this.owner;
 
-        // Button released while charging: fire
+        // Button released while charging
         if( this.m_iState != ProtoGaussState::Off )
         {
+            // Released too early: keep charging by itself until the minimum charge time, then fire
+            float minCharge = Math.min( gpWeaponProtoGaussConfig.min_charge_time, gpWeaponProtoGaussConfig.charge_time );
+
+            if( g_Engine.time - this.m_flChargeStart < minCharge )
+            {
+                this.PrimaryAttack();
+                return;
+            }
+
             this.FireCharge();
             return;
         }
