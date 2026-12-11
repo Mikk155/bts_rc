@@ -132,9 +132,9 @@ final class ASWeaponScrewDriverConfig : ASWeaponConfig
         g_SoundSystem.PrecacheSound( "buttons/blip1.wav" );
         g_SoundSystem.PrecacheSound( "buttons/button3.wav" );
         g_SoundSystem.PrecacheSound( "buttons/button10.wav" );
-    g_SoundSystem.PrecacheSound( "debris/metal1.wav" );
-    g_SoundSystem.PrecacheSound( "debris/metal3.wav" );
-    g_SoundSystem.PrecacheSound( "debris/metal6.wav" );
+        g_SoundSystem.PrecacheSound( "debris/metal1.wav" );
+        g_SoundSystem.PrecacheSound( "debris/metal3.wav" );
+        g_SoundSystem.PrecacheSound( "debris/metal6.wav" );
         g_Game.PrecacheModel( SD_SENTRY_MODEL );
         ASWeaponConfig::Precache();
     }
@@ -382,9 +382,10 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
         m_flHackLastHit = g_Engine.time;
 
         weapons::TraceEffects( tr );
-        this.PlaySound( "buttons/blip1.wav", 1.0f, 100 + m_iHackHits * 5 );
+        this.PlaySound( "buttons/blip1.wav", 1.0f, 100 + m_iHackHits * 5 ); // Hacking the mainframe right now buddy -- Arase
 
-        this.PlaySound( ( RandomUint(1) == 0 ? "debris/metal1.wav" : "debris/metal3.wav" ), Math.RandomFloat(0.8, 0.9), ATTN_NORM, PITCH_NORM, CHAN_ITEM );
+        // Own channel (CHAN_ITEM): sounds of one entity on the same channel cut each other off, so the clang never played over the blip
+        this.PlaySound( RandomUint(1) == 0 ? "debris/metal1.wav" : "debris/metal3.wav", 1.0f, PITCH_NORM, ATTN_NORM, CHAN_ITEM ); // plays clang metallic sound when hacking
 
         if( m_iHackHits >= SD_HACK_HITS_REQUIRED )
         {
@@ -463,6 +464,9 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
             g_Scheduler.SetTimeout( "SD_KeepCapturedLook", 0.5f, EHandle( sentry ), false );
         }
 
+        // CHAN_BODY: not the same channel as the hit clang (CHAN_ITEM) or the success beep (CHAN_WEAPON), or they'd cut each other off
+        this.PlaySound( "debris/metal6.wav", 1.0f, PITCH_NORM, ATTN_NORM, CHAN_BODY ); // get hacked ya ASSHOLE -- Arase
+
         // Forget whoever it was targeting (it might have been the player)
         CBaseMonster@ monster = cast<CBaseMonster@>( sentry );
 
@@ -477,6 +481,5 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 
         HackHud( "SENTRY HACKED", 2.0f, 0, 255, 0 );
         this.PlaySound( "buttons/button3.wav" );
-    this.PlaySound( "debris/metal6.wav" ); // get hacked ya ASSHOLE -- Arase
     }
 }

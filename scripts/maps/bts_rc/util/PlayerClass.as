@@ -31,23 +31,27 @@ namespace util
         return (character !is null && character.IsHEV);
     }
 
-    /// Is the player a weapon-trained personal?
+    /// Is the player a weapon-trained personal? (recoil and cones of fire of every weapon)
+    /// Decided by the role of the player: Security and Operative are trained, wearing a HEV / Hazard suit doesn't change it.
     bool IsTrainedPersonal(CBaseEntity @player)
     {
-        if (player !is null)
+        if (player is null)
+            return false;
+
+        // Testing override set by the "bts_rc class trained" command, cleared whenever the class changes
+        dictionary @data = player.GetUserData();
+
+        if (data !is null)
         {
-            dictionary @data = player.GetUserData();
+            bool forced;
 
-            if (data !is null)
-            {
-                bool isTrained;
-
-                if (data.get("trained_personal", isTrained))
-                    return isTrained;
-            }
+            if (data.get("trained_personal", forced))
+                return forced;
         }
 
-        return false;
+        const Classification role = GetBaseClass(player);
+
+        return (role == Classification::Security || role == Classification::Operative);
     }
 
     /// Get the player class
