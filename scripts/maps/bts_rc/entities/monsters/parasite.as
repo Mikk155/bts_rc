@@ -27,56 +27,70 @@ array<string> ASPurpleBloodSprites =
     Rewrited by Mikk155 11/12/2026
 */
 
-final class ASParasite : EntityOverriden, IConfigurable
+abstract class ASParasiteBase : IConfigurable, EntityOverriden
 {
-    dictionary@ parasite_template =
+    const string GetSchema() const override
     {
-        { "bloodcolor", "-1" },
-        { "classname", "monster_headcrab" },
-        { "health", "30" },
-        { "soundlist", "../bts_rc/parasite.txt" },
-        { "displayname", "Parasite" },
-        { "classify", "8" },
-        { "$i_puddleskin", "2" },
-        { "$i_bloodcolor", "144" },
-        { "model", "models/bts_rc/monsters/parasite.mdl" }
-    };
+        return """{
+            "type": "object",
+            "unevaluatedProperties": true,
+            "title": "Parasited NPC",
+            "description": "Controls the parasited npc templates."
+        }""";
+    }
 
     const string& GetName() const override
     {
-        return "monster_parasite";
+        return "parasite";
     }
 
-    const string GetSchema() const override
-    {
-        return String::EMPTY_STRING;
-    }
+    dictionary templates;
+    int m_iPoisonSprite;
 
     bool Register( meta_api::json::v2::json@ config ) override
     {
-        if( g_MapConfig.MapLoading )
+        if( !g_MapConfig.MapLoading )
+            return true;
+
+        this.m_iPoisonSprite = g_Game.PrecacheModel( "sprites/bts_rc/zombie_parasite_explode.spr" );
+
+        CustomKeyValues::Register( "$i_parasite" );
+        EntityOverriden::Register( this );
+
+        const array<string>@ keys = config.Keys;
+        const uint length = config.Length();
+
+        for( uint ui = 0; ui < length; ui++ )
         {
-            CustomKeyValues::Register( "$i_parasite" );
-            EntityOverriden::Register( this );
-            Entity::Precache( this.parasite_template );
+            string key = keys[ui];
+            dictionary@ obj = {};
+            meta_api::json::v2::fmt::ToStringDictionary( config[key], obj, false, false );
+            @this.templates[ key ] = obj;
+            Entity::Precache( obj );
         }
 
         return true;
     }
 
+    bool IsValid( CBaseEntity@ entity, CBaseMonster@ monster ) const
+    {
+        return ( entity.GetCustomKeyvalues().GetKeyvalue( "$i_parasite" ).GetInteger() == 1 );
+    }
+
     bool AddEntity( CBaseEntity@ entity, CBaseMonster@ monster ) override
     {
-        if( entity.GetCustomKeyvalues().GetKeyvalue( "$i_parasite" ).GetInteger() == 1 )
+        if( this.IsValid( entity, monster ) )
         {
             edict_t@ edict = entity.edict();
 
-            const array<string>@ keys = this.parasite_template.getKeys();
+            dictionary@ keyvalues = cast<dictionary@>( templates[ entity.GetClassname() ] );
+            const array<string>@ keys = keyvalues.getKeys();
             const uint length = keys.length();
 
             for( uint ui = 0; ui < length; ui++ )
             {
                 string key = keys[ui];
-                string value = string( this.parasite_template[ key ] );
+                string value = string( keyvalues[ key ] );
                 g_EntityFuncs.DispatchKeyValue( edict, key, value );
             }
 
@@ -91,20 +105,30 @@ final class ASParasite : EntityOverriden, IConfigurable
         return false;
     }
 
+    private bool lock_cloud = false;
+
     uint TakeDamage( uint index, CBaseMonster@ monster, DamageInfo@ info ) override
     {
-        if( ( info.bitsDamageType & DMG_POISON ) != 0 )
-            info.flDamage = 0; // Inmune to poison -TODO Just check owner is not attacker/inflictor.
-        return EntityOverriden::TakeDamage( index, monster, info );
+        // Ignore poison cloud damages.
+        if( this.lock_cloud )
+            info.flDamage = 0;
+
+        return EntityOverridenAction::None;
     }
 
     uint DealsDamage( uint index, CBaseMonster@ monster, DamageInfo@ info ) override
     {
+        // Ignore damage from *this.PoisonCloud
+        if( ( info.bitsDamageType & DMG_POISON ) != 0 )
+        {
+            return EntityOverridenAction::None;
+        }
+
         CBaseEntity@ victim = info.pVictim;
 
         if( victim !is null )
         {
-            info.bitsDamageType = ( DMG::DMG_DROWN | DMG::DMG_SLASH );
+            info.bitsDamageType = DMG::DMG_SLASH;
 
             int damage = int( victim.pev.health - 1 );
             info.flDamage = damage;
@@ -113,11 +137,81 @@ final class ASParasite : EntityOverriden, IConfigurable
 
             if( victim.IsPlayer() && ( @player = cast<CBasePlayer@>( victim ) ) !is null )
             {
+                info.bitsDamageType |= DMG::DMG_DROWN;
                 player.m_iDrownDmg = damage;
                 player.m_iDrownRestored = 0;
             }
         }
 
-        return EntityOverriden::DealsDamage( index, monster, info );
+        return EntityOverridenAction::None;
+    }
+
+    void PoisonCloud( Vector&in position, Entity&in handle, float duration )
+    {
+        if( !handle.Valid )
+            return;
+
+        auto ckv = handle.toEntity.GetCustomKeyvalues();
+
+        float frequency = ckv.GetKeyvalue( "$f_cloud_frequency" ).GetFloat();
+        float damage = ckv.GetKeyvalue( "$f_cloud_damage" ).GetFloat();
+        float radius = ckv.GetKeyvalue( "$i_cloud_radius" ).GetFloat();
+        int particles = ckv.GetKeyvalue( "$i_cloud_particles" ).GetFloat();
+
+        if( duration >= g_Engine.time )
+        {
+            g_Scheduler.SetTimeout( @this, "PoisonCloud", frequency, position, handle, duration );
+        }
+
+        NetworkMessage m( MSG_PVS, NetworkMessages::SVC_TEMPENTITY, position );
+            m.WriteByte( TE_FIREFIELD );
+            m.WriteCoord( position.x );
+            m.WriteCoord( position.y );
+            m.WriteCoord( position.z );
+            m.WriteShort( radius );
+            m.WriteShort( this.m_iPoisonSprite );
+            m.WriteByte( particles );
+            m.WriteByte( ( TEFIRE_FLAG_ALLFLOAT | TEFIRE_FLAG_ADDITIVE ) );
+            m.WriteByte( int( frequency * 10 ) );
+        m.End();
+
+        this.lock_cloud = true;
+        g_WeaponFuncs.RadiusDamage( position, handle.toEntvars, handle.toEntvars, damage, radius, CLASS_MACHINE, DMG_POISON | DMG_NEVERGIB );
+        this.lock_cloud = false;
+    }
+
+    uint Killed( uint index, CBaseMonster@ monster, CBaseEntity@ attacker, bool gibbed ) override
+    {
+        auto ckv = monster.GetCustomKeyvalues();
+        float duration =  ckv.GetKeyvalue( "$f_cloud_duration" ).GetFloat();
+
+/*
+        float radius = ckv.GetKeyvalue( "$i_cloud_radius" ).GetFloat();
+        float particles = ckv.GetKeyvalue( "$i_cloud_particles" ).GetFloat();
+
+        NetworkMessage m( MSG_PVS, NetworkMessages::SVC_TEMPENTITY, monster.pev.origin );
+            m.WriteByte( TE_FIREFIELD );
+            m.WriteCoord( monster.pev.origin.x );
+            m.WriteCoord( monster.pev.origin.y );
+            m.WriteCoord( monster.pev.origin.z );
+            m.WriteShort( radius );
+            m.WriteShort( this.m_iPoisonSprite );
+            m.WriteByte( particles );
+            m.WriteByte( ( TEFIRE_FLAG_ALLFLOAT | TEFIRE_FLAG_ADDITIVE ) );
+            m.WriteByte( int(duration) );
+        m.End();
+*/
+
+        this.PoisonCloud( monster.pev.origin, Entity( monster ), g_Engine.time + duration );
+
+        return EntityOverridenAction::Remove;
+    }
+}
+
+final class ASParasite : ASParasiteBase
+{
+    bool IsValid( CBaseEntity@ entity, CBaseMonster@ monster ) const override
+    {
+        return ( ASParasiteBase::IsValid( entity, monster ) && entity.GetClassname() == "monster_headcrab" );
     }
 }

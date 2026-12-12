@@ -17,12 +17,14 @@
 
 #include "../../../mikk155/Entity/Create"
 #include "../../../mikk155/Entity/Entity"
+#include "../../../mikk155/Entity/Precache"
 #include "../../../mikk155/fmt/ColorMap"
 #include "../../../mikk155/Logger/v2"
 #include "../../../mikk155/meta_api"
 #include "../../../mikk155/meta_api/json/v1"
 #include "../../../mikk155/meta_api/json/v2"
 #include "../../../mikk155/meta_api/json/v2/schema"
+#include "../../../mikk155/meta_api/json/v2/fmt/ToStringDictionary"
 #include "../../../mikk155/Player/ChatColor"
 #include "../../../mikk155/Player/ClientPrediction"
 #include "../../../mikk155/Player/GetUniqueID"
@@ -73,8 +75,8 @@ bool gpGameStarted;
 // Current game version
 const uint32 gpGameVersion = g_Game.GetGameVersion();
 
-// Alias to DMG_DROWN used to identify TakeDamage has been called by a weapon of ours
-const uint32 DMG_BTS_WEAPON = DMG_DROWN; // -TODO Maybe a new unused bit? Would have to inspect the SDK to actually see DMG_DROWN does nothing
+// Alias to DMG_MEDKITHEAL used to identify TakeDamage has been called by a weapon of ours
+const uint32 DMG_BTS_WEAPON = DMG_MEDKITHEAL; // -TODO Maybe a new unused bit? Would have to inspect the SDK to actually see DMG_MEDKITHEAL does nothing
 
 // Get a random number between 0 and max. if RandomUint was called before the result will be stored in target user data as "RandomUint" to avoid repeating the same number in a row
 uint8 RandomUint( uint8 max, CBaseEntity@ target )

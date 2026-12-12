@@ -32,18 +32,18 @@ namespace test_chamber
         }
     }
 
-    dictionary@ gpMenuSpawnerKeyvalues;
+    array<dictionary@>@ gpMenuSpawnerKeyvalues;
 
-    void RegisterSpawner( const string&in name, dictionary&in keyvalues )
+    void RegisterSpawner( dictionary@ keyvalues )
     {
         if( gpMenuSpawnerKeyvalues is null )
         {
             @gpMenuSpawnerKeyvalues = {};
         }
 
-        @gpMenuSpawnerKeyvalues[ name ] = keyvalues;
-        auto entity = Entity::Create( keyvalues );
-        g_EntityFuncs.Remove( entity );
+        gpMenuSpawnerKeyvalues.insertLast( keyvalues );
+
+        Entity::Precache( keyvalues );
     }
 
     void MapInit()
@@ -73,9 +73,7 @@ namespace test_chamber
         {
             string key = spawner_keys[ui];
             dictionary@ kvs = cast<dictionary@>( spawners[ key ] );
-            string name = string( kvs[ "name" ] );
-            kvs.delete( "name" );
-            RegisterSpawner( name, kvs );
+            RegisterSpawner( @kvs );
         }
 
         ASCommand(
@@ -87,16 +85,14 @@ namespace test_chamber
                 TextMenu::v1::Menu menu;
                 menu.Text.Write( "Entity spawner" );
 
-                array<string>@ keys = gpMenuSpawnerKeyvalues.getKeys();
-                uint length = keys.length();
+                uint length = gpMenuSpawnerKeyvalues.length();
 
                 for( uint ui = 0; ui < length; ui++ )
                 {
-                    string name = keys[ui];
-                    dictionary@ keyvalues = cast<dictionary@>( gpMenuSpawnerKeyvalues[ name ] );
+                    dictionary@ keyvalues = cast<dictionary@>( gpMenuSpawnerKeyvalues[ui] );
 
                     auto@ option = menu.AddOption();
-                    option.Text.Write( name );
+                    option.Text.Write( string( keyvalues[ "name" ] ) );
                     option.SetData( keyvalues );
                     option.SetCallback(
                         function( CBasePlayer@ player, TextMenu::v1::MenuOption@ option )

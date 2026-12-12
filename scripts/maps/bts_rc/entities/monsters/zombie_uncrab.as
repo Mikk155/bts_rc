@@ -138,6 +138,8 @@ final class ASZombieUncrabConfig : IConfigurable
         if( headcrab is null )
             return null;
 
+        Hooks::SquadmakerSpawn( monster, headcrab );
+
         // Make crab think earlier so it does drop to floor before relocate is called
         headcrab.pev.nextthink = g_Engine.time;
         g_Scheduler.SetTimeout( @this, "RelocateHeadcrab", 0.05f, EHandle(headcrab), origin.z, headcrab_damage );
