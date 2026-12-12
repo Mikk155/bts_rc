@@ -26,7 +26,7 @@
 // Fire system based on the Half-Life gauss secondary attack (charge -> beam with reflections -> recoil).
 
 // Prints in the server console the random overcharge time picked on every charge. Set to false once checked
-const bool PROTOGAUSS_DEBUG = true;
+const bool PROTOGAUSS_DEBUG = false;
 
 final class ASWeaponProtoGaussConfig : ASWeaponConfig
 {
@@ -78,6 +78,9 @@ final class ASWeaponProtoGaussConfig : ASWeaponConfig
 
     // Seconds holding the button until fully charged (full damage)
     float charge_time;
+    // Minimum seconds of charging before the beam can be fired. Releasing the button earlier keeps charging until this time,
+    // then fires. 0 = fire as soon as the button is released.
+    float min_charge_time = 0.6f;
     // Ammo is taken in this many chunks while charging
     int charge_steps;
     // Ammo taken in every chunk
@@ -121,6 +124,12 @@ final class ASWeaponProtoGaussConfig : ASWeaponConfig
                     "type": "number",
                     "exclusiveMinimum": 0,
                     "description": "Seconds holding the primary attack until fully charged. Damage per shot is primary_damage multiplied by the charge step reached (1 on press, up to charge_steps at full charge)."
+                },
+                "min_charge_time":
+                {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Minimum seconds of charging before the beam fires. Releasing the primary attack earlier keeps charging until this time and then fires. 0 fires as soon as the button is released."
                 },
                 "charge_steps":
                 {
@@ -183,6 +192,7 @@ final class ASWeaponProtoGaussConfig : ASWeaponConfig
     {
         this.charge_time = float( config[ "charge_time" ] );
         this.charge_steps = int( config[ "charge_steps" ] );
+        this.min_charge_time = config.ValueOrDefault( "min_charge_time", this.min_charge_time, false, false );
         this.charge_step_ammo = int( config[ "charge_step_ammo" ] );
         this.overcharge_time_min = float( config[ "overcharge_time_min" ] );
         this.overcharge_time_max = Math.max( this.overcharge_time_min, float( config[ "overcharge_time_max" ] ) );
@@ -197,6 +207,7 @@ final class ASWeaponProtoGaussConfig : ASWeaponConfig
     void Precache() override
     {
         g_SoundSystem.PrecacheSound( "weapons/gauss2.wav" );
+        g_SoundSystem.PrecacheSound( "weapons/electro4.wav" );
         g_SoundSystem.PrecacheSound( "weapons/electro5.wav" );
         g_SoundSystem.PrecacheSound( "weapons/electro6.wav" );
         g_SoundSystem.PrecacheSound( "ambience/pulsemachine.wav" );
@@ -329,6 +340,10 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
                 g_SoundSystem.EmitSoundDyn( player.edict(), CHAN_WEAPON, "weapons/electro4.wav", 1.0f, ATTN_NORM, 0, 80 + Math.RandomLong( 0, 0x3F ) );
                 PlayAnim( WeaponProtoGaussAnim::Idle );
             }
+            else
+            {
+                self.PlayEmptySound();
+            }
 
             self.m_flNextPrimaryAttack = g_Engine.time + 0.5f;
             return;
@@ -340,6 +355,7 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
             {
                 if( player.m_rgAmmo( self.m_iPrimaryAmmoType ) <= 0 )
                 {
+                    self.PlayEmptySound();
                     self.m_flNextPrimaryAttack = g_Engine.time + 0.5f;
                     return;
                 }
@@ -643,11 +659,22 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
 
     void WeaponIdle() override
     {
+        self.ResetEmptySound();
+
         CBasePlayer@ player = this.owner;
 
-        // Button released while charging: fire
+        // Button released while charging
         if( this.m_iState != ProtoGaussState::Off )
         {
+            // Released too early: keep charging by itself until the minimum charge time, then fire
+            float minCharge = Math.min( gpWeaponProtoGaussConfig.min_charge_time, gpWeaponProtoGaussConfig.charge_time );
+
+            if( g_Engine.time - this.m_flChargeStart < minCharge )
+            {
+                this.PrimaryAttack();
+                return;
+            }
+
             this.FireCharge();
             return;
         }
@@ -765,6 +792,14 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
         this.Fire( player, vecSrc, vecMuzzle, vecAiming, damage, fraction );
     }
 
+    // The robo grunts (robogrunt.as / robogrunt_boss.as) scale every damage by its type, and the heavy one's shield hitgroup takes none.
+    bool IsArmoredRobot( CBaseEntity@ entity )
+    {
+        string model = string( entity.pev.model );
+
+        return ( model == "models/bts_rc/monsters/rgrunt_opfor.mdl" || model == "models/bts_rc/monsters/robothwgrunt.mdl" );
+    }
+
     // The beam is armor piercing: after the regular hit (so the robot still reacts, smokes, shows sparks...) whatever its armor
     // took away from the damage is applied directly, so it always loses the full damage of the shot.
     void PierceArmor( CBasePlayer@ player, CBaseEntity@ entity, float damage, float healthBefore, const Vector&in hitPos )
@@ -868,13 +903,8 @@ class weapon_bts_protogauss : BTS_FireWeapon // disable-line W120
                 pEntity.TraceAttack( player.pev, flDamage, vecDir, tr, DMG_ENERGYBEAM );
                 g_WeaponFuncs.ApplyMultiDamage( player.pev, player.pev );
 
-                // The robo grunts (robogrunt.as / robogrunt_boss.as) scale every damage by its type.
-                // and the heavy one's shield hitgroup takes none.
-                bool robogrunt;
-                if( pEntity.GetUserData().get( "robogrunt", robogrunt ) && robogrunt )
-                {
+                if( this.IsArmoredRobot( pEntity ) )
                     this.PierceArmor( player, pEntity, flDamage, healthBefore, tr.vecEndPos );
-                }
             }
 
             if( pEntity.ReflectGauss() )

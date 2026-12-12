@@ -7,7 +7,7 @@
 *
 *   A reference to the original project must be included in all copies or substantial
 *   portions of the Software. This must include, at minimum, a URL to:
-*   https://github.com/Sven-Community/map-bts-rc
+*   https://github.com/Mikk155/bts_rc
 *
 *   The above copyright notice and this permission notice shall be included in all
 *   copies of the Software when distributed as a whole.
@@ -311,18 +311,18 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
         HackHud( "HACKING: [" + bar + "] " + percent + "%", 0.25f, RGBA_SVENCOOP_HUD.r, RGBA_SVENCOOP_HUD.g, RGBA_SVENCOOP_HUD.b );
     }
 
+    // Stop scheduler when *this is destroyed as *this was passed by argument see: https://discord.com/channels/170051548284583937/1495865823208673441/1495865823208673441
+    ~weapon_bts_screwdriver()
+    {
+        this.StopHackTimer();
+    }
+
     void StopHackTimer()
     {
         if( m_pHackTimer !is null && !m_pHackTimer.HasBeenRemoved() )
             g_Scheduler.RemoveTimer( m_pHackTimer );
 
         @m_pHackTimer = null;
-    }
-
-    // Stop scheduler when *this is destroyed as *this was passed by argument see: https://discord.com/channels/170051548284583937/1495865823208673441/1495865823208673441
-    ~weapon_bts_screwdriver()
-    {
-        this.StopHackTimer();
     }
 
     void ResetHackState()
@@ -388,9 +388,10 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
         m_flHackLastHit = g_Engine.time;
 
         weapons::TraceEffects( tr );
-        this.PlaySound( "buttons/blip1.wav", 1.0f, 100 + m_iHackHits * 5 );
+        this.PlaySound( "buttons/blip1.wav", 1.0f, 100 + m_iHackHits * 5 ); // Hacking the mainframe right now buddy -- Arase
 
-        this.PlaySound( ( RandomUint(1) == 0 ? "debris/metal1.wav" : "debris/metal3.wav" ), Math.RandomFloat( 0.8f, 0.9f ), PITCH_NORM, ATTN_NORM, CHAN_ITEM );
+        // Own channel (CHAN_ITEM): sounds of one entity on the same channel cut each other off, so the clang never played over the blip
+        this.PlaySound( RandomUint(1) == 0 ? "debris/metal1.wav" : "debris/metal3.wav", 1.0f, PITCH_NORM, ATTN_NORM, CHAN_ITEM ); // plays clang metallic sound when hacking
 
         if( m_iHackHits >= SD_HACK_HITS_REQUIRED )
         {
@@ -469,6 +470,9 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
             g_Scheduler.SetTimeout( "SD_KeepCapturedLook", 0.5f, EHandle( sentry ), false );
         }
 
+        // CHAN_BODY: not the same channel as the hit clang (CHAN_ITEM) or the success beep (CHAN_WEAPON), or they'd cut each other off
+        this.PlaySound( "debris/metal6.wav", 1.0f, PITCH_NORM, ATTN_NORM, CHAN_BODY ); // get hacked ya ASSHOLE -- Arase
+
         // Forget whoever it was targeting (it might have been the player)
         CBaseMonster@ monster = cast<CBaseMonster@>( sentry );
 
@@ -483,6 +487,5 @@ final class weapon_bts_screwdriver : BTS_MeleeWeapon // disable-line W120
 
         HackHud( "SENTRY HACKED", 2.0f, 0, 255, 0 );
         this.PlaySound( "buttons/button3.wav" );
-        this.PlaySound( "debris/metal6.wav" ); // get hacked ya ASSHOLE -- Arase
     }
 }

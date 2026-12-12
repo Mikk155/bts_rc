@@ -110,8 +110,28 @@ final class ASWeaponMedkitConfig : ASWeaponConfig
         weapons::SetCooldown( weapon, player, this.GetCooldown( false, AttackType::Primary ) );
     }
 
+    // Reviving is open to everybody up to "revive_max_difficulty" (for now its Storymode, Relaxed & Punished).
+    // Above it only Scientists can revive.
+    // The role is the base role, so a Scientist wearing a HEV / Hazard suit is still a Scientist.
+    bool CanRevive( CBasePlayer@ player )
+    {
+        if( int( Difficulty::Level() ) <= this.revive_max_difficulty )
+            return true;
+
+        return ( util::GetBaseClass( player ) == Classification::Scientist );
+    }
+
     void WeaponSecondaryAttack( CBasePlayer@ player, CBasePlayerWeapon@ weapon, CCharacter@ character ) override
     {
+        if( !this.CanRevive( player ) )
+        {
+            // Not calling the vanilla secondary attack, the cooldown also keeps the weapon from running it by itself
+            g_SoundSystem.EmitSoundDyn( player.edict(), CHAN_ITEM, "items/medshotno1.wav", 1.0f, ATTN_NORM );
+            g_PlayerFuncs.ClientPrint( player, HUD_PRINTCENTER, "Only scientists can revive on this difficulty\n" );
+            weapons::SetCooldown( weapon, player, this.GetCooldown( false, AttackType::Secondary ) );
+            return;
+        }
+
         weapon.SecondaryAttack();
         weapons::SetCooldown( weapon, player, this.GetCooldown( false, AttackType::Secondary ) );
     }
@@ -174,6 +194,8 @@ final class ASWeaponMedkitConfig : ASWeaponConfig
     float health_ammount;
     float health_gain;
     float health_cost;
+    // Highest difficulty (0-5, 2 is Medium) where any role can revive. Above it only Scientists can
+    int revive_max_difficulty = 2;
 
     const string GetSchema() const override
     {
@@ -200,6 +222,13 @@ final class ASWeaponMedkitConfig : ASWeaponConfig
                 "health_cost":
                 {
                     "type": "integer"
+                },
+                "revive_max_difficulty":
+                {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Highest difficulty where any role can revive with the secondary attack. Above it only Scientists can. 2 is Medium."
                 }
             }
         }""";
@@ -210,6 +239,7 @@ final class ASWeaponMedkitConfig : ASWeaponConfig
         this.health_ammount = config.ValueOrDefault( "health_ammount", 10, false, false );
         this.health_gain = config.ValueOrDefault( "health_gain", 10, false, false );
         this.health_cost = config.ValueOrDefault( "health_cost", 30, false, false );
+        this.revive_max_difficulty = config.ValueOrDefault( "revive_max_difficulty", this.revive_max_difficulty, false, false );
 
         return ASWeaponConfig::Register( config );
     }

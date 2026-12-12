@@ -31,23 +31,27 @@ namespace util
         return ( character !is null && character.IsHEV );
     }
 
-    /// Is the player a weapon-trained personal?
+    /// Is this role a weapon-trained one?
+    bool IsTrainedClass( const Classification&in classify )
+    {
+        return ( classify == Classification::Security || classify == Classification::Operative );
+    }
+
+    /// Is the player a weapon-trained personal? Based on the role of the player (the one behind a HEV / Hazard suit)
     bool IsTrainedPersonal( CBaseEntity@ player )
     {
-        if( player !is null )
-        {
-            dictionary@ data = player.GetUserData();
+        if( player is null )
+            return false;
 
-            if( data !is null )
-            {
-                bool isTrained;
+        dictionary@ data = player.GetUserData();
 
-                if( data.get( "trained_personal", isTrained ) )
-                    return isTrained;
-            }
-        }
+        // Forced by the "trained" test command
+        bool forced;
 
-        return false;
+        if( data !is null && data.get( "trained_override", forced ) )
+            return forced;
+
+        return IsTrainedClass( GetBaseClass( player ) );
     }
 
     /// Get the player class
@@ -76,11 +80,14 @@ namespace util
     /// gives the role he had before putting it on (a Scientist in a HEV suit is still a Scientist).
     const Classification GetBaseClass( CBasePlayer @player )
     {
-        int baseClass;
-        dictionary @data = player.GetUserData();
+        if( player !is null )
+        {
+            int baseClass;
+            dictionary @data = player.GetUserData();
 
-        if( data.get( "base_class", baseClass ) )
-            return Classification( baseClass );
+            if( data !is null && data.get( "base_class", baseClass ) )
+                return Classification( baseClass );
+        }
 
         return GetClass(player);
     }

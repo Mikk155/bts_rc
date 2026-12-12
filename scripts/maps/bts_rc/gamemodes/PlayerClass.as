@@ -499,19 +499,6 @@ CCharacter@ GetCharacter( CBaseEntity@ player )
     return GetCharacter( cast<CBasePlayer@>(player) );
 }
 
-void SetTrainedPersonal( dictionary@ data, Classification&in classify )
-{
-    switch( classify )
-    {
-        case Classification::Security:
-        case Classification::Operative:
-        {
-            data[ "trained_personal" ] = true; // A trained personal
-            break;
-        }
-    }
-}
-
 /// Set the player class
 void SetClass( CBasePlayer@ player, const Classification&in classify )
 {
@@ -520,7 +507,7 @@ void SetClass( CBasePlayer@ player, const Classification&in classify )
 
     dictionary@ data = player.GetUserData();
 
-    data.delete( "trained_personal" );
+    data.delete( "trained_override" );
     env_flame::SetResistance( player, 1.0f );
 
     Classification oldClassify = util::GetClass( player );
@@ -534,14 +521,7 @@ void SetClass( CBasePlayer@ player, const Classification&in classify )
     data[ "base_class" ] = int( baseClassify );
 
     if( oldClassify == Classification::Unset )
-    {
         g_DataTracker.Track( player );
-        SetTrainedPersonal( data, classify );
-    }
-    else
-    {
-        SetTrainedPersonal( data, oldClassify );
-    }
 
     switch( classify )
     {
@@ -672,8 +652,8 @@ ASCommand ASTrainedPersonalComand(  // disable-line W117
 function( CBasePlayer@ player, array<string>@ arguments )
 {
     dictionary@ data = player.GetUserData();
-    bool state = !bool( data[ "trained_personal" ] );
-    data[ "trained_personal" ] = state;
+    bool state = !util::IsTrainedPersonal( player );
+    data[ "trained_override" ] = state;
     g_PlayerFuncs.ClientPrint( player, HUD::HUD_PRINTCONSOLE, "Set trained state to " + ( state ? "true" : "false" ) + "\n" );
 }, true, "class" );
 
