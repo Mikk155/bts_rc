@@ -9824,6 +9824,12 @@
 "health_cost": {
 "type": "integer"
 },
+"revive_max_difficulty": {
+"type": "integer",
+"minimum": 0,
+"maximum": 5,
+"description": "Highest difficulty where any role can revive with the secondary attack. Above it only Scientists can. 2 is Medium."
+},
 "name": {
 "type": "string"
 },
@@ -10996,6 +11002,11 @@
 "exclusiveMinimum": 0,
 "description": "Seconds holding the primary attack until fully charged. Damage per shot is primary_damage multiplied by the charge step reached (1 on press, up to charge_steps at full charge)."
 },
+"min_charge_time": {
+"type": "number",
+"minimum": 0,
+"description": "Minimum seconds of charging before the beam fires. Releasing the primary attack earlier keeps charging until this time and then fires. 0 fires as soon as the button is released."
+},
 "charge_steps": {
 "type": "integer",
 "minimum": 1,
@@ -12150,6 +12161,12 @@
 "description": "Visibility percentage"
 }
 }
+},
+"parasite": {
+"type": "object",
+"unevaluatedProperties": true,
+"title": "Parasited NPC",
+"description": "Controls the parasited npc templates."
 },
 "map_config": {
 "type": "object",
